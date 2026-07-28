@@ -893,12 +893,13 @@ a {
     color: #ffffff; /* White title */
     text-align: center;
     font-family: var(--font-display);
-    font-size: clamp(10px, 3vw, 13px); /* Smaller responsive font-size to fit mobile width */
+    font-size: clamp(1.9rem, 3.5rem, 3.5rem);
     font-style: normal;
     font-weight: 700;
     line-height: 100%;
     text-transform: uppercase;
     margin-bottom: 35px; /* Squeezed vertical layout margin */
+    padding: 0 50px;
     letter-spacing: 1.5px; /* Clean letter spacing */
     overflow: hidden;
     white-space: nowrap;
@@ -935,7 +936,7 @@ a {
     100% { transform: translate3d(0, 0, 0); }
 }
 
-#notgoodat span {
+#notgoodat .marquee-lane span {
     font-size: clamp(1.9rem, 3.5rem, 3.5rem) !important; /* Reverted to clamp(1.9rem, 3.5rem, 3.5rem) */
     font-weight: 700;
     display: inline-block;
@@ -2150,13 +2151,20 @@ a {
     /* ── notgoodat title — fix nowrap and size ── */
     #notgoodat h3.notgoodat-title {
         white-space: normal !important;
-        font-size: clamp(0.65rem, 2.8vw, 0.9rem) !important;
-        padding: 0 1.5rem !important;
-        letter-spacing: 1px !important;
-        margin-bottom: 24px !important;
+        font-size: clamp(1.4rem, 6.4vw, 1.75rem) !important;
+        line-height: 1 !important;
+        padding: 0 1.25rem !important;
+        letter-spacing: 0.75px !important;
+        margin-bottom: 16px !important;
     }
     #notgoodat {
         padding: 60px 0 !important;
+    }
+    #notgoodat .marquee-lane {
+        padding-block: 0;
+    }
+    #notgoodat .marquee-lane__inner {
+        min-height: 36px;
     }
     .work-section {
         padding: 80px 0 !important;
@@ -2169,7 +2177,7 @@ a {
     }
 
     /* ── שלב 3: Typography — fix broken notgoodat clamp ── */
-    #notgoodat span {
+    #notgoodat .marquee-lane span {
         font-size: clamp(1.4rem, 5vw, 2.2rem) !important;
     }
 
@@ -2319,11 +2327,12 @@ a {
     }
 
     .massive-text {
-        font-size: clamp(1.5rem, 7vw, 2.5rem) !important;
-        padding: 0 1rem !important;
+        font-size: clamp(2rem, 9.4vw, 2.75rem) !important;
+        line-height: 1.08 !important;
+        padding: 0 0.75rem !important;
     }
 
-    #notgoodat span {
+    #notgoodat .marquee-lane span {
         font-size: clamp(1.2rem, 4.5vw, 1.8rem) !important;
     }
 
