@@ -5,11 +5,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     // Register GSAP ScrollTrigger
     gsap.registerPlugin(ScrollTrigger);
-    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const compactLayoutQuery = window.matchMedia(
-        '(max-width: 768px), (max-width: 960px) and (max-height: 500px) and (hover: none)'
-    );
-    let prefersReducedMotion = reducedMotionQuery.matches;
 
     // 1. Projects Database (Real local assets from assets/ folders)
     const projectsData = {
@@ -124,129 +119,88 @@ document.addEventListener('DOMContentLoaded', () => {
     // 2. Custom Cursor Follower
     const cursor = document.querySelector('.custom-cursor');
     const cursorText = document.querySelector('.cursor-text');
-    const useCustomCursor = window.matchMedia('(hover: hover) and (pointer: fine)').matches
-        && !prefersReducedMotion;
+    let mouseX = 0, mouseY = 0;
+    let cursorX = 0, cursorY = 0;
 
-    if (cursor && cursorText && useCustomCursor) {
-        let mouseX = 0, mouseY = 0;
-        let cursorX = 0, cursorY = 0;
+    // Track mouse coordinates
+    document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+    });
 
-        document.addEventListener('mousemove', event => {
-            mouseX = event.clientX;
-            mouseY = event.clientY;
+    // Custom cursor animation loop using requestAnimationFrame (smooth follow)
+    const updateCursor = () => {
+        cursorX += (mouseX - cursorX) * 0.15;
+        cursorY += (mouseY - cursorY) * 0.15;
+        
+        gsap.set(cursor, {
+            x: cursorX,
+            y: cursorY
         });
-
-        const updateCursor = () => {
-            cursorX += (mouseX - cursorX) * 0.15;
-            cursorY += (mouseY - cursorY) * 0.15;
-            gsap.set(cursor, { x: cursorX, y: cursorY });
-            requestAnimationFrame(updateCursor);
-        };
+        
         requestAnimationFrame(updateCursor);
+    };
+    requestAnimationFrame(updateCursor);
 
-        document.querySelectorAll('a, button, .filter-btn, .project-block').forEach(element => {
-            element.addEventListener('mouseenter', () => {
-                cursor.classList.add('hovered');
-                cursorText.innerText = element.classList.contains('project-block') ? 'VIEW' : 'GO';
+    // Hover interactive elements to update cursor shape
+    const interactiveElements = document.querySelectorAll('a, button, .filter-btn, .project-block');
+    
+    interactiveElements.forEach(elem => {
+        elem.addEventListener('mouseenter', () => {
+            cursor.classList.add('hovered');
+            
+            // Customize cursor text based on element type
+            if (elem.classList.contains('project-block')) {
+                cursorText.innerText = 'VIEW';
                 cursorText.style.color = '#0b0b0d';
-            });
-
-            element.addEventListener('mouseleave', () => cursor.classList.remove('hovered'));
+            } else {
+                cursorText.innerText = 'GO';
+                cursorText.style.color = '#0b0b0d';
+            }
         });
 
-        document.addEventListener('mouseleave', () => {
-            gsap.to(cursor, { opacity: 0, duration: 0.3 });
+        elem.addEventListener('mouseleave', () => {
+            cursor.classList.remove('hovered');
         });
-        document.addEventListener('mouseenter', () => {
-            gsap.to(cursor, { opacity: 1, duration: 0.3 });
-        });
-    } else if (cursor) {
-        cursor.hidden = true;
-    }
+    });
+
+    // Hide cursor when leaving window
+    document.addEventListener('mouseleave', () => {
+        gsap.to(cursor, { opacity: 0, duration: 0.3 });
+    });
+    document.addEventListener('mouseenter', () => {
+        gsap.to(cursor, { opacity: 1, duration: 0.3 });
+    });
 
     // 3. Hamburger Menu Toggle (Native Scroll)
     const menuBtn = document.querySelector('.mobile-menu-btn');
     const menuOverlay = document.querySelector('.mobile-menu-overlay');
-    const mobileLinks = [...document.querySelectorAll('.mobile-nav-link')];
-    let menuLastFocused = null;
-    let menuFocusTimer = null;
+    const mobileLinks = document.querySelectorAll('.mobile-nav-link');
 
-    const setMenuState = (open, { restoreFocus = true } = {}) => {
-        if (menuFocusTimer !== null) {
-            window.clearTimeout(menuFocusTimer);
-            menuFocusTimer = null;
-        }
-
-        menuBtn.classList.toggle('active', open);
-        menuOverlay.classList.toggle('active', open);
-        document.body.classList.toggle('menu-open', open);
-        menuBtn.setAttribute('aria-expanded', String(open));
-        menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-        menuOverlay.setAttribute('aria-hidden', String(!open));
-        menuOverlay.inert = !open;
-
-        if (open) {
-            menuLastFocused = document.activeElement;
-            document.querySelector('.main-header')?.classList.remove('header-hidden');
-
-            if (!prefersReducedMotion) {
-                gsap.fromTo(
-                    mobileLinks,
-                    { opacity: 0, y: 30, skewY: 5 },
-                    { opacity: 1, y: 0, skewY: 0, stagger: 0.1, duration: 0.6, ease: 'power4.out', delay: 0.2 }
-                );
-            } else {
-                gsap.set(mobileLinks, { clearProps: 'all' });
-            }
-
-            menuFocusTimer = window.setTimeout(() => {
-                mobileLinks[0]?.focus();
-                menuFocusTimer = null;
-            }, 80);
+    const toggleMenu = () => {
+        menuBtn.classList.toggle('active');
+        menuOverlay.classList.toggle('active');
+        
+        if (menuOverlay.classList.contains('active')) {
+            document.body.style.overflow = 'hidden';
+            gsap.fromTo(mobileLinks, 
+                { opacity: 0, y: 30, skewY: 5 }, 
+                { opacity: 1, y: 0, skewY: 0, stagger: 0.1, duration: 0.6, ease: 'power4.out', delay: 0.3 }
+            );
         } else {
-            gsap.set(mobileLinks, { clearProps: 'opacity,transform' });
-            if (restoreFocus && menuLastFocused instanceof HTMLElement) {
-                menuLastFocused.focus();
-            }
+            document.body.style.overflow = 'auto';
         }
     };
 
-    menuBtn.addEventListener('click', () => {
-        setMenuState(!menuOverlay.classList.contains('active'));
-    });
-
+    menuBtn.addEventListener('click', toggleMenu);
+    
     mobileLinks.forEach(link => {
-        link.addEventListener('click', () => setMenuState(false, { restoreFocus: false }));
+        link.addEventListener('click', () => {
+            menuBtn.classList.remove('active');
+            menuOverlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
     });
-
-    document.addEventListener('keydown', event => {
-        if (!menuOverlay.classList.contains('active')) return;
-
-        if (event.key === 'Escape') {
-            event.preventDefault();
-            setMenuState(false);
-            return;
-        }
-
-        if (event.key !== 'Tab') return;
-        const focusable = [menuBtn, ...mobileLinks];
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-
-        if (event.shiftKey && document.activeElement === first) {
-            event.preventDefault();
-            last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-            event.preventDefault();
-            first.focus();
-        }
-    });
-
-    window.addEventListener('resize', () => {
-        if (!compactLayoutQuery.matches && menuOverlay.classList.contains('active')) {
-            setMenuState(false, { restoreFocus: false });
-        }
-    }, { passive: true });
 
     // 4. Hero Section Animations (Text & Sticker)
     gsap.from('.title-line', {
@@ -362,7 +316,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 3D Card Hover Tilt gesture for Marquee Cutout items
     const marqueeItems = document.querySelectorAll('.image-marquee__item');
-    if (useCustomCursor) marqueeItems.forEach(item => {
+    marqueeItems.forEach(item => {
         item.addEventListener('mousemove', (e) => {
             const rect = item.getBoundingClientRect();
             // Get mouse position relative to center of the card
@@ -501,7 +455,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const lane1Inner = marqueeLanes[0];
     const lane2Inner = marqueeLanes[1];
 
-    if (lane1Inner && !prefersReducedMotion) {
+    if (lane1Inner) {
         gsap.to(lane1Inner, {
             xPercent: -50,
             ease: 'none',
@@ -510,7 +464,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    if (lane2Inner && !prefersReducedMotion) {
+    if (lane2Inner) {
         gsap.fromTo(lane2Inner, 
             { xPercent: -50 },
             {
@@ -526,7 +480,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const parentLane1 = document.querySelector('#notgoodat .marquee-lane:not(.alternating)');
     const parentLane2 = document.querySelector('#notgoodat .marquee-lane.alternating');
 
-    if (parentLane1 && !prefersReducedMotion) {
+    if (parentLane1) {
         gsap.fromTo(parentLane1, 
             { x: 180 },
             {
@@ -542,7 +496,7 @@ document.addEventListener('DOMContentLoaded', () => {
         );
     }
 
-    if (parentLane2 && !prefersReducedMotion) {
+    if (parentLane2) {
         gsap.fromTo(parentLane2, 
             { x: -180 },
             {
@@ -578,12 +532,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalDesc = document.getElementById('modal-desc');
     const modalGallery = document.getElementById('modal-gallery');
     const closeBtn = document.querySelector('.modal-close-btn');
-    let modalLastFocused = null;
 
     const openCaseStudy = (projectId) => {
         const data = projectsData[projectId];
         if (!data) return;
-        modalLastFocused = document.activeElement;
 
         // Populate header details
         modalTag.innerText = data.tag;
@@ -613,20 +565,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Block background scroll
         document.documentElement.style.overflow = 'hidden';
-        document.body.classList.add('modal-open');
-        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
 
         // Animate modal open
         gsap.set(modal, { display: 'block' });
-        closeBtn.focus();
         gsap.fromTo(modal, 
             { opacity: 0, yPercent: 40 },
-            {
-                opacity: 1,
-                yPercent: 0,
-                duration: prefersReducedMotion ? 0 : 0.6,
-                ease: 'power3.out'
-            }
+            { opacity: 1, yPercent: 0, duration: 0.6, ease: 'power3.out' }
         );
     };
 
@@ -634,17 +579,13 @@ document.addEventListener('DOMContentLoaded', () => {
         gsap.to(modal, {
             opacity: 0,
             yPercent: 40,
-            duration: prefersReducedMotion ? 0 : 0.4,
+            duration: 0.4,
             ease: 'power3.in',
             onComplete: () => {
                 gsap.set(modal, { display: 'none' });
                 // Restore scroll
                 document.documentElement.style.overflow = '';
-                document.body.classList.remove('modal-open');
-                modal.setAttribute('aria-hidden', 'true');
-                if (modalLastFocused instanceof HTMLElement) {
-                    modalLastFocused.focus();
-                }
+                document.body.style.overflow = '';
             }
         });
     };
@@ -652,24 +593,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // Attach click events to project blocks and marquee cutout items
     const allProjectTriggers = document.querySelectorAll('.project-block, .image-marquee__item');
     allProjectTriggers.forEach(block => {
-        const projectId = block.getAttribute('data-project-id');
-        if (!projectId || !projectsData[projectId]) return;
-
-        block.setAttribute('role', 'button');
-        block.setAttribute('tabindex', '0');
-        block.setAttribute('aria-haspopup', 'dialog');
-
-        const activateProject = () => {
+        block.addEventListener('click', () => {
+            const projectId = block.getAttribute('data-project-id');
             if (projectId) {
                 openCaseStudy(projectId);
             }
-        };
-
-        block.addEventListener('click', activateProject);
-        block.addEventListener('keydown', event => {
-            if (event.key !== 'Enter' && event.key !== ' ') return;
-            event.preventDefault();
-            activateProject();
         });
     });
 
@@ -679,23 +607,6 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && modal.style.display === 'block') {
             closeCaseStudy();
-            return;
-        }
-
-        if (e.key === 'Tab' && modal.style.display === 'block') {
-            const focusable = [...modal.querySelectorAll(
-                'button:not([disabled]), a[href], video[controls], [tabindex]:not([tabindex="-1"])'
-            )].filter(element => !element.hasAttribute('hidden'));
-            const first = focusable[0];
-            const last = focusable[focusable.length - 1];
-
-            if (e.shiftKey && document.activeElement === first) {
-                e.preventDefault();
-                last?.focus();
-            } else if (!e.shiftKey && document.activeElement === last) {
-                e.preventDefault();
-                first?.focus();
-            }
         }
     });
 
@@ -707,12 +618,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const handleScroll = () => {
             const currentScrollY = window.scrollY;
-
-            if (document.body.classList.contains('menu-open')) {
-                header.classList.remove('header-hidden');
-                lastScrollY = currentScrollY;
-                return;
-            }
             
             if (currentScrollY > scrollThreshold) {
                 if (currentScrollY > lastScrollY) {
@@ -805,7 +710,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.panelc').forEach((panel) => {
         const galleryWrap = panel.querySelector('.gallery-wrap');
         if (galleryWrap) {
-            const isMobile = compactLayoutQuery.matches;
+            const isMobile = window.innerWidth <= 768;
             gsap.fromTo(galleryWrap, 
                 { opacity: 0, y: isMobile ? 40 : 80 },
                 {
@@ -823,29 +728,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    const autoplayVideos = [...document.querySelectorAll('video[autoplay]')];
-    const syncMotionPreference = event => {
-        prefersReducedMotion = event?.matches ?? reducedMotionQuery.matches;
-        document.documentElement.classList.toggle('reduce-motion', prefersReducedMotion);
-
-        autoplayVideos.forEach(video => {
-            if (prefersReducedMotion) {
-                video.pause();
-            } else {
-                video.play().catch(() => {});
-            }
-        });
-
-        if (prefersReducedMotion) {
-            gsap.set(
-                '.reveal-text, .gallery-wrap, .massive-text, .char-anim, .image-marquee, .about-p, .skills-chips',
-                { clearProps: 'opacity,transform' }
-            );
-        }
-    };
-
-    syncMotionPreference(reducedMotionQuery);
-    reducedMotionQuery.addEventListener?.('change', syncMotionPreference);
 
     // Toggle Projects Button click handler removed — button now acts as a direct anchor link to work.html
 
