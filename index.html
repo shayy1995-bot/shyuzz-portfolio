@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#020203">
     <title>Shyuzz Studio | Branding & Graphic Design</title>
     <meta name="description" content="Portfolio of Shay Yuz, brand & graphic designer. Bold identity design, exhibition graphics, murals, and visual storytelling.">
     
@@ -12,9 +13,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Outfit:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,700;1,800&family=Syne:wght@700;800&family=Caveat:wght@700&family=Mr+Dafoe&display=swap" rel="stylesheet">
     
     <!-- CSS Style -->
-    <link rel="stylesheet" href="main-theme.css?v=5.67">
+    <link rel="stylesheet" href="main-theme.css?v=5.72">
 </head>
 <body>
+    <a class="skip-link" href="#smooth-wrapper">Skip to content</a>
 
     <!-- Custom Cursor -->
     <div class="custom-cursor">
@@ -37,12 +39,12 @@
                 <div class="mini-gif-icon">
                     <img src="assets/Devil.gif" alt="Devil icon" class="header-mini-gif">
                 </div>
-                <a href="https://www.instagram.com/shyuzz.studio/" target="_blank" aria-label="Instagram">
+                <a href="https://www.instagram.com/shyuzz.studio/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
                     <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
                     </svg>
                 </a>
-                <a href="https://www.facebook.com/shay.yuz" target="_blank" aria-label="Facebook">
+                <a href="https://www.facebook.com/shay.yuz" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
                     <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.75z"/>
                     </svg>
@@ -50,7 +52,7 @@
             </div>
 
             <!-- Hamburger Button for mobile -->
-            <button class="mobile-menu-btn" aria-label="Toggle Menu">
+            <button class="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
                 <span class="bar"></span>
                 <span class="bar"></span>
             </button>
@@ -58,8 +60,8 @@
     </header>
 
     <!-- Fullscreen Mobile Menu -->
-    <div class="mobile-menu-overlay">
-        <nav class="mobile-nav">
+    <div class="mobile-menu-overlay" id="mobile-menu" aria-hidden="true" inert>
+        <nav class="mobile-nav" aria-label="Mobile navigation">
             <a href="#work" class="mobile-nav-link">Work</a>
             <a href="#about" class="mobile-nav-link">About</a>
             <a href="#contact" class="mobile-nav-link">Contact</a>
@@ -67,7 +69,7 @@
     </div>
 
     <!-- Main Container -->
-    <main id="smooth-wrapper">
+    <main id="smooth-wrapper" tabindex="-1">
         <div id="smooth-content">
 
             <!-- Panel 1: Pure Black Background -->
@@ -76,7 +78,7 @@
             <section class="hero-section">
                 <!-- Looping video background -->
                 <div class="hero-video-bg-container">
-                    <video src="assets/header-loop.mp4" autoplay muted loop playsinline class="hero-video-bg"></video>
+                    <video src="assets/header-loop.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true" class="hero-video-bg"></video>
                     <div class="hero-video-overlay"></div>
                 </div>
 
@@ -140,63 +142,63 @@
 
                         <!-- cutout1: Haifa Bus -->
                         <div class="image-marquee__item" data-project-id="red-bus">
-                            <img src="assets/cutouts/cutout1.png" alt="Haifa City Tour Bus" class="cutout-img cutout-img--default">
+                            <picture class="cutout-picture"><source media="(max-width: 768px), (max-width: 960px) and (max-height: 500px) and (hover: none)" srcset="assets/mobile-optimized/cutout-bus.webp"><img src="assets/cutouts/cutout1.png" alt="Haifa City Tour Bus" class="cutout-img cutout-img--default"></picture>
                             <div class="cutout-label">Haifa City Tour<br><span>Double decker bus branding</span></div>
                         </div>
 
                         <!-- cutout2: Andy Warhol rug + tattoo -->
                         <div class="image-marquee__item" data-project-id="gil-goren">
-                            <img src="assets/cutouts/cutout2.png" alt="Andy Warhol Banana Rug" class="cutout-img cutout-img--default">
+                            <picture class="cutout-picture"><source media="(max-width: 768px), (max-width: 960px) and (max-height: 500px) and (hover: none)" srcset="assets/mobile-optimized/cutout-rug.webp"><img src="assets/cutouts/cutout2.png" alt="Andy Warhol Banana Rug" class="cutout-img cutout-img--default"></picture>
                             <div class="cutout-label">Warhol-inspired rug<br><span>I made this rug & also tattooed it on my body</span></div>
                         </div>
 
                         <!-- cutout3: Scuba Diver -->
                         <div class="image-marquee__item" data-project-id="magical-summer">
-                            <img src="assets/cutouts/cutout3.png" alt="Scuba Diving Illustration" class="cutout-img cutout-img--default">
+                            <picture class="cutout-picture"><source media="(max-width: 768px), (max-width: 960px) and (max-height: 500px) and (hover: none)" srcset="assets/mobile-optimized/cutout-scuba.webp"><img src="assets/cutouts/cutout3.png" alt="Scuba Diving Illustration" class="cutout-img cutout-img--default"></picture>
                             <div class="cutout-label">Scuba Diving Illustration<br><span>Hand-painted vector art</span></div>
                         </div>
 
                         <!-- cutout4: Old cosplay/candy tin box inspiration -->
                         <div class="image-marquee__item" data-project-id="telma">
-                            <img src="assets/cutouts/cutout4.png" alt="Vintage Telma Candy Box" class="cutout-img cutout-img--default">
+                            <picture class="cutout-picture"><source media="(max-width: 768px), (max-width: 960px) and (max-height: 500px) and (hover: none)" srcset="assets/mobile-optimized/cutout-telma.webp"><img src="assets/cutouts/cutout4.png" alt="Vintage Telma Candy Box" class="cutout-img cutout-img--default"></picture>
                             <div class="cutout-label">Vintage Telma Tin Box<br><span>Inspired by old product packaging</span></div>
                         </div>
 
                         <!-- cutout5: Gumball Machine -->
                         <div class="image-marquee__item" data-project-id="family-festival">
-                            <img src="assets/cutouts/cutout5.png" alt="Gumball Machine Graphic" class="cutout-img cutout-img--default">
+                            <picture class="cutout-picture"><source media="(max-width: 768px), (max-width: 960px) and (max-height: 500px) and (hover: none)" srcset="assets/mobile-optimized/cutout-gumball.webp"><img src="assets/cutouts/cutout5.png" alt="Gumball Machine Graphic" class="cutout-img cutout-img--default"></picture>
                             <div class="cutout-label">Gumball Machine<br><span>Popping pop-art candy graphics</span></div>
                         </div>
 
                         <!-- cutout6: Crowned Duck -->
                         <div class="image-marquee__item" data-project-id="job-leap">
-                            <img src="assets/cutouts/cutout6.png" alt="Pink Duck with Golden Crown" class="cutout-img cutout-img--default">
+                            <picture class="cutout-picture"><source media="(max-width: 768px), (max-width: 960px) and (max-height: 500px) and (hover: none)" srcset="assets/mobile-optimized/cutout-duck.webp"><img src="assets/cutouts/cutout6.png" alt="Pink Duck with Golden Crown" class="cutout-img cutout-img--default"></picture>
                             <div class="cutout-label">Pink Duck with Crown<br><span>The queen of pop-art attitude</span></div>
                         </div>
 
                         <!-- Seamless loop duplicates -->
                         <div class="image-marquee__item" data-project-id="red-bus">
-                            <img src="assets/cutouts/cutout1.png" alt="Haifa City Tour Bus" class="cutout-img cutout-img--default">
+                            <picture class="cutout-picture"><source media="(max-width: 768px), (max-width: 960px) and (max-height: 500px) and (hover: none)" srcset="assets/mobile-optimized/cutout-bus.webp"><img src="assets/cutouts/cutout1.png" alt="Haifa City Tour Bus" class="cutout-img cutout-img--default"></picture>
                             <div class="cutout-label">Haifa City Tour<br><span>Double decker bus branding</span></div>
                         </div>
                         <div class="image-marquee__item" data-project-id="gil-goren">
-                            <img src="assets/cutouts/cutout2.png" alt="Andy Warhol Banana Rug" class="cutout-img cutout-img--default">
+                            <picture class="cutout-picture"><source media="(max-width: 768px), (max-width: 960px) and (max-height: 500px) and (hover: none)" srcset="assets/mobile-optimized/cutout-rug.webp"><img src="assets/cutouts/cutout2.png" alt="Andy Warhol Banana Rug" class="cutout-img cutout-img--default"></picture>
                             <div class="cutout-label">Warhol-inspired rug<br><span>I made this rug & also tattooed it on my body</span></div>
                         </div>
                         <div class="image-marquee__item" data-project-id="magical-summer">
-                            <img src="assets/cutouts/cutout3.png" alt="Scuba Diving Illustration" class="cutout-img cutout-img--default">
+                            <picture class="cutout-picture"><source media="(max-width: 768px), (max-width: 960px) and (max-height: 500px) and (hover: none)" srcset="assets/mobile-optimized/cutout-scuba.webp"><img src="assets/cutouts/cutout3.png" alt="Scuba Diving Illustration" class="cutout-img cutout-img--default"></picture>
                             <div class="cutout-label">Scuba Diving Illustration<br><span>Hand-painted vector art</span></div>
                         </div>
                         <div class="image-marquee__item" data-project-id="telma">
-                            <img src="assets/cutouts/cutout4.png" alt="Vintage Telma Candy Box" class="cutout-img cutout-img--default">
+                            <picture class="cutout-picture"><source media="(max-width: 768px), (max-width: 960px) and (max-height: 500px) and (hover: none)" srcset="assets/mobile-optimized/cutout-telma.webp"><img src="assets/cutouts/cutout4.png" alt="Vintage Telma Candy Box" class="cutout-img cutout-img--default"></picture>
                             <div class="cutout-label">Vintage Telma Tin Box<br><span>Inspired by old product packaging</span></div>
                         </div>
                         <div class="image-marquee__item" data-project-id="family-festival">
-                            <img src="assets/cutouts/cutout5.png" alt="Gumball Machine Graphic" class="cutout-img cutout-img--default">
+                            <picture class="cutout-picture"><source media="(max-width: 768px), (max-width: 960px) and (max-height: 500px) and (hover: none)" srcset="assets/mobile-optimized/cutout-gumball.webp"><img src="assets/cutouts/cutout5.png" alt="Gumball Machine Graphic" class="cutout-img cutout-img--default"></picture>
                             <div class="cutout-label">Gumball Machine<br><span>Popping pop-art candy graphics</span></div>
                         </div>
                         <div class="image-marquee__item" data-project-id="job-leap">
-                            <img src="assets/cutouts/cutout6.png" alt="Pink Duck with Golden Crown" class="cutout-img cutout-img--default">
+                            <picture class="cutout-picture"><source media="(max-width: 768px), (max-width: 960px) and (max-height: 500px) and (hover: none)" srcset="assets/mobile-optimized/cutout-duck.webp"><img src="assets/cutouts/cutout6.png" alt="Pink Duck with Golden Crown" class="cutout-img cutout-img--default"></picture>
                             <div class="cutout-label">Pink Duck with Crown<br><span>The queen of pop-art attitude</span></div>
                         </div>
 
@@ -282,7 +284,7 @@
                                     <div class="project-block">
                                         <div class="gallery-wrap">
                                             <div class="gallery">
-                                                <img src="assets/books/starnge eddiction/Book_Mockup_01.png" alt="“Strange Addiction” Book Design" class="project-img">
+                                                <picture class="project-picture"><source media="(max-width: 768px), (max-width: 960px) and (max-height: 500px) and (hover: none)" srcset="assets/mobile-optimized/work-strange-addiction.webp"><img src="assets/books/starnge eddiction/Book_Mockup_01.png" alt="“Strange Addiction” Book Design" class="project-img" width="2500" height="1800" loading="lazy" decoding="async"></picture>
                                             </div>
                                         </div>
                                     </div>
@@ -297,7 +299,7 @@
                                     <div class="project-block">
                                         <div class="gallery-wrap">
                                             <div class="gallery">
-                                                <img src="assets/posters/Motherland/ENGLISH POSTERS.png" alt="“Motherland” Poster Series" class="project-img">
+                                                <picture class="project-picture"><source media="(max-width: 768px), (max-width: 960px) and (max-height: 500px) and (hover: none)" srcset="assets/mobile-optimized/work-motherland.webp"><img src="assets/posters/Motherland/ENGLISH POSTERS.png" alt="“Motherland” Poster Series" class="project-img" width="8100" height="12000" loading="lazy" decoding="async"></picture>
                                             </div>
                                         </div>
                                     </div>
@@ -312,7 +314,7 @@
                                     <div class="project-block">
                                         <div class="gallery-wrap">
                                             <div class="gallery">
-                                                <img src="assets/branding/job-leap-branding/flyer-mockup.jpg" alt="Job Leap Conference Branding" class="project-img">
+                                                <picture class="project-picture"><source media="(max-width: 768px), (max-width: 960px) and (max-height: 500px) and (hover: none)" srcset="assets/mobile-optimized/work-job-leap.webp"><img src="assets/branding/job-leap-branding/flyer-mockup.jpg" alt="Job Leap Conference Branding" class="project-img" width="405" height="537" loading="lazy" decoding="async"></picture>
                                             </div>
                                         </div>
                                     </div>
@@ -327,7 +329,7 @@
                                     <div class="project-block">
                                         <div class="gallery-wrap">
                                             <div class="gallery">
-                                                <img src="assets/murals/Garin%20Tzabar%20%7C%20Community%20Wall%20Art/540514125_1171119641713980_4907827523360123064_n.jpg" alt="Garin Tzabar Community Wall Art" class="project-img">
+                                                <picture class="project-picture"><source media="(max-width: 768px), (max-width: 960px) and (max-height: 500px) and (hover: none)" srcset="assets/mobile-optimized/work-garin-tzabar.webp"><img src="assets/murals/Garin%20Tzabar%20%7C%20Community%20Wall%20Art/540514125_1171119641713980_4907827523360123064_n.jpg" alt="Garin Tzabar Community Wall Art" class="project-img" width="1600" height="1280" loading="lazy" decoding="async"></picture>
                                             </div>
                                         </div>
                                     </div>
@@ -342,7 +344,7 @@
                                     <div class="project-block">
                                         <div class="gallery-wrap">
                                             <div class="gallery">
-                                                <img src="assets/murals/Papa%20Bakery/IMG_3312.jpeg" alt="Papa Bakery Mural" class="project-img">
+                                                <picture class="project-picture"><source media="(max-width: 768px), (max-width: 960px) and (max-height: 500px) and (hover: none)" srcset="assets/mobile-optimized/work-papa-bakery.webp"><img src="assets/murals/Papa%20Bakery/IMG_3312.jpeg" alt="Papa Bakery Mural" class="project-img" width="1600" height="1200" loading="lazy" decoding="async"></picture>
                                             </div>
                                         </div>
                                     </div>
@@ -357,7 +359,7 @@
                                     <div class="project-block">
                                         <div class="gallery-wrap">
                                             <div class="gallery">
-                                                <img src="assets/branding/Pop%20Art%20Family%20Festival/DL-56246%20POP%20ART%20FAMILIES.png" alt="Pop Art Family Festival" class="project-img">
+                                                <picture class="project-picture"><source media="(max-width: 768px), (max-width: 960px) and (max-height: 500px) and (hover: none)" srcset="assets/mobile-optimized/work-pop-art-festival.webp"><img src="assets/branding/Pop%20Art%20Family%20Festival/DL-56246%20POP%20ART%20FAMILIES.png" alt="Pop Art Family Festival" class="project-img" width="1600" height="2249" loading="lazy" decoding="async"></picture>
                                             </div>
                                         </div>
                                     </div>
@@ -372,7 +374,7 @@
                                     <div class="project-block">
                                         <div class="gallery-wrap">
                                             <div class="gallery">
-                                                <img src="assets/branding/Haifa%20Museums%20Promotional%20Poster%20Series/DL-57304%20Passover%20HMS%20Banners%20%D7%A4%D7%9C%D7%96%D7%9E%D7%94%201600x916.png" alt="Haifa Museums Poster Design" class="project-img">
+                                                <picture class="project-picture"><source media="(max-width: 768px), (max-width: 960px) and (max-height: 500px) and (hover: none)" srcset="assets/mobile-optimized/work-haifa-museums.webp"><img src="assets/branding/Haifa%20Museums%20Promotional%20Poster%20Series/DL-57304%20Passover%20HMS%20Banners%20%D7%A4%D7%9C%D7%96%D7%9E%D7%94%201600x916.png" alt="Haifa Museums Poster Design" class="project-img" width="1600" height="916" loading="lazy" decoding="async"></picture>
                                             </div>
                                         </div>
                                     </div>
@@ -387,7 +389,7 @@
 
                     <!-- Custom Decorative Ribbon VIEW ALL button (Idyllic Style) -->
                     <div class="view-more-btn-container">
-                        <a href="work/" target="_blank" class="view-more-custom-btn" id="toggle-projects-btn" style="text-decoration: none !important;">
+                        <a href="work/" target="_blank" rel="noopener noreferrer" class="view-more-custom-btn" id="toggle-projects-btn" style="text-decoration: none !important;">
                             <svg viewBox="0 0 420 100" class="ribbon-arrow-svg">
                                 <!-- Outer Arrow (Pink with border) -->
                                 <path class="ribbon-path" d="M 35 20 L 270 20 C 282 20, 284 42, 288 45 C 282 42, 280 15, 295 15 C 315 15, 340 32, 390 50 L 340 68 C 315 85, 305 85, 295 85 C 280 85, 282 58, 288 55 C 284 58, 282 80, 270 80 L 35 80 L 53 50 Z" 
@@ -439,7 +441,7 @@
                             <!-- Person 1: Creative Director -->
                             <div class="person person-1 reveal">
                                 <div class="person__image">
-                                    <img src="assets/Bubble_Shay.gif" alt="The Visionary" class="person-img">
+                                    <img src="assets/Bubble_Shay.gif" alt="The Visionary" class="person-img" width="1920" height="1080" loading="lazy" decoding="async">
                                 </div>
                                 <h4 class="person__name">The Director</h4>
                                 <div class="person__position">Creative Vision & Chaos</div>
@@ -449,7 +451,7 @@
                             <!-- Person 2: Font Obsessive -->
                             <div class="person person-2 reveal">
                                 <div class="person__image">
-                                    <img src="assets/דגי_דג.gif" alt="The Font Obsessive" class="person-img">
+                                    <img src="assets/דגי_דג.gif" alt="The Font Obsessive" class="person-img" width="1080" height="1920" loading="lazy" decoding="async">
                                 </div>
                                 <h4 class="person__name">The Typographer</h4>
                                 <div class="person__position">Pixel-Perfect Layouts</div>
@@ -459,7 +461,7 @@
                             <!-- Person 3: Sassy Coordinator -->
                             <div class="person person-3 reveal">
                                 <div class="person__image">
-                                    <img src="assets/קוסם_כתום.gif" alt="The Sassy Coordinator" class="person-img">
+                                    <img src="assets/קוסם_כתום.gif" alt="The Sassy Coordinator" class="person-img" width="1080" height="1920" loading="lazy" decoding="async">
                                 </div>
                                 <h4 class="person__name">The Sassy Mind</h4>
                                 <div class="person__position">Coffee & Sarcasm Injector</div>
@@ -486,7 +488,7 @@
                 
                 <!-- Infinite Marquee -->
                 <div class="marquee-wrapper">
-                    <div class="marquee-content">
+                    <div class="marquee-content" aria-hidden="true">
                         <span>TALK TO ME • CONTACT SHYUZZ • LET'S DESIGN SOMETHING SASSY •</span>
                         <span>TALK TO ME • CONTACT SHYUZZ • LET'S DESIGN SOMETHING SASSY •</span>
                         <span>TALK TO ME • CONTACT SHYUZZ • LET'S DESIGN SOMETHING SASSY •</span>
@@ -498,7 +500,7 @@
                     <div class="contact-grid-split">
                         <!-- Left side: The custom GIF (Flush/Full-height) -->
                         <div class="contact-media-column">
-                            <img src="assets/bottom-section/bottom_gif.gif" alt="Shyuzz Creative Vibe" class="contact-gif-media">
+                            <img src="assets/bottom-section/bottom_gif.gif" alt="Shyuzz Creative Vibe" class="contact-gif-media" width="500" height="282" loading="lazy" decoding="async">
                         </div>
 
                         <!-- Right side: The text and contact links styled like the form -->
@@ -518,7 +520,7 @@
                                 </div>
                                 <div class="contact-link-row">
                                     <span class="contact-link-label">Instagram</span>
-                                    <a href="https://www.instagram.com/shyuzz.studio/" target="_blank" class="contact-link-value">@shyuzz.studio</a>
+                                    <a href="https://www.instagram.com/shyuzz.studio/" target="_blank" rel="noopener noreferrer" class="contact-link-value">@shyuzz.studio</a>
                                 </div>
                             </div>
                         </div>
@@ -536,8 +538,8 @@
     </main>
 
     <!-- Case Study Fullscreen Animated Overlay (Modal) -->
-    <div class="project-modal" id="project-modal">
-        <button class="modal-close-btn" aria-label="Close Case Study">
+    <div class="project-modal" id="project-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-title">
+        <button class="modal-close-btn" type="button" aria-label="Close case study">
             <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="18" y1="6" x2="6" y2="18"></line>
                 <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -576,6 +578,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
     <!-- Main JS Code -->
-    <script src="index.js?v=5.67"></script>
+    <script src="index.js?v=5.72"></script>
 </body>
 </html>
