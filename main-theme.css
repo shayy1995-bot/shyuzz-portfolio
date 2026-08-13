@@ -98,6 +98,18 @@ a {
     transform: translateY(0);
 }
 
+.visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
 /* Native Scrollbar Style (Fast & Smooth) */
 ::-webkit-scrollbar {
     width: 8px;
@@ -298,6 +310,14 @@ a {
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+
+.mini-gif-icon picture,
+.person__image picture,
+.contact-media-column picture {
+    display: block;
+    width: 100%;
+    height: 100%;
 }
 
 /* Mobile Menu Button */
@@ -723,8 +743,12 @@ a {
     overflow: visible;
     transform-origin: center; /* Idyllic: center */
     transition: transform 0.35s ease; /* Idyllic: 0.35s ease */
-    cursor: pointer;
+    cursor: default;
     z-index: 1;
+}
+
+.image-marquee__item[role="button"] {
+    cursor: pointer;
 }
 
 /* Idyllic: rotate(-4deg) translateY(-6px) */
@@ -794,6 +818,11 @@ a {
 .image-marquee__item:hover .cutout-label {
     opacity: 1;
     transform: translateX(-50%) translateY(0px);
+}
+
+.image-marquee__item[role="button"]:focus-visible .cutout-label {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
 }
 
 /* Image styles — matches Idyllic exactly */
@@ -1739,6 +1768,8 @@ a {
     cursor: pointer;
     z-index: 2002;
     padding: 10px;
+    width: 48px;
+    height: 48px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2718,6 +2749,15 @@ a {
     padding: 15px;
 }
 
+.filter-empty {
+    max-width: 42rem;
+    margin: -3rem auto 5rem;
+    padding: 0 var(--container-padding);
+    color: var(--color-text-muted);
+    font-size: 1rem;
+    text-align: center;
+}
+
 .portfolio-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -2765,6 +2805,11 @@ a {
     transform: scale(1.08);
 }
 
+.grid-item-link:focus-visible img,
+.grid-item-link:focus-visible video {
+    transform: scale(1.08);
+}
+
 .grid-item span.name {
     position: absolute;
     bottom: 0;
@@ -2792,6 +2837,11 @@ a {
 }
 
 .grid-item:hover span.name {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.grid-item-link:focus-visible span.name {
     opacity: 1;
     transform: translateY(0);
 }

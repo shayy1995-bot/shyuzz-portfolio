@@ -5,6 +5,11 @@
 document.addEventListener('DOMContentLoaded', () => {
     // Register GSAP ScrollTrigger
     gsap.registerPlugin(ScrollTrigger);
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const compactLayoutQuery = window.matchMedia(
+        '(max-width: 768px), (max-width: 960px) and (max-height: 500px) and (hover: none)'
+    );
+    let prefersReducedMotion = reducedMotionQuery.matches;
 
     // 1. Projects Database (Consistent with index.js database)
     const projectsData = {
@@ -49,7 +54,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 { type: 'image', path: 'assets/murals/Garin Tzabar | Community Wall Art/540514125_1171119641713980_4907827523360123064_n.jpg' },
                 { type: 'image', path: 'assets/murals/Garin Tzabar | Community Wall Art/538530753_1171119625047315_2672241607695226882_n.jpg' },
                 { type: 'image', path: 'assets/murals/Garin Tzabar | Community Wall Art/sdסופי.png' },
-                { type: 'video', path: 'assets/murals/Garin Tzabar | Community Wall Art/Untitled.mp4' }
             ]
         },
         'papa-bakery': {
@@ -95,7 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 { type: 'image', path: 'assets/branding/Pop Art Family Festival/DL-56246 POP ART FAMILIES banners - Social-Cover 851-315.jpg' },
                 { type: 'image', path: 'assets/branding/Pop Art Family Festival/DL-56246 POP ART FAMILIES banners - Social-Insta 1080x1920.jpg' },
                 { type: 'image', path: 'assets/branding/Pop Art Family Festival/standing-billboard-template-front-shop.png' },
-                { type: 'image', path: 'assets/branding/Pop Art Family Festival/ _.jpg' }
+                { type: 'image', path: 'assets/branding/Pop Art Family Festival/סמי עופר.jpg' }
             ]
         },
         'museums-campaign': {
@@ -319,95 +323,128 @@ document.addEventListener('DOMContentLoaded', () => {
     // 2. Custom Cursor Follower
     const cursor = document.querySelector('.custom-cursor');
     const cursorText = document.querySelector('.cursor-text');
-    let mouseX = 0, mouseY = 0;
-    let cursorX = 0, cursorY = 0;
+    const useCustomCursor = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+        && !prefersReducedMotion;
 
-    document.addEventListener('mousemove', (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-    });
+    if (cursor && cursorText && useCustomCursor) {
+        let mouseX = 0, mouseY = 0;
+        let cursorX = 0, cursorY = 0;
 
-    const updateCursor = () => {
-        cursorX += (mouseX - cursorX) * 0.15;
-        cursorY += (mouseY - cursorY) * 0.15;
-        
-        gsap.set(cursor, {
-            x: cursorX,
-            y: cursorY
+        document.addEventListener('mousemove', event => {
+            mouseX = event.clientX;
+            mouseY = event.clientY;
         });
-        
+
+        const updateCursor = () => {
+            cursorX += (mouseX - cursorX) * 0.15;
+            cursorY += (mouseY - cursorY) * 0.15;
+            gsap.set(cursor, { x: cursorX, y: cursorY });
+            requestAnimationFrame(updateCursor);
+        };
         requestAnimationFrame(updateCursor);
-    };
-    requestAnimationFrame(updateCursor);
 
-    // Hover interactive elements to update cursor shape
-    const setupCursorHovers = () => {
-        const interactiveElements = document.querySelectorAll('a, button, select, .grid-item-link');
-        interactiveElements.forEach(elem => {
-            // Remove previous listeners to prevent duplicates
-            elem.removeEventListener('mouseenter', onMouseEnter);
-            elem.removeEventListener('mouseleave', onMouseLeave);
-            
-            elem.addEventListener('mouseenter', onMouseEnter);
-            elem.addEventListener('mouseleave', onMouseLeave);
+        document.querySelectorAll('a, button, select').forEach(element => {
+            element.addEventListener('mouseenter', () => {
+                cursor.classList.add('hovered');
+                cursorText.innerText = element.classList.contains('grid-item-link') ? 'VIEW' : 'GO';
+                cursorText.style.color = '#0b0b0d';
+            });
+            element.addEventListener('mouseleave', () => cursor.classList.remove('hovered'));
         });
-    };
 
-    const onMouseEnter = (e) => {
-        cursor.classList.add('hovered');
-        const elem = e.currentTarget;
-        if (elem.classList.contains('grid-item-link')) {
-            cursorText.innerText = 'VIEW';
-            cursorText.style.color = '#0b0b0d';
-        } else {
-            cursorText.innerText = 'GO';
-            cursorText.style.color = '#0b0b0d';
-        }
-    };
-
-    const onMouseLeave = () => {
-        cursor.classList.remove('hovered');
-    };
-
-    setupCursorHovers();
-
-    // Hide cursor when leaving window
-    document.addEventListener('mouseleave', () => {
-        gsap.to(cursor, { opacity: 0, duration: 0.3 });
-    });
-    document.addEventListener('mouseenter', () => {
-        gsap.to(cursor, { opacity: 1, duration: 0.3 });
-    });
+        document.addEventListener('mouseleave', () => {
+            gsap.to(cursor, { opacity: 0, duration: 0.3 });
+        });
+        document.addEventListener('mouseenter', () => {
+            gsap.to(cursor, { opacity: 1, duration: 0.3 });
+        });
+    } else if (cursor) {
+        cursor.hidden = true;
+    }
 
     // 3. Hamburger Menu Toggle (Native Scroll)
     const menuBtn = document.querySelector('.mobile-menu-btn');
     const menuOverlay = document.querySelector('.mobile-menu-overlay');
-    const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+    const mobileLinks = [...document.querySelectorAll('.mobile-nav-link')];
+    let menuLastFocused = null;
+    let menuFocusTimer = null;
 
-    const toggleMenu = () => {
-        menuBtn.classList.toggle('active');
-        menuOverlay.classList.toggle('active');
-        
-        if (menuOverlay.classList.contains('active')) {
-            document.body.style.overflow = 'hidden';
-            gsap.fromTo(mobileLinks, 
-                { opacity: 0, y: 30, skewY: 5 }, 
-                { opacity: 1, y: 0, skewY: 0, stagger: 0.1, duration: 0.6, ease: 'power4.out', delay: 0.3 }
-            );
+    const setMenuState = (open, { restoreFocus = true } = {}) => {
+        if (menuFocusTimer !== null) {
+            window.clearTimeout(menuFocusTimer);
+            menuFocusTimer = null;
+        }
+
+        menuBtn.classList.toggle('active', open);
+        menuOverlay.classList.toggle('active', open);
+        document.body.classList.toggle('menu-open', open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+        menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        menuOverlay.setAttribute('aria-hidden', String(!open));
+        menuOverlay.inert = !open;
+
+        if (open) {
+            menuLastFocused = document.activeElement;
+            document.querySelector('.main-header')?.classList.remove('header-hidden');
+
+            if (!prefersReducedMotion) {
+                gsap.fromTo(
+                    mobileLinks,
+                    { opacity: 0, y: 30, skewY: 5 },
+                    { opacity: 1, y: 0, skewY: 0, stagger: 0.1, duration: 0.6, ease: 'power4.out', delay: 0.2 }
+                );
+            } else {
+                gsap.set(mobileLinks, { clearProps: 'all' });
+            }
+
+            menuFocusTimer = window.setTimeout(() => {
+                mobileLinks[0]?.focus();
+                menuFocusTimer = null;
+            }, 80);
         } else {
-            document.body.style.overflow = 'auto';
+            gsap.set(mobileLinks, { clearProps: 'opacity,transform' });
+            if (restoreFocus && menuLastFocused instanceof HTMLElement) {
+                menuLastFocused.focus();
+            }
         }
     };
 
-    menuBtn.addEventListener('click', toggleMenu);
-    
-    mobileLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            menuBtn.classList.remove('active');
-            menuOverlay.classList.remove('active');
-            document.body.style.overflow = 'auto';
-        });
+    menuBtn.addEventListener('click', () => {
+        setMenuState(!menuOverlay.classList.contains('active'));
     });
+
+    mobileLinks.forEach(link => {
+        link.addEventListener('click', () => setMenuState(false, { restoreFocus: false }));
+    });
+
+    document.addEventListener('keydown', event => {
+        if (!menuOverlay.classList.contains('active')) return;
+
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            setMenuState(false);
+            return;
+        }
+
+        if (event.key !== 'Tab') return;
+        const focusable = [menuBtn, ...mobileLinks];
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+        }
+    });
+
+    window.addEventListener('resize', () => {
+        if (!compactLayoutQuery.matches && menuOverlay.classList.contains('active')) {
+            setMenuState(false, { restoreFocus: false });
+        }
+    }, { passive: true });
 
     // 4. Smart revealing header scroll handler
     const header = document.querySelector('.main-header');
@@ -439,10 +476,33 @@ document.addEventListener('DOMContentLoaded', () => {
     const gridItems = document.querySelectorAll('.grid-item');
     const selectCategory = document.getElementById('filter-category');
     const selectStyle = document.getElementById('filter-style');
+    const filterEmpty = document.getElementById('filter-empty');
 
-    const filterGrid = () => {
+    const applyGridFilter = () => {
         const catVal = selectCategory.value;
         const styleVal = selectStyle.value;
+        let visibleCount = 0;
+
+        gridItems.forEach(item => {
+            const itemCat = item.getAttribute('data-category');
+            const itemStyle = item.getAttribute('data-style');
+            const matchesCat = catVal === 'all' || itemCat === catVal;
+            const matchesStyle = styleVal === 'all' || itemStyle === styleVal;
+            const shouldShow = matchesCat && matchesStyle;
+
+            item.classList.toggle('hide', !shouldShow);
+            item.setAttribute('aria-hidden', String(!shouldShow));
+            if (shouldShow) visibleCount += 1;
+        });
+
+        filterEmpty.hidden = visibleCount !== 0;
+    };
+
+    const filterGrid = () => {
+        if (prefersReducedMotion) {
+            applyGridFilter();
+            return;
+        }
 
         // Slide down and fade out transition for premium feel
         gsap.to(grid, {
@@ -450,19 +510,7 @@ document.addEventListener('DOMContentLoaded', () => {
             y: 20,
             duration: 0.3,
             onComplete: () => {
-                gridItems.forEach(item => {
-                    const itemCat = item.getAttribute('data-category');
-                    const itemStyle = item.getAttribute('data-style');
-
-                    const matchesCat = (catVal === 'all' || itemCat === catVal);
-                    const matchesStyle = (styleVal === 'all' || itemStyle === styleVal);
-
-                    if (matchesCat && matchesStyle) {
-                        item.classList.remove('hide');
-                    } else {
-                        item.classList.add('hide');
-                    }
-                });
+                applyGridFilter();
 
                 // Fade back in and slide up
                 gsap.to(grid, {
@@ -485,10 +533,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalTitle = document.getElementById('modal-title');
     const modalDesc = document.getElementById('modal-desc');
     const modalGallery = document.getElementById('modal-gallery');
+    let modalLastFocused = null;
 
     const openCaseStudy = (projectId) => {
         const data = projectsData[projectId];
         if (!data) return;
+        modalLastFocused = document.activeElement;
 
         // Feed details
         modalTag.innerText = data.tag;
@@ -497,47 +547,63 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Clear previous images and load new ones
         modalGallery.innerHTML = '';
-        data.media.forEach(item => {
+        data.media.forEach((item, index) => {
             if (item.type === 'image') {
                 const img = document.createElement('img');
                 img.src = encodeURI('../' + item.path);
-                img.alt = data.title;
+                img.alt = `${data.title} — project image ${index + 1}`;
                 img.loading = 'lazy';
+                img.decoding = 'async';
                 modalGallery.appendChild(img);
             } else if (item.type === 'video') {
                 const video = document.createElement('video');
                 video.src = encodeURI('../' + item.path);
                 video.controls = true;
-                video.autoplay = true;
+                video.autoplay = !prefersReducedMotion;
                 video.loop = true;
                 video.muted = true;
                 video.playsInline = true;
+                video.preload = 'metadata';
+                video.setAttribute('aria-label', `${data.title} — project video ${index + 1}`);
                 modalGallery.appendChild(video);
             }
         });
 
         // Block background scroll
         document.documentElement.style.overflow = 'hidden';
-        document.body.style.overflow = 'hidden';
+        document.body.classList.add('modal-open');
+        modal.setAttribute('aria-hidden', 'false');
 
         // Animate modal open
         gsap.set(modal, { display: 'block' });
         gsap.fromTo(modal, 
             { opacity: 0, yPercent: 40 },
-            { opacity: 1, yPercent: 0, duration: 0.6, ease: 'power3.out' }
+            {
+                opacity: 1,
+                yPercent: 0,
+                duration: prefersReducedMotion ? 0 : 0.6,
+                ease: 'power3.out'
+            }
         );
+        window.requestAnimationFrame(() => closeBtn.focus());
     };
 
     const closeCaseStudy = () => {
         gsap.to(modal, {
             opacity: 0,
             yPercent: 40,
-            duration: 0.4,
+            duration: prefersReducedMotion ? 0 : 0.4,
+            ease: 'power3.in',
             onComplete: () => {
                 gsap.set(modal, { display: 'none' });
                 // Restore scroll
                 document.documentElement.style.overflow = '';
-                document.body.style.overflow = '';
+                document.body.classList.remove('modal-open');
+                modal.setAttribute('aria-hidden', 'true');
+                modalGallery.querySelectorAll('video').forEach(video => video.pause());
+                if (modalLastFocused instanceof HTMLElement) {
+                    modalLastFocused.focus();
+                }
             }
         });
     };
@@ -545,12 +611,25 @@ document.addEventListener('DOMContentLoaded', () => {
     // Attach trigger clicks
     const projectLinks = document.querySelectorAll('.grid-item-link');
     projectLinks.forEach(link => {
+        const projectId = link.getAttribute('data-project-id');
+        const data = projectsData[projectId];
+        if (!data) return;
+
+        link.setAttribute('role', 'button');
+        link.setAttribute('aria-haspopup', 'dialog');
+        link.setAttribute('aria-controls', 'project-modal');
+        link.setAttribute('aria-label', `View case study: ${data.title}`);
+        link.setAttribute('href', '#project-modal');
+
         link.addEventListener('click', (e) => {
             e.preventDefault();
-            const projectId = link.getAttribute('data-project-id');
-            if (projectId) {
-                openCaseStudy(projectId);
-            }
+            openCaseStudy(projectId);
+        });
+
+        link.addEventListener('keydown', event => {
+            if (event.key !== ' ') return;
+            event.preventDefault();
+            openCaseStudy(projectId);
         });
     });
 
@@ -560,16 +639,41 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && modal.style.display === 'block') {
             closeCaseStudy();
+            return;
+        }
+
+        if (e.key === 'Tab' && modal.style.display === 'block') {
+            const focusable = [...modal.querySelectorAll(
+                'button:not([disabled]), a[href], video[controls], [tabindex]:not([tabindex="-1"])'
+            )].filter(element => !element.hasAttribute('hidden'));
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last?.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first?.focus();
+            }
         }
     });
 
-    // Staggered grid item entry animation
-    gsap.from('.grid-item', {
-        opacity: 0,
-        y: 50,
-        stagger: 0.1,
-        duration: 0.8,
-        ease: 'power3.out',
-        delay: 0.2
-    });
+    const syncMotionPreference = event => {
+        prefersReducedMotion = event?.matches ?? reducedMotionQuery.matches;
+        document.documentElement.classList.toggle('reduce-motion', prefersReducedMotion);
+    };
+    syncMotionPreference(reducedMotionQuery);
+    reducedMotionQuery.addEventListener?.('change', syncMotionPreference);
+
+    if (!prefersReducedMotion) {
+        gsap.from('.grid-item', {
+            opacity: 0,
+            y: 50,
+            stagger: 0.06,
+            duration: 0.8,
+            ease: 'power3.out',
+            delay: 0.2
+        });
+    }
 });

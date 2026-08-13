@@ -53,8 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
             media: [
                 { type: 'image', path: 'assets/murals/Garin Tzabar | Community Wall Art/540514125_1171119641713980_4907827523360123064_n.jpg' },
                 { type: 'image', path: 'assets/murals/Garin Tzabar | Community Wall Art/538530753_1171119625047315_2672241607695226882_n.jpg' },
-                { type: 'image', path: 'assets/murals/Garin Tzabar | Community Wall Art/sdסופי.png' },
-                { type: 'video', path: 'assets/murals/Garin Tzabar | Community Wall Art/Untitled.mp4' }
+                { type: 'image', path: 'assets/murals/Garin Tzabar | Community Wall Art/sdסופי.png' }
             ]
         },
         'papa-bakery': {
@@ -91,6 +90,45 @@ document.addEventListener('DOMContentLoaded', () => {
                 { type: 'image', path: 'assets/branding/Haifa Museums Promotional Poster Series/DL-56083 Japan Craft post2.jpeg' },
                 { type: 'image', path: 'assets/branding/Haifa Museums Promotional Poster Series/DL-56421 41th Film Festival Ad.jpg' },
                 { type: 'image', path: 'assets/branding/Haifa Museums Promotional Poster Series/DL-56422 Tisrei Holiday AD.jpg' }
+            ]
+        },
+        'strange-addiction': {
+            tag: 'Book & Editorial Design',
+            title: '“Strange Addiction” Book Design',
+            desc: 'This project hilariously unravels the tapestry of everyday addictions we all secretly nurture. As naughty as they may be, we\'ve got these tiny obsessions we wish we could bid farewell. Yet, here we are, cheers to persistently indulging in these quirks that make life amusingly unpredictable!',
+            media: [
+                { type: 'image', path: 'assets/books/starnge eddiction/Book_Mockup_01.png' },
+                { type: 'image', path: 'assets/books/starnge eddiction/Book_Mockup_03.png' },
+                { type: 'image', path: 'assets/books/starnge eddiction/Book_Mockup_04.png' },
+                { type: 'image', path: 'assets/books/starnge eddiction/Book_Mockup_06.png' },
+                { type: 'image', path: 'assets/books/starnge eddiction/Book_Mockup_07.png' },
+                { type: 'image', path: 'assets/books/starnge eddiction/Book_Mockup_08.png' }
+            ]
+        },
+        'motherland': {
+            tag: 'Poster Series',
+            title: '“Motherland” Poster Series',
+            desc: 'A conceptual set of multilingual graphic posters exploring visual tension and identity. Integrates Hebrew and English typographic hierarchies with structured vector design blocks to represent historical dialogues.',
+            media: [
+                { type: 'image', path: 'assets/posters/Motherland/ENGLISH POSTERS.png' },
+                { type: 'image', path: 'assets/posters/Motherland/ENGLISH POSTERS2.png' },
+                { type: 'image', path: 'assets/posters/Motherland/ENGLISH POSTERS3.png' },
+                { type: 'image', path: 'assets/posters/Motherland/ENGLISH POSTERS5.png' },
+                { type: 'image', path: 'assets/posters/Motherland/HEBREW POSTERS .png' },
+                { type: 'image', path: 'assets/posters/Motherland/HEBREW POSTERS 2.png' },
+                { type: 'image', path: 'assets/posters/Motherland/HEBREW POSTERS 3.png' },
+                { type: 'image', path: 'assets/posters/Motherland/HEBREW POSTERS 5.png' }
+            ]
+        },
+        'job-leap': {
+            tag: 'Identity • Event Branding',
+            title: 'Job Leap Conference Branding',
+            desc: 'Event branding and visual design created for the Ministry of Aliyah and Integration. The conference focused on job searching and professional integration for new immigrants, connecting them with diverse industries. Designed as part of my work at “Dotan-Lidgi” Studio.',
+            media: [
+                { type: 'image', path: 'assets/branding/job-leap-branding/map-folded-flyer-mockup.jpg' },
+                { type: 'image', path: 'assets/branding/job-leap-branding/flyer-multi-language.png' },
+                { type: 'image', path: 'assets/branding/job-leap-branding/artboard-1.png' },
+                { type: 'image', path: 'assets/branding/job-leap-branding/flyer-mockup.jpg' }
             ]
         },
         'bayer': {
@@ -249,7 +287,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
 
     // 4. Hero Section Animations (Text & Sticker)
-    gsap.from('.title-line', {
+    const animateIfPresent = (selector, vars) => {
+        if (document.querySelector(selector)) {
+            gsap.from(selector, vars);
+        }
+    };
+
+    animateIfPresent('.title-line', {
         yPercent: 100,
         stagger: 0.15,
         duration: 1.2,
@@ -257,7 +301,7 @@ document.addEventListener('DOMContentLoaded', () => {
         delay: 0.2
     });
 
-    gsap.from('.hero-subtitle', {
+    animateIfPresent('.hero-subtitle', {
         opacity: 0,
         y: 20,
         duration: 1,
@@ -265,7 +309,7 @@ document.addEventListener('DOMContentLoaded', () => {
         delay: 1
     });
 
-    gsap.from('.hero-brand-sticker', {
+    animateIfPresent('.hero-brand-sticker', {
         scale: 0.8,
         opacity: 0,
         rotation: -10,
@@ -274,7 +318,7 @@ document.addEventListener('DOMContentLoaded', () => {
         delay: 1.2
     });
 
-    gsap.from('.hero-text-card', {
+    animateIfPresent('.hero-text-card', {
         opacity: 0,
         y: 30,
         duration: 1,
@@ -618,7 +662,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Animate modal open
         gsap.set(modal, { display: 'block' });
-        closeBtn.focus();
         gsap.fromTo(modal, 
             { opacity: 0, yPercent: 40 },
             {
@@ -628,6 +671,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 ease: 'power3.out'
             }
         );
+        window.requestAnimationFrame(() => closeBtn.focus());
     };
 
     const closeCaseStudy = () => {
@@ -650,14 +694,19 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // Attach click events to project blocks and marquee cutout items
-    const allProjectTriggers = document.querySelectorAll('.project-block, .image-marquee__item');
+    const allProjectTriggers = document.querySelectorAll(
+        '.project-block, .image-marquee__item:not([aria-hidden="true"])'
+    );
     allProjectTriggers.forEach(block => {
-        const projectId = block.getAttribute('data-project-id');
+        const projectId = block.getAttribute('data-project-id')
+            || block.closest('[data-project-id]')?.getAttribute('data-project-id');
         if (!projectId || !projectsData[projectId]) return;
 
         block.setAttribute('role', 'button');
         block.setAttribute('tabindex', '0');
         block.setAttribute('aria-haspopup', 'dialog');
+        block.setAttribute('aria-controls', 'project-modal');
+        block.setAttribute('aria-label', `View case study: ${projectsData[projectId].title}`);
 
         const activateProject = () => {
             if (projectId) {
