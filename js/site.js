@@ -105,6 +105,7 @@
     const gallery = document.getElementById('modal-gallery');
     let modalReturnFocus = null;
     let galleryObserver = null;
+    let flipbook = null;
 
     const buildMedia = (item, title) => {
         const fig = document.createElement('figure');
@@ -134,6 +135,20 @@
         document.getElementById('modal-title').textContent = data.title;
         document.getElementById('modal-desc').textContent = data.desc;
         gallery.replaceChildren(...data.media.map(item => buildMedia(item, data.title)));
+        flipbook?.destroy();
+        flipbook = null;
+        if (data.book && window.Flipbook) {
+            // Books open with a page-turning copy of the real thing
+            const wrap = document.createElement('figure');
+            wrap.className = 'modal-flipbook';
+            const hint = document.createElement('figcaption');
+            hint.className = 'fb-hint';
+            hint.textContent = 'Click, swipe or use the arrows to turn the pages';
+            const host = document.createElement('div');
+            wrap.append(host, hint);
+            gallery.prepend(wrap);
+            flipbook = window.Flipbook.create(host, data.book, { mode: 'buttons', label: data.title });
+        }
         scroller.scrollTop = 0;
 
         // Reveal each gallery item as it scrolls into view inside the modal
@@ -167,6 +182,8 @@
             modal.setAttribute('aria-hidden', 'true');
             document.body.classList.remove('modal-open');
             gallery.querySelectorAll('video').forEach(v => v.pause());
+            flipbook?.destroy();
+            flipbook = null;
             gallery.replaceChildren();
             if (location.hash) history.replaceState(null, '', location.pathname + location.search);
             modalReturnFocus?.focus?.({ preventScroll: true });

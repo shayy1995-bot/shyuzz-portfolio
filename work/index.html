@@ -6,10 +6,12 @@
     <meta name="theme-color" content="#020203">
     <title>Shyuzz Studio | All Works</title>
     <meta name="description" content="All projects by Shay Yuz — branding, murals, book design and posters.">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+    <link rel="apple-touch-icon" href="../assets/favicon-180.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;0,800;1,400;1,700&family=Syne:wght@700;800&family=Mr+Dafoe&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../main-theme.css?v=6.1">
+    <link rel="stylesheet" href="../main-theme.css?v=6.3">
 </head>
 <body data-base="../">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -60,29 +62,167 @@
             <!-- Filters -->
             <div class="portfolio-filters">
                 <div class="filter-group">
+                    <label class="sr-only" for="filter-category">Filter by category</label>
                     <select class="filter-select" id="filter-category">
                         <option value="all">Category: All</option>
-                        <option value="branding">Branding</option>
-                        <option value="murals">Murals</option>
-                        <option value="books">Books</option>
+                        <option value="branding">Branding & Identity</option>
+                        <option value="campaigns">Campaigns & Social</option>
+                        <option value="books">Books & Editorial</option>
                         <option value="posters">Posters</option>
+                        <option value="illustration">Illustration</option>
+                        <option value="murals">Murals & Spaces</option>
+                        <option value="exhibitions">Exhibitions</option>
+                        <option value="motion">Motion</option>
+                        <option value="packaging">Packaging</option>
                     </select>
                 </div>
                 <div class="filter-group">
-                    <select class="filter-select" id="filter-style">
-                        <option value="all">Style: All</option>
-                        <option value="colorful">Colorful</option>
-                        <option value="pop-art">Pop-Art</option>
-                        <option value="minimal">Minimal</option>
+                    <label class="sr-only" for="filter-context">Filter by type of work</label>
+                    <select class="filter-select" id="filter-context">
+                        <option value="all">Work: All</option>
+                        <option value="studio">At Dotan-Lidgi Studio</option>
+                        <option value="client">Client & Freelance</option>
+                        <option value="personal">Personal & Academic</option>
                     </select>
                 </div>
             </div>
+            <p class="filter-status" id="filter-status" aria-live="polite"></p>
 
             <!-- 3-Column Portfolio Grid -->
             <div class="portfolio-grid" id="portfolio-grid">
+
+                <div class="grid-item" data-category="campaigns branding" data-context="studio">
+                    <a href="#" data-project-id="purim-haifa-2026">
+                        <img src="../assets/mockups/purim-phones.webp" loading="lazy" decoding="async" alt="“Let’s Celebrate!” — Purim in Haifa 2026">
+                        <span class="name">
+                            Purim in Haifa 2026
+                            <span class="tags">Campaign & Event Branding</span>
+                        </span>
+                    </a>
+                </div>
+
+                <div class="grid-item" data-category="branding" data-context="studio">
+                    <a href="#" data-project-id="olive-oil-trail">
+                        <img src="../assets/mockups/olive-print.webp" loading="lazy" decoding="async" alt="“The Trail of Gold” — Olive Oil & Tomato Festival">
+                        <span class="name">
+                            The Trail of Gold
+                            <span class="tags">Festival Branding & Wayfinding</span>
+                        </span>
+                    </a>
+                </div>
+
+                <div class="grid-item" data-category="branding" data-context="studio">
+                    <a href="#" data-project-id="job-leap-2026">
+                        <img src="../assets/mockups/career-phones.webp" loading="lazy" decoding="async" alt="Job Leap 2.0 — Employment & Rights Fair 2026">
+                        <span class="name">
+                            Job Leap 2.0
+                            <span class="tags">Event Branding in 5 Languages</span>
+                        </span>
+                    </a>
+                </div>
+
+                <div class="grid-item" data-category="books" data-context="studio">
+                    <a href="#" data-project-id="artillery-brigade-215">
+                        <img src="../assets/mockups/artillery-book.webp" loading="lazy" decoding="async" alt="“A Pillar of Fire Before the Camp” — Brigade 215">
+                        <span class="name">
+                            Brigade 215 Book
+                            <span class="tags">Book & Editorial Design</span>
+                        </span>
+                    </a>
+                </div>
+
+                <div class="grid-item" data-category="books" data-context="studio">
+                    <a href="#" data-project-id="moshava-germanit">
+                        <img src="../assets/mockups/moshava-brochure.webp" loading="lazy" decoding="async" alt="“The German Colony” — Haifa tourism guide">
+                        <span class="name">
+                            The German Colony Guide
+                            <span class="tags">Brochure & Editorial Design</span>
+                        </span>
+                    </a>
+                </div>
+
+                <div class="grid-item" data-category="branding" data-context="studio">
+                    <a href="#" data-project-id="dog-market">
+                        <img src="../assets/projects/dogmarket/dogmarket-05.webp" loading="lazy" decoding="async" alt="Dog Market — Brand Identity">
+                        <span class="name">
+                            Dog Market
+                            <span class="tags">Brand Identity</span>
+                        </span>
+                    </a>
+                </div>
+
+                <div class="grid-item" data-category="campaigns" data-context="client">
+                    <a href="#" data-project-id="schnitt-brewing">
+                        <img src="../assets/mockups/schnitt-posters.webp" loading="lazy" decoding="async" alt="Schnitt Brewing Co. — Campaigns">
+                        <span class="name">
+                            Schnitt Brewing Co.
+                            <span class="tags">Social & Digital Campaigns</span>
+                        </span>
+                    </a>
+                </div>
+
+                <div class="grid-item" data-category="posters illustration" data-context="client">
+                    <a href="#" data-project-id="viere-schnitt-underdog">
+                        <img src="../assets/mockups/underdog-posters.webp" loading="lazy" decoding="async" alt="Vière — Schnitt × Underdog">
+                        <span class="name">
+                            Vière: Schnitt × Underdog
+                            <span class="tags">Event Poster Series</span>
+                        </span>
+                    </a>
+                </div>
+
+                <div class="grid-item" data-category="packaging illustration" data-context="client">
+                    <a href="#" data-project-id="northern-lights-cans">
+                        <img src="../assets/mockups/cans-northern-lights.webp" loading="lazy" decoding="async" alt="“Northern Lights” Winter Ale — Cans">
+                        <span class="name">
+                            Northern Lights Cans
+                            <span class="tags">Packaging & Label Design</span>
+                        </span>
+                    </a>
+                </div>
+
+                <div class="grid-item" data-category="campaigns" data-context="client">
+                    <a href="#" data-project-id="schnitt-pizza">
+                        <img src="../assets/mockups/pizza-brand.webp" loading="lazy" decoding="async" alt="Schnitt Pizza — Jaffa">
+                        <span class="name">
+                            Schnitt Pizza Jaffa
+                            <span class="tags">Social Campaigns</span>
+                        </span>
+                    </a>
+                </div>
+
+                <div class="grid-item" data-category="posters campaigns illustration" data-context="client">
+                    <a href="#" data-project-id="lauter">
+                        <img src="../assets/mockups/lauter-posters.webp" loading="lazy" decoding="async" alt="Lauter by Schnitt — Events">
+                        <span class="name">
+                            Lauter by Schnitt
+                            <span class="tags">Event Posters & Screens</span>
+                        </span>
+                    </a>
+                </div>
+
+                <div class="grid-item" data-category="campaigns" data-context="client">
+                    <a href="#" data-project-id="schnitt-bazaar">
+                        <img src="../assets/mockups/bazaar-phones.webp" loading="lazy" decoding="async" alt="Schnitt Bazaar — Petah Tikva Market">
+                        <span class="name">
+                            Schnitt Bazaar
+                            <span class="tags">Ads & Social</span>
+                        </span>
+                    </a>
+                </div>
+
+                <div class="grid-item" data-category="campaigns" data-context="client">
+                    <a href="#" data-project-id="sarigim-brewery">
+                        <img src="../assets/mockups/sarigim-posters.webp" loading="lazy" decoding="async" alt="Sarigim Brewery — Campaigns">
+                        <span class="name">
+                            Sarigim Brewery
+                            <span class="tags">Campaigns</span>
+                        </span>
+                    </a>
+                </div>
                 
                 <!-- Papa Bakery -->
-                <div class="grid-item" data-category="murals" data-style="minimal">
+                <div class="grid-item" data-category="murals" data-context="client">
                     <a href="#" data-project-id="papa-bakery">
                         <img src="../assets/murals/Papa Bakery/IMG_3312.jpeg" loading="lazy" decoding="async" alt="Papa Bakery Murals">
                         <span class="name">
@@ -93,7 +233,7 @@
                 </div>
 
                 <!-- Gil Goren -->
-                <div class="grid-item" data-category="branding" data-style="colorful">
+                <div class="grid-item" data-category="exhibitions branding" data-context="client">
                     <a href="#" data-project-id="gil-goren">
                         <img src="../assets/branding/“Can You See The Beauty” — Exhibition Design for Artist Gil Goren/rotator.webp" loading="lazy" decoding="async" alt="“Can You See The Beauty” — Gil Goren">
                         <span class="name">
@@ -104,7 +244,7 @@
                 </div>
 
                 <!-- Red Bus -->
-                <div class="grid-item" data-category="branding" data-style="colorful">
+                <div class="grid-item" data-category="branding illustration" data-context="client">
                     <a href="#" data-project-id="red-bus">
                         <img src="../assets/branding/Haifa Tourism The Red Bus Design/qr sticker_Page_1_Image_0001.webp" loading="lazy" decoding="async" alt="Haifa Tourism Red Bus">
                         <span class="name">
@@ -115,7 +255,7 @@
                 </div>
 
                 <!-- Branding Myself -->
-                <div class="grid-item" data-category="branding" data-style="colorful">
+                <div class="grid-item" data-category="branding" data-context="personal">
                     <a href="#" data-project-id="branding-myself">
                         <img src="../assets/branding/branding Myself The Most Difficult Client/04e3a117-75b8-497b-804b-d801a6688faa.webp" loading="lazy" decoding="async" alt="Branding Myself">
                         <span class="name">
@@ -126,7 +266,7 @@
                 </div>
 
                 <!-- Garin Tzabar -->
-                <div class="grid-item" data-category="murals" data-style="colorful">
+                <div class="grid-item" data-category="murals" data-context="studio">
                     <a href="#" data-project-id="garin-tzabar">
                         <img src="../assets/murals/Garin Tzabar | Community Wall Art/sdסופי.webp" loading="lazy" decoding="async" alt="Garin Tzabar Mural">
                         <span class="name">
@@ -137,7 +277,7 @@
                 </div>
 
                 <!-- Pop Art Festival -->
-                <div class="grid-item" data-category="branding" data-style="pop-art">
+                <div class="grid-item" data-category="branding" data-context="studio">
                     <a href="#" data-project-id="pop-art">
                         <img src="../assets/branding/Pop Art Family Festival/DL-56246 POP ART FAMILIES.webp" loading="lazy" decoding="async" alt="Pop Art Festival">
                         <span class="name">
@@ -148,9 +288,9 @@
                 </div>
 
                 <!-- Museums Campaign -->
-                <div class="grid-item" data-category="branding" data-style="minimal">
+                <div class="grid-item" data-category="campaigns posters" data-context="studio">
                     <a href="#" data-project-id="museums-campaign">
-                        <img src="../assets/branding/Haifa Museums Promotional Poster Series/DL-57304 Passover HMS Banners פלזמה 1600x916.png" loading="lazy" decoding="async" alt="Museums Campaign">
+                        <img src="../assets/mockups/museums-posters.webp" loading="lazy" decoding="async" alt="Museums Campaign">
                         <span class="name">
                             Haifa Museums Campaign
                             <span class="tags">Campaign, Editorial Poster</span>
@@ -159,7 +299,7 @@
                 </div>
 
                 <!-- Strange Addiction -->
-                <div class="grid-item" data-category="books" data-style="minimal">
+                <div class="grid-item" data-category="books" data-context="personal">
                     <a href="#" data-project-id="strange-addiction">
                         <img src="../assets/books/starnge eddiction/Book_Mockup_01.webp" loading="lazy" decoding="async" alt="Strange Addiction Book Design">
                         <span class="name">
@@ -170,7 +310,7 @@
                 </div>
 
                 <!-- Yiftach Unit -->
-                <div class="grid-item" data-category="books" data-style="minimal">
+                <div class="grid-item" data-category="books" data-context="studio">
                     <a href="#" data-project-id="yiftach-unit">
                         <img src="../assets/books/yiftach-unit/Hard Cover Open Book Mockup1.webp" loading="lazy" decoding="async" alt="Yiftach Unit Book Design">
                         <span class="name">
@@ -181,7 +321,7 @@
                 </div>
 
                 <!-- Little Big -->
-                <div class="grid-item" data-category="books" data-style="colorful">
+                <div class="grid-item" data-category="books illustration" data-context="personal">
                     <a href="#" data-project-id="little-big">
                         <img src="../assets/books/little big/05.webp" loading="lazy" decoding="async" alt="Little Big Book Project">
                         <span class="name">
@@ -192,7 +332,7 @@
                 </div>
 
                 <!-- Pillowcase -->
-                <div class="grid-item" data-category="books" data-style="minimal">
+                <div class="grid-item" data-category="books" data-context="personal">
                     <a href="#" data-project-id="pillowcase">
                         <img src="../assets/books/pilowcase/IMG_9720.webp" loading="lazy" decoding="async" alt="Pillowcase Book Design">
                         <span class="name">
@@ -202,63 +342,52 @@
                     </a>
                 </div>
 
-                <!-- Haifa Tourism: Summer Campaign -->
-                <div class="grid-item" data-category="branding" data-style="colorful">
-                    <a href="#" data-project-id="haifa-summer">
-                        <img src="../assets/branding/haifa-tourism-dreamy-summer/DL-57593 Summer_2026_ Social4.webp" loading="lazy" decoding="async" alt="Haifa Tourism Summer Campaign">
-                        <span class="name">
-                            Tourism: Summer
-                            <span class="tags">Branding, Summer Campaign</span>
-                        </span>
-                    </a>
-                </div>
-
                 <!-- Motherland Posters -->
-                <div class="grid-item" data-category="posters" data-style="colorful">
+                <div class="grid-item" data-category="posters" data-context="client">
                     <a href="#" data-project-id="motherland">
                         <img src="../assets/posters/Motherland/ENGLISH POSTERS.webp" loading="lazy" decoding="async" alt="Motherland Posters">
                         <span class="name">
                             “Motherland”
-                            <span class="tags">Poster Series</span>
+                            <span class="tags">Film Posters</span>
                         </span>
                     </a>
                 </div>
 
                 <!-- Cabin Exhibition -->
-                <div class="grid-item" data-category="posters" data-style="minimal">
+                <div class="grid-item" data-category="exhibitions posters motion" data-context="personal">
                     <a href="#" data-project-id="cabin-exhibition">
                         <img src="../assets/posters/cabin/MVX_POSTER_MOCKUP.webp" loading="lazy" decoding="async" alt="Cabin Exhibition Poster">
                         <span class="name">
-                            “Cabin” Exhibition
-                            <span class="tags">Poster & Editorial</span>
+                            “Utopia” Exhibition
+                            <span class="tags">Curation & Exhibition Design</span>
                         </span>
                     </a>
                 </div>
 
                 <!-- Gido Concert -->
-                <div class="grid-item" data-category="posters" data-style="pop-art">
+                <div class="grid-item" data-category="posters campaigns" data-context="client">
                     <a href="#" data-project-id="gido-concert">
-                        <img src="../assets/posters/gido concert/gido-and-ibish.webp" loading="lazy" decoding="async" alt="Gido Concert Branding">
+                        <img src="../assets/mockups/gido-poster-phone.webp" loading="lazy" decoding="async" alt="Gido Concert Branding">
                         <span class="name">
-                            Gido Concert
-                            <span class="tags">Concert Poster & Identity</span>
+                            Gido Live
+                            <span class="tags">Concert Poster & Social</span>
                         </span>
                     </a>
                 </div>
 
                 <!-- Sharks Association -->
-                <div class="grid-item" data-category="posters" data-style="minimal">
+                <div class="grid-item" data-category="posters illustration" data-context="client">
                     <a href="#" data-project-id="sharks-association">
                         <img src="../assets/posters/sharks-association-israel/Artboard 1-100.jpg" loading="lazy" decoding="async" alt="Israel Sharks Association Posters">
                         <span class="name">
                             Sharks Association
-                            <span class="tags">Branding Posters</span>
+                            <span class="tags">Illustrated Posters</span>
                         </span>
                     </a>
                 </div>
 
                 <!-- Bloomy -->
-                <div class="grid-item" data-category="murals" data-style="colorful">
+                <div class="grid-item" data-category="murals illustration" data-context="client">
                     <a href="#" data-project-id="bloomy">
                         <img src="../assets/murals/Bloomy/unnamed.png" loading="lazy" decoding="async" alt="Bloomy Mural Street Art">
                         <span class="name">
@@ -269,7 +398,7 @@
                 </div>
 
                 <!-- Job Leap Branding -->
-                <div class="grid-item" data-category="branding" data-style="colorful">
+                <div class="grid-item" data-category="branding" data-context="studio">
                     <a href="#" data-project-id="job-leap">
                         <img src="../assets/branding/job-leap-branding/map-folded-flyer-mockup.jpg" loading="lazy" decoding="async" alt="Job Leap Conference Branding">
                         <span class="name">
@@ -280,7 +409,7 @@
                 </div>
 
                 <!-- Neural Pathways -->
-                <div class="grid-item" data-category="murals" data-style="minimal">
+                <div class="grid-item" data-category="murals" data-context="personal">
                     <a href="#" data-project-id="neural-pathways">
                         <img src="../assets/murals/neural-pathways/asset_1.webp" loading="lazy" decoding="async" alt="Neural Pathways Corridor Design">
                         <span class="name">
@@ -291,9 +420,9 @@
                 </div>
 
                 <!-- The Mad Tea Feast -->
-                <div class="grid-item" data-category="posters" data-style="pop-art">
+                <div class="grid-item" data-category="illustration" data-context="personal">
                     <a href="#" data-project-id="mad-tea">
-                        <img src="../assets/artistic/mad-tea/asset_1.webp" loading="lazy" decoding="async" alt="The Mad Tea Feast Illustration">
+                        <img src="../assets/mockups/mad-tea-framed.webp" loading="lazy" decoding="async" alt="The Mad Tea Feast Illustration">
                         <span class="name">
                             The Mad Tea Feast
                             <span class="tags">Illustration & Graphic Art</span>
@@ -302,7 +431,7 @@
                 </div>
 
                 <!-- As Fast as You Can -->
-                <div class="grid-item" data-category="posters" data-style="colorful">
+                <div class="grid-item" data-category="motion illustration" data-context="personal">
                     <a href="#" data-project-id="as-fast-as-you-can">
                         <video src="../assets/artistic/as-fast-as-you-can/preview.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
                         <span class="name">
@@ -313,9 +442,9 @@
                 </div>
 
                 <!-- Brenda -->
-                <div class="grid-item" data-category="posters" data-style="minimal">
+                <div class="grid-item" data-category="posters" data-context="personal">
                     <a href="#" data-project-id="brenda">
-                        <img src="../assets/artistic/brenda/asset_1.webp" loading="lazy" decoding="async" alt="Brenda Typographic Poster">
+                        <img src="../assets/mockups/brenda-framed.webp" loading="lazy" decoding="async" alt="Brenda Typographic Poster">
                         <span class="name">
                             Brenda Poster
                             <span class="tags">Typographic Poster Design</span>
@@ -324,7 +453,7 @@
                 </div>
 
                 <!-- Surrounded by Idiots -->
-                <div class="grid-item" data-category="branding" data-style="pop-art">
+                <div class="grid-item" data-category="motion exhibitions" data-context="personal">
                     <a href="#" data-project-id="surrounded-by-idiots">
                         <img src="../assets/posters/surrounded-by-idiots/asset_11.png" loading="lazy" decoding="async" alt="Surrounded by Idiots Dating Culture Project">
                         <span class="name">
@@ -335,7 +464,7 @@
                 </div>
 
                 <!-- Beyond Boundaries -->
-                <div class="grid-item" data-category="branding" data-style="minimal">
+                <div class="grid-item" data-category="branding exhibitions" data-context="personal">
                     <a href="#" data-project-id="beyond-boundaries">
                         <img src="../assets/branding/beyond-boundaries/asset_2.jpg" loading="lazy" decoding="async" alt="Beyond Boundaries Design Exhibition">
                         <span class="name">
@@ -346,7 +475,7 @@
                 </div>
 
                 <!-- Bayer - Annual Cycle 2026 -->
-                <div class="grid-item" data-category="branding" data-style="colorful">
+                <div class="grid-item" data-category="branding campaigns" data-context="studio">
                     <a href="#" data-project-id="bayer">
                         <img src="../assets/branding/bayer/Annual Cycle 2026/WhatsApp Image 2026-05-24 at 16.20.58.webp" loading="lazy" decoding="async" alt="Bayer: Annual Cycle 2026">
                         <span class="name">
@@ -357,12 +486,12 @@
                 </div>
 
                 <!-- Haifa Tourism: Magical Summer -->
-                <div class="grid-item" data-category="branding" data-style="colorful">
+                <div class="grid-item" data-category="campaigns branding" data-context="studio">
                     <a href="#" data-project-id="haifa-magical-summer">
-                        <img src="../assets/branding/Haifa Tourism magical summer/DL-57593 Summer 2026 - Facebook.jpg" loading="lazy" decoding="async" alt="Haifa Tourism: Magical Summer">
+                        <img src="../assets/mockups/magical-summer-phones.webp" loading="lazy" decoding="async" alt="Haifa Tourism: Magical Summer">
                         <span class="name">
-                            Tourism: Magical Summer
-                            <span class="tags">Identity & Campaign Design</span>
+                            Tourism: Dreamy Summer
+                            <span class="tags">Campaign & Identity</span>
                         </span>
                     </a>
                 </div>
@@ -388,9 +517,10 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script src="../js/projects.js?v=6.1"></script>
-    <script src="../js/site.js?v=6.1"></script>
+    <script src="../js/projects.js?v=6.7"></script>
+    <script src="../js/flipbook.js?v=2"></script>
+    <script src="../js/site.js?v=6.2"></script>
     <script src="../js/micro.js?v=6.1"></script>
-    <script src="../js/work.js?v=6.1"></script>
+    <script src="../js/work.js?v=6.2"></script>
 </body>
 </html>
