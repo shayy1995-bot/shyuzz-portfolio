@@ -7,22 +7,31 @@
     const grid = document.getElementById('portfolio-grid');
     const items = [...grid.querySelectorAll('.grid-item')];
     const category = document.getElementById('filter-category');
-    const style = document.getElementById('filter-style');
+    const context = document.getElementById('filter-context');
+    const status = document.getElementById('filter-status');
     const animate = Boolean(window.gsap) && !reduced();
+
+    // A project can sit in several categories (data-category="posters illustration")
+    const matches = (item, select, key) =>
+        select.value === 'all' || (item.dataset[key] || '').split(' ').includes(select.value);
 
     const applyFilter = () => {
         const visible = items.filter(item => {
-            const show = (category.value === 'all' || item.dataset.category === category.value)
-                && (style.value === 'all' || item.dataset.style === style.value);
+            const show = matches(item, category, 'category') && matches(item, context, 'context');
             item.hidden = !show;
             return show;
         });
+        const filtered = category.value !== 'all' || context.value !== 'all';
+        status.textContent = !filtered ? '' : visible.length
+            ? `${visible.length} project${visible.length === 1 ? '' : 's'}`
+            : 'No projects match these filters yet — try another combination.';
         if (animate) {
             gsap.fromTo(visible, { y: 40, opacity: 0 }, { y: 0, opacity: 1, clipPath: 'inset(0% 0% 0% 0%)', stagger: 0.04, duration: 0.6, ease: 'power3.out', overwrite: true });
+            ScrollTrigger.refresh();
         }
     };
     category.addEventListener('change', applyFilter);
-    style.addEventListener('change', applyFilter);
+    context.addEventListener('change', applyFilter);
 
     if (animate) {
         gsap.from('.portfolio-heading', { yPercent: 60, opacity: 0, duration: 1.1, ease: 'expo.out' });
