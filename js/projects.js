@@ -377,6 +377,7 @@ window.SHYUZZ_PROJECTS = {
         tag: "Book & Editorial Design",
         title: "“Strange Addiction” Book Design",
         desc: "This project hilariously unravels the tapestry of everyday addictions we all secretly nurture. As naughty as they may be, we've got these tiny obsessions we wish we could bid farewell. Yet, here we are, cheers to persistently indulging in these quirks that make life amusingly unpredictable!",
+        book: { dir: "assets/books/sa/", ratio: 0.7143, cover: "cover.webp", back: "back.webp", spreads: ["sa-s01.webp", "sa-s02.webp", "sa-s03.webp", "sa-s04.webp", "sa-s05.webp"] },
         media: [
             "assets/books/starnge eddiction/Book_Mockup_01.webp",
             "assets/books/starnge eddiction/Book_Mockup_03.webp",
