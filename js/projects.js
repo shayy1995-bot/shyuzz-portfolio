@@ -60,7 +60,7 @@ window.SHYUZZ_PROJECTS = {
     "bloomy": {
         tag: "Environmental Art • Mural Design",
         title: "Bloomy — Street Art Haifa",
-        desc: "The TALKING WALLS project is a street museum that narrates the Israeli story through murals created by Israeli artists. The murals story begins with a \"time travel\" through the utopia before October 7, progresses through the events of the massacre and the war, and concludes by commemorating the events, honoring the heroes, and inspiring hope. Our project speaks of hope. This ethereal figure holds a dandelion in its hand, which self-propagates in the wind, giving rise to new dandelions. Located at HaNamal 38, Haifa.",
+        desc: "The TALKING WALLS project is a street museum that narrates the Israeli story through murals created by Israeli artists. The murals' story begins with a \"time travel\" through the utopia before October 7, progresses through the events of the massacre and the war, and concludes by commemorating the events, honoring the heroes, and inspiring hope. Our project speaks of hope. This ethereal figure holds a dandelion in its hand, which self-propagates in the wind, giving rise to new dandelions. Located at HaNamal 38, Haifa.",
         media: [
             "assets/murals/Bloomy/unnamed.png",
             "assets/murals/Bloomy/3D435DC3-00DF-406C-A10C-B22ACCE695BE.jpg",
@@ -153,7 +153,7 @@ window.SHYUZZ_PROJECTS = {
     "yiftach-unit": {
         tag: "Book & Editorial Design",
         title: "“Yiftach Unit” — Micha Brickman",
-        desc: "Book design for a documentary publication telling the story of the “Yiftach” IDF Unit, which took part in the fighting on October 7. Accompanied by photographer Micha Birkman, who documented the combat and its aftermath, the book combines powerful photography with restrained design to honor the reality and weight of the events. Created as part of my work at “Dotan-Lidgi” Studio.",
+        desc: "Book design for a documentary publication telling the story of the “Yiftach” IDF Unit, which took part in the fighting on October 7. Accompanied by photographer Micha Brickman, who documented the combat and its aftermath, the book combines powerful photography with restrained design to honor the reality and weight of the events. Created as part of my work at “Dotan-Lidgi” Studio.",
         media: [
             "assets/books/yiftach-unit/Hard Cover Open Book Mockup1.webp"
         ]
@@ -175,7 +175,6 @@ window.SHYUZZ_PROJECTS = {
         media: [
             "assets/books/pilowcase/IMG_9720.webp",
             "assets/books/pilowcase/IMG_9721.webp",
-            "assets/books/pilowcase/IMG_9721 2.webp",
             "assets/books/pilowcase/IMG_9722.webp",
             "assets/books/pilowcase/IMG_9723.webp",
             "assets/books/pilowcase/IMG_9725.webp"
@@ -248,11 +247,7 @@ window.SHYUZZ_PROJECTS = {
         desc: "The wallpaper design project aimed to enrich the corridors of the Brain Research Department at a university in Jerusalem. Developed in collaboration with a designer, the project remained conceptual and was not implemented. Inspired by molecular structures and metro station aesthetics, the design sought to symbolize connection, progress, and the complexities of brain research. Though unrealized, it reflected a vision for a space that inspires curiosity and innovation.",
         media: [
             "assets/murals/neural-pathways/asset_1.webp",
-            "assets/murals/neural-pathways/asset_2.webp",
             "assets/murals/neural-pathways/asset_3.webp",
-            "assets/murals/neural-pathways/asset_4.webp",
-            "assets/murals/neural-pathways/asset_5.webp",
-            "assets/murals/neural-pathways/asset_6.jpg",
             "assets/murals/neural-pathways/asset_7.webp"
         ]
     },
@@ -276,7 +271,7 @@ window.SHYUZZ_PROJECTS = {
     "brenda": {
         tag: "Typographic Poster • Graphic Design",
         title: "Brenda — Fontimonim Talents Poster",
-        desc: "Poster design created for the “Fontimonim” Talents platform, inspired by the font “Brenda”. The poster presents the characteristics of the font into a visual persona — bold, sharp, and self-assured. I approached Brenda as a strong female figure, confident in presence and unafraid to occupy the margins. composition, hierarchy, and tone, allowing the typography to lead the visual narrative to a result of a typographic poster that treats the font not just as a tool, but as a character in its own right.",
+        desc: "Poster design created for the “Fontimonim” Talents platform, inspired by the font “Brenda”. The poster translates the characteristics of the font into a visual persona — bold, sharp, and self-assured. I approached Brenda as a strong female figure, confident in presence and unafraid to occupy the margins. Composition, hierarchy, and tone work together, letting the typography lead the visual narrative — resulting in a typographic poster that treats the font not just as a tool, but as a character in its own right.",
         media: [
             "assets/mockups/brenda-framed.webp",
             "assets/artistic/brenda/asset_1.webp"
@@ -307,7 +302,7 @@ window.SHYUZZ_PROJECTS = {
     "beyond-boundaries": {
         tag: "Exhibition Branding • Identity",
         title: "Beyond Boundaries: Wizo Showcase",
-        desc: "As a \"Wizo\" student I participated in the team of the Design college graduation exhibition, we were tasked with developing the branding for this prestigious event.",
+        desc: "As a WIZO student, I was part of the team behind the design college graduation exhibition, tasked with developing the branding for this prestigious event.",
         media: [
             "assets/branding/beyond-boundaries/asset_1.jpg",
             "assets/branding/beyond-boundaries/asset_2.jpg",
