@@ -8,15 +8,10 @@ window.SHYUZZ_PROJECTS = {
         media: [
             "assets/mockups/purim-phones.webp",
             "assets/mockups/purim-street.webp",
-            "assets/projects/purim/purim-01.webp",
-            "assets/projects/purim/purim-02.webp",
-            "assets/projects/purim/purim-03.webp",
-            "assets/projects/purim/purim-04.webp",
-            "assets/projects/purim/purim-05.webp",
-            "assets/projects/purim/purim-06.webp",
-            "assets/projects/purim/purim-07.webp",
-            "assets/projects/purim/purim-08.webp",
-            { video: "assets/projects/purim/purim-09.mp4" }
+            "assets/mockups/purim-posters.webp",
+            "assets/mockups/purim-screen.webp",
+            { video: "assets/projects/purim/purim-09.mp4" },
+            "assets/projects/purim/purim-04.webp"
         ]
     },
     "olive-oil-trail": {
@@ -26,15 +21,10 @@ window.SHYUZZ_PROJECTS = {
         media: [
             "assets/mockups/olive-print.webp",
             "assets/mockups/olive-map.webp",
-            "assets/projects/olive/olive-01.webp",
-            "assets/projects/olive/olive-02.webp",
-            "assets/projects/olive/olive-03.webp",
-            "assets/projects/olive/olive-04.webp",
+            "assets/mockups/olive-posters.webp",
+            "assets/mockups/olive-screen.webp",
             "assets/projects/olive/olive-05.webp",
-            "assets/projects/olive/olive-06.webp",
-            "assets/projects/olive/olive-07.webp",
-            "assets/projects/olive/olive-08.webp",
-            "assets/projects/olive/olive-09.webp"
+            "assets/projects/olive/olive-08.webp"
         ]
     },
     "job-leap-2026": {
@@ -44,15 +34,10 @@ window.SHYUZZ_PROJECTS = {
         media: [
             "assets/mockups/career-phones.webp",
             "assets/mockups/career-signage.webp",
-            "assets/projects/career/career-01.webp",
-            "assets/projects/career/career-02.webp",
-            "assets/projects/career/career-03.webp",
-            "assets/projects/career/career-04.webp",
-            "assets/projects/career/career-05.webp",
-            "assets/projects/career/career-06.webp",
-            "assets/projects/career/career-07.webp",
+            "assets/mockups/career-posters.webp",
             { video: "assets/projects/career/career-08.mp4" },
-            { video: "assets/projects/career/career-09.mp4" }
+            { video: "assets/projects/career/career-09.mp4" },
+            "assets/projects/career/career-05.webp"
         ]
     },
     "artillery-brigade-215": {
@@ -63,19 +48,7 @@ window.SHYUZZ_PROJECTS = {
         media: [
             "assets/mockups/artillery-book.webp",
             "assets/mockups/artillery-spread-1.webp",
-            "assets/mockups/artillery-spread-2.webp",
-            "assets/projects/artillery/artillery-01.webp",
-            "assets/projects/artillery/artillery-03.webp",
-            "assets/projects/artillery/artillery-04.webp",
-            "assets/projects/artillery/artillery-07.webp",
-            "assets/projects/artillery/artillery-09.webp",
-            "assets/projects/artillery/artillery-10.webp",
-            "assets/projects/artillery/artillery-11.webp",
-            "assets/projects/artillery/artillery-13.webp",
-            "assets/projects/artillery/artillery-16.webp",
-            "assets/projects/artillery/artillery-17.webp",
-            "assets/projects/artillery/artillery-19.webp",
-            "assets/projects/artillery/artillery-21.webp"
+            "assets/mockups/artillery-spread-2.webp"
         ]
     },
     "moshava-germanit": {
@@ -96,18 +69,13 @@ window.SHYUZZ_PROJECTS = {
             "assets/projects/dogmarket/dogmarket-01.webp",
             "assets/projects/dogmarket/dogmarket-02.webp",
             "assets/projects/dogmarket/dogmarket-03.webp",
-            "assets/projects/dogmarket/dogmarket-05.webp",
-            { video: "assets/projects/dogmarket/dogmarket-04.mp4" },
-            "assets/projects/dogmarket/dogmarket-06.webp",
-            "assets/projects/dogmarket/dogmarket-07.webp",
-            "assets/projects/dogmarket/dogmarket-08.webp",
-            "assets/projects/dogmarket/dogmarket-09.webp",
-            "assets/projects/dogmarket/dogmarket-10.webp",
-            "assets/projects/dogmarket/dogmarket-11.webp",
-            "assets/projects/dogmarket/dogmarket-12.webp",
             "assets/projects/dogmarket/dogmarket-13.webp",
             "assets/projects/dogmarket/dogmarket-14.webp",
-            "assets/projects/dogmarket/dogmarket-15.webp"
+            "assets/projects/dogmarket/dogmarket-15.webp",
+            { video: "assets/projects/dogmarket/dogmarket-04.mp4" },
+            "assets/projects/dogmarket/dogmarket-05.webp",
+            "assets/projects/dogmarket/dogmarket-07.webp",
+            "assets/projects/dogmarket/dogmarket-08.webp"
         ]
     },
     "schnitt-brewing": {
@@ -117,21 +85,10 @@ window.SHYUZZ_PROJECTS = {
         media: [
             "assets/mockups/schnitt-phones.webp",
             "assets/mockups/schnitt-posters.webp",
-            "assets/projects/schnitt/schnitt-01.webp",
-            "assets/projects/schnitt/schnitt-02.webp",
-            "assets/projects/schnitt/schnitt-03.webp",
+            "assets/mockups/schnitt-posters-2.webp",
+            "assets/mockups/schnitt-posters-3.webp",
             "assets/projects/schnitt/schnitt-04.webp",
-            "assets/projects/schnitt/schnitt-05.webp",
-            "assets/projects/schnitt/schnitt-06.webp",
-            "assets/projects/schnitt/schnitt-07.webp",
-            "assets/projects/schnitt/schnitt-08.webp",
-            "assets/projects/schnitt/schnitt-09.webp",
-            "assets/projects/schnitt/schnitt-10.webp",
-            "assets/projects/schnitt/schnitt-11.webp",
-            "assets/projects/schnitt/schnitt-12.webp",
-            "assets/projects/schnitt/schnitt-13.webp",
-            "assets/projects/schnitt/schnitt-14.webp",
-            "assets/projects/schnitt/schnitt-15.webp"
+            "assets/projects/schnitt/schnitt-13.webp"
         ]
     },
     "viere-schnitt-underdog": {
@@ -140,10 +97,7 @@ window.SHYUZZ_PROJECTS = {
         desc: "“A brewery walks into a winery.” Vière — The Blend Project is a beer-meets-wine collaboration between Schnitt and the Underdog winery. I created the launch-evening poster in a hand-drawn cartoon style and printed it in three colorways, with matching social versions. Created as part of my freelance work with Schnitt.",
         media: [
             "assets/mockups/underdog-posters.webp",
-            "assets/projects/underdog/underdog-01.webp",
-            "assets/projects/underdog/underdog-02.webp",
-            "assets/projects/underdog/underdog-03.webp",
-            "assets/projects/underdog/underdog-04.webp"
+            "assets/projects/underdog/underdog-01.webp"
         ]
     },
     "northern-lights-cans": {
@@ -153,7 +107,6 @@ window.SHYUZZ_PROJECTS = {
         media: [
             "assets/mockups/cans-northern-lights.webp",
             "assets/projects/cans/cans-01.webp",
-            "assets/projects/cans/cans-02.webp",
             "assets/projects/cans/cans-03.webp"
         ]
     },
@@ -163,12 +116,9 @@ window.SHYUZZ_PROJECTS = {
         desc: "Campaigns for Schnitt Pizza in Jaffa: an all-day happy hour, the restaurant’s third birthday, a birthday party for “Dana”, and a general campaign — “Jaffa, pizza and craft. What else do you need?” — plus a postcard tucked into every Wolt delivery. Created as part of my freelance work with Schnitt.",
         media: [
             "assets/mockups/pizza-brand.webp",
-            "assets/projects/pizza/pizza-04.webp",
-            "assets/projects/pizza/pizza-05.webp",
-            "assets/projects/pizza/pizza-06.webp",
-            "assets/projects/pizza/pizza-07.webp",
+            "assets/mockups/pizza-posters.webp",
             "assets/projects/pizza/pizza-08.webp",
-            "assets/projects/pizza/pizza-09.webp"
+            "assets/projects/pizza/pizza-05.webp"
         ]
     },
     "lauter": {
@@ -177,19 +127,9 @@ window.SHYUZZ_PROJECTS = {
         desc: "Event posters and in-bar screens for Lauter by Schnitt and its monthly program of workshops and tastings: cold brew, tequila and mezcal, cider and calvados, home brewing, a sausage workshop, rum and wine nights, a music pub quiz and Happy Saturday. Every event gets its own illustrated poster, while the series stays recognizably Lauter. Created as part of my freelance work with Schnitt.",
         media: [
             "assets/mockups/lauter-posters.webp",
+            "assets/mockups/lauter-posters-2.webp",
             "assets/mockups/lauter-screen.webp",
-            "assets/projects/lauter/lauter-02.webp",
-            "assets/projects/lauter/lauter-03.webp",
-            "assets/projects/lauter/lauter-04.webp",
-            "assets/projects/lauter/lauter-05.webp",
             "assets/projects/lauter/lauter-06.webp",
-            "assets/projects/lauter/lauter-07.webp",
-            "assets/projects/lauter/lauter-08.webp",
-            "assets/projects/lauter/lauter-09.webp",
-            "assets/projects/lauter/lauter-10.webp",
-            "assets/projects/lauter/lauter-11.webp",
-            "assets/projects/lauter/lauter-12.webp",
-            "assets/projects/lauter/lauter-13.webp",
             "assets/projects/lauter/lauter-14.webp"
         ]
     },
@@ -200,15 +140,10 @@ window.SHYUZZ_PROJECTS = {
         media: [
             "assets/mockups/bazaar-phones.webp",
             "assets/mockups/bazaar-posters.webp",
-            "assets/projects/bazaar/bazaar-02.webp",
-            "assets/projects/bazaar/bazaar-03.webp",
+            "assets/mockups/bazaar-posters-2.webp",
+            "assets/mockups/bazaar-screen.webp",
             "assets/projects/bazaar/bazaar-04.webp",
-            "assets/projects/bazaar/bazaar-05.webp",
-            "assets/projects/bazaar/bazaar-06.webp",
-            "assets/projects/bazaar/bazaar-07.webp",
-            "assets/projects/bazaar/bazaar-08.webp",
-            "assets/projects/bazaar/bazaar-09.webp",
-            "assets/projects/bazaar/bazaar-10.webp"
+            "assets/projects/bazaar/bazaar-06.webp"
         ]
     },
     "sarigim-brewery": {
@@ -217,14 +152,8 @@ window.SHYUZZ_PROJECTS = {
         desc: "Campaigns for Sarigim Brewery in the Elah Valley: Sukkot holiday events, company fun days at the brewery, an election-day beer garden, the brewery shop and “Shabbat in the valley”. Punchy Hebrew headlines over the brewery’s own photography of beer, food and people. Created as part of my freelance work with Schnitt.",
         media: [
             "assets/mockups/sarigim-posters.webp",
-            "assets/projects/sarigim/sarigim-12.webp",
-            "assets/projects/sarigim/sarigim-13.webp",
-            "assets/projects/sarigim/sarigim-14.webp",
-            "assets/projects/sarigim/sarigim-15.webp",
-            "assets/projects/sarigim/sarigim-16.webp",
-            "assets/projects/sarigim/sarigim-17.webp",
+            "assets/mockups/sarigim-posters-2.webp",
             "assets/projects/sarigim/sarigim-18.webp",
-            "assets/projects/sarigim/sarigim-19.webp",
             "assets/projects/sarigim/sarigim-20.webp"
         ]
     },
@@ -237,9 +166,7 @@ window.SHYUZZ_PROJECTS = {
             "assets/mockups/gil-goren-poster.webp",
             "assets/mockups/gil-goren-logo-cards.webp",
             "assets/branding/“Can You See The Beauty” — Exhibition Design for Artist Gil Goren/rotator.webp",
-            "assets/branding/“Can You See The Beauty” — Exhibition Design for Artist Gil Goren/Colbo and Yediot.jpg",
-            "assets/branding/“Can You See The Beauty” — Exhibition Design for Artist Gil Goren/לוגו הראית איזה יופי.png",
-            "assets/branding/“Can You See The Beauty” — Exhibition Design for Artist Gil Goren/לוגו הראית איזה יופי2.png"
+            "assets/branding/“Can You See The Beauty” — Exhibition Design for Artist Gil Goren/לוגו הראית איזה יופי.png"
         ]
     },
     "red-bus": {
@@ -313,10 +240,9 @@ window.SHYUZZ_PROJECTS = {
         title: "Pop Art Family Festival",
         desc: "Branding and visual design for a Pop Art festival for the whole family, presented by the Municipality of Haifa at “Sammy Ofer” stadium. The event featured a wide range of interactive activities, creative workshops, and vibrant installations, all infused with the playful energy of pop art. I developed the visual identity to reflect the joyful spirit of the festival, combining bold color, dynamic typography, and engaging graphic elements that appeal to all ages. Created as part of my work at “Dotan-Lidgi” Studio.",
         media: [
-            "assets/branding/Pop Art Family Festival/DL-56246 POP ART FAMILIES.webp",
-            "assets/branding/Pop Art Family Festival/DL-56246 POP ART FAMILIES banners - Social-Cover 851-315.jpg",
-            "assets/branding/Pop Art Family Festival/DL-56246 POP ART FAMILIES banners - Social-Insta 1080x1920.webp",
+            "assets/mockups/popart-posters.webp",
             "assets/branding/Pop Art Family Festival/standing-billboard-template-front-shop.webp",
+            "assets/mockups/popart-screen.webp",
             "assets/branding/Pop Art Family Festival/סמי עופר.jpg"
         ]
     },
@@ -328,13 +254,7 @@ window.SHYUZZ_PROJECTS = {
             "assets/mockups/museums-screen.webp",
             "assets/mockups/museums-posters.webp",
             "assets/mockups/museums-japan-phones.webp",
-            "assets/branding/Haifa Museums Promotional Poster Series/DL-57304 Passover HMS Banners פלזמה 1600x916.png",
-            "assets/branding/Haifa Museums Promotional Poster Series/DL-00000 Africa Day Ad.jpg",
-            "assets/branding/Haifa Museums Promotional Poster Series/DL-55961 Beit Hahm Rottetors.jpg",
-            "assets/branding/Haifa Museums Promotional Poster Series/DL-56083 Japan Craft post.jpg",
-            "assets/branding/Haifa Museums Promotional Poster Series/DL-56083 Japan Craft post2.jpeg",
-            "assets/branding/Haifa Museums Promotional Poster Series/DL-56421 41th Film Festival Ad.jpg",
-            "assets/branding/Haifa Museums Promotional Poster Series/DL-56422 Tisrei Holiday AD.jpg"
+            "assets/branding/Haifa Museums Promotional Poster Series/DL-56083 Japan Craft post2.jpeg"
         ]
     },
     "bayer": {
@@ -357,20 +277,11 @@ window.SHYUZZ_PROJECTS = {
         media: [
             "assets/mockups/magical-summer-phones.webp",
             "assets/mockups/haifa-summer-phones.webp",
-            "assets/branding/haifa-tourism-dreamy-summer/DL-57593 Summer_2026_ Social4.webp",
-            "assets/branding/haifa-tourism-dreamy-summer/DL-57593 Summer_2026_ Social7.webp",
-            "assets/branding/Haifa Tourism magical summer/DL-57593 Summer 2026 - Facebook.jpg",
-            "assets/branding/Haifa Tourism magical summer/DL-57593 Summer 2026 - Facebook3.webp",
-            "assets/branding/Haifa Tourism magical summer/DL-57593 Summer 2026 - Facebook6.webp",
+            "assets/mockups/summer-posters.webp",
             "assets/branding/Haifa Tourism magical summer/ChatGPT Image Jun 30, 2026, 01_18_03 PM.webp",
-            "assets/branding/Haifa Tourism magical summer/DL-00000 Summer 2026 - Posts & Stories July 13.jpg",
-            "assets/branding/Haifa Tourism magical summer/DL-00000 Summer 2026 - Posts & Stories July 15.webp",
-            "assets/projects/summer/summer-01.webp",
-            "assets/projects/summer/summer-02.webp",
-            "assets/projects/summer/summer-03.webp",
-            "assets/projects/summer/summer-05.webp",
-            "assets/projects/summer/summer-07.webp",
-            { video: "assets/projects/summer/summer-06.mp4" }
+            { video: "assets/projects/summer/summer-06.mp4" },
+            "assets/branding/Haifa Tourism magical summer/DL-57593 Summer 2026 - Facebook3.webp",
+            "assets/branding/Haifa Tourism magical summer/DL-57593 Summer 2026 - Facebook6.webp"
         ]
     },
     "strange-addiction": {
@@ -403,8 +314,7 @@ window.SHYUZZ_PROJECTS = {
         book: { dir: "assets/books/littlebig/", ratio: 1, cover: "cover.webp", back: "back.webp", spreads: ["littlebig-s01.webp", "littlebig-s02.webp", "littlebig-s03.webp", "littlebig-s04.webp", "littlebig-s05.webp", "littlebig-s06.webp", "littlebig-s07.webp", "littlebig-s08.webp"] },
         media: [
             "assets/books/little big/05.webp",
-            "assets/books/little big/06.webp",
-            "assets/books/little big/6.1.webp"
+            "assets/books/little big/06.webp"
         ]
     },
     "pillowcase": {
@@ -429,12 +339,6 @@ window.SHYUZZ_PROJECTS = {
             "assets/mockups/motherland-series-en.webp",
             "assets/mockups/motherland-series-he.webp",
             "assets/posters/Motherland/ENGLISH POSTERS.webp",
-            "assets/posters/Motherland/ENGLISH POSTERS2.webp",
-            "assets/posters/Motherland/ENGLISH POSTERS3.webp",
-            "assets/posters/Motherland/ENGLISH POSTERS5.webp",
-            "assets/posters/Motherland/HEBREW POSTERS .webp",
-            "assets/posters/Motherland/HEBREW POSTERS 2.webp",
-            "assets/posters/Motherland/HEBREW POSTERS 3.webp",
             "assets/posters/Motherland/HEBREW POSTERS 5.webp"
         ]
     },
@@ -456,8 +360,7 @@ window.SHYUZZ_PROJECTS = {
         media: [
             "assets/mockups/gido-poster-phone.webp",
             "assets/posters/gido concert/gido-and-ibish.webp",
-            "assets/posters/gido concert/gido-insta.jpg",
-            "assets/posters/gido concert/facebook-cover.jpg"
+            "assets/posters/gido concert/gido-insta.jpg"
         ]
     },
     "sharks-association": {
