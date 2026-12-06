@@ -59,6 +59,7 @@ window.SHYUZZ_PROJECTS = {
         tag: "Book & Editorial Design",
         title: "“A Pillar of Fire Before the Camp” — Brigade 215",
         desc: "“עמוד האש לפני המחנה” — a 111-page commemorative book telling the story of the IDF’s 215th Artillery Brigade, from Israel’s early wars to the battles of October 7. I designed the cover and the full layout: chapter openers, photo-led spreads and long-form text that bring together archival images and recent field photography, in a restrained black-and-red palette taken from the brigade’s emblem. Created as part of my work at “Dotan-Lidgi” Studio.",
+        book: { dir: "assets/books/b215/", ratio: 0.8214, cover: "cover.webp", back: "back.webp", spreads: ["b215-s01.webp", "b215-s02.webp", "b215-s03.webp", "b215-s04.webp", "b215-s05.webp", "b215-s06.webp", "b215-s07.webp", "b215-s08.webp", "b215-s09.webp", "b215-s10.webp", "b215-s11.webp", "b215-s12.webp", "b215-s13.webp"] },
         media: [
             "assets/mockups/artillery-book.webp",
             "assets/mockups/artillery-spread-1.webp",
@@ -379,6 +380,7 @@ window.SHYUZZ_PROJECTS = {
         tag: "Book & Editorial Design",
         title: "“Yiftach Unit” — Micha Brickman",
         desc: "Book design for a documentary publication telling the story of the “Yiftach” IDF Unit, which took part in the fighting on October 7. Accompanied by photographer Micha Brickman, who documented the combat and its aftermath, the book combines powerful photography with restrained design to honor the reality and weight of the events. Created as part of my work at “Dotan-Lidgi” Studio.",
+        book: { dir: "assets/books/iftach/", ratio: 0.8214, cover: "cover.webp", back: "back.webp", spreads: ["iftach-s01.webp", "iftach-s02.webp", "iftach-s03.webp", "iftach-s04.webp", "iftach-s05.webp", "iftach-s06.webp", "iftach-s07.webp", "iftach-s08.webp", "iftach-s09.webp", "iftach-s10.webp", "iftach-s11.webp", "iftach-s12.webp", "iftach-s13.webp", "iftach-s14.webp"] },
         media: [
             "assets/books/yiftach-unit/Hard Cover Open Book Mockup1.webp"
         ]
@@ -387,6 +389,7 @@ window.SHYUZZ_PROJECTS = {
         tag: "Book & Editorial Design",
         title: "“Little Big” Book Project",
         desc: "This book is a personal creation—combining writing and illustration to bring to life stories born from childhood experiences, memories, and the moments that shaped me. Through words and drawings, it reflects my world in a unique way, filled with humor, emotion, and nostalgia. It is dedicated to my family, especially my older siblings, who filled my childhood with adventures, inspiration, and stories worth telling. This book is about the experiences that make us who we are—small, big, and everything in between.",
+        book: { dir: "assets/books/littlebig/", ratio: 1, cover: "cover.webp", spreads: ["littlebig-s01.webp", "littlebig-s02.webp", "littlebig-s03.webp", "littlebig-s04.webp", "littlebig-s05.webp", "littlebig-s06.webp", "littlebig-s07.webp", "littlebig-s08.webp"] },
         media: [
             "assets/books/little big/05.webp",
             "assets/books/little big/06.webp",
@@ -397,6 +400,7 @@ window.SHYUZZ_PROJECTS = {
         tag: "Book & Editorial Design",
         title: "“Pillowcase” Book Design",
         desc: "I created a book that explores intimacy through the lens of the bedroom—a space of emotion, connection, and quiet moments. Through poems, stories, and reflections, it captures the essence of home, where love, dreams, and solitude intertwine. Every page dives into the familiar yet personal atmosphere of the bedroom, turning everyday experiences into something poetic and meaningful. It’s a book about the spaces we retreat to, the feelings that arise within them, and the unspoken stories that make a house a home.",
+        book: { dir: "assets/books/pillow/", ratio: 0.7266, spreads: ["pillow-s01.webp", "pillow-s02.webp", "pillow-s03.webp", "pillow-s04.webp", "pillow-s05.webp", "pillow-s06.webp", "pillow-s07.webp", "pillow-s08.webp", "pillow-s09.webp", "pillow-s10.webp", "pillow-s11.webp", "pillow-s12.webp", "pillow-s13.webp"] },
         media: [
             "assets/books/pilowcase/IMG_9720.webp",
             "assets/books/pilowcase/IMG_9721.webp",
