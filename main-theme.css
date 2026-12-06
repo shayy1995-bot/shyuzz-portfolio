@@ -63,10 +63,12 @@ img, video { display: block; max-width: 100%; }
 figure { margin: 0; }
 
 ::selection { background: var(--color-magenta); color: #fff; }
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: var(--color-bg); }
-::-webkit-scrollbar-thumb { background: #25252d; border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: var(--color-magenta); }
+@media (hover: hover) and (pointer: fine) {
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--color-bg); }
+    ::-webkit-scrollbar-thumb { background: #25252d; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--color-magenta); }
+}
 
 .container { max-width: 1400px; margin: 0 auto; padding: 0 var(--pad); }
 
@@ -103,6 +105,7 @@ figure { margin: 0; }
     transition: width 0.3s var(--ease-out), height 0.3s var(--ease-out), background-color 0.3s ease;
 }
 .custom-cursor.hovered { width: 80px; height: 80px; background: #fff; mix-blend-mode: normal; }
+.custom-cursor.on-link { width: 44px; height: 44px; background: transparent; border: 2px solid var(--color-magenta); mix-blend-mode: normal; }
 .cursor-text {
     font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--color-bg);
     opacity: 0; transform: scale(0); transition: opacity 0.2s ease, transform 0.2s ease;
@@ -577,7 +580,8 @@ figure { margin: 0; }
 /* Hover effects — only on devices that really hover (no sticky taps on phones) */
 @media (hover: hover) {
     .logo:hover::after, .nav-link:hover::after { transform: scaleX(1); transform-origin: left; }
-    .nav-link:hover { color: var(--color-magenta); }
+    .nav-link:hover .roll > span:first-child { transform: translateY(-100%); }
+    .nav-link:hover .roll > span:last-child { transform: translateY(0); }
     .social-links a:hover { color: var(--color-magenta); opacity: 1; transform: translateY(-2px); }
 
     .image-marquee:hover .image-marquee__track { animation-play-state: paused; }
@@ -605,6 +609,63 @@ figure { margin: 0; }
     .grid-item:hover { border-color: var(--color-magenta); }
     .grid-item:hover img, .grid-item:hover video { transform: scale(1.08); }
     .grid-item:hover .name { opacity: 1; transform: none; }
+}
+
+/* Micro-interactions (js/micro.js) ======================================= */
+.scroll-progress {
+    position: fixed; top: 0; left: 0; z-index: 1500;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, var(--color-magenta), var(--color-yellow), var(--color-green));
+    transform: scaleX(0); transform-origin: left; pointer-events: none;
+}
+
+.to-top {
+    position: fixed; z-index: 900;
+    right: max(1.25rem, env(safe-area-inset-right)); bottom: max(1.25rem, env(safe-area-inset-bottom));
+    width: 52px; height: 52px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--color-magenta); color: var(--color-bg);
+    border: 2px solid var(--color-bg); box-shadow: 3px 3px 0 #fff;
+    cursor: pointer;
+    opacity: 0; translate: 0 20px; scale: 0.6; pointer-events: none;
+    transition: opacity 0.35s ease, translate 0.5s var(--ease-out), scale 0.5s var(--ease-out);
+}
+.to-top.is-visible { opacity: 1; translate: 0 0; scale: 1; pointer-events: auto; }
+.to-top:active { scale: 0.9; }
+body.modal-open .to-top, body.menu-open .to-top { opacity: 0; pointer-events: none; }
+
+.contact-link-row { position: relative; }
+.copy-chip {
+    position: absolute; right: 0; top: 1.2rem;
+    padding: 0.35rem 0.8rem; border-radius: 100px;
+    background: var(--color-bg); color: var(--color-magenta);
+    border: 0; cursor: pointer;
+    font: 700 11px/1 var(--font-body); letter-spacing: 1px; text-transform: uppercase;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+.copy-chip.is-done { background: var(--color-green); color: var(--color-bg); }
+.confetti {
+    position: fixed; z-index: 3000; width: 7px; height: 7px; border-radius: 2px;
+    margin: -3.5px 0 0 -3.5px; pointer-events: none;
+}
+
+.roll { display: inline-grid; overflow: hidden; height: 1.2em; line-height: 1.2em; vertical-align: bottom; }
+.roll > span { grid-area: 1 / 1; transition: transform 0.45s var(--ease-out); }
+.roll > span:last-child { transform: translateY(100%); color: var(--color-magenta); }
+.logo-char { display: inline-block; }
+
+.modal-progress {
+    position: fixed; top: 0; left: 0; z-index: 2003;
+    width: 100%; height: 3px; background: var(--color-green);
+    transform: scaleX(0); transform-origin: left; pointer-events: none;
+}
+
+/* Press feedback on touch screens */
+@media (hover: none) {
+    .work-item:active .work-media img,
+    .grid-item a:active img { transform: scale(0.97); transition-duration: 0.15s; }
+    .image-marquee__item:active { transform: scale(0.94) rotate(-3deg); transition: transform 0.15s ease; }
+    .view-more-custom-btn:active, .skill-chip:active, .contact-link-value:active { transform: scale(0.95); }
 }
 
 /* 12. Responsive ========================================================== */
