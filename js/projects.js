@@ -6,6 +6,9 @@ window.SHYUZZ_PROJECTS = {
         title: "“Can You See The Beauty” — Gil Goren",
         desc: "Exhibition design for artist Gil Goren at the “Hermann Struck” Museum. The exhibition title, “Can You See The Beauty”, is taken from a poem by Nathan Alterman, reflecting the poetic dialogue between past and present that runs through the show. Goren’s work references the legacy of Hermann Struck in Eretz Israel while introducing a contemporary visual language defined by bold, saturated colors. Following in-depth research into the artist’s practice, the exhibition space was divided into RGB zones with an additional green axis, echoing the chromatic structure of the artworks. This color-based spatial system guided visitors through the exhibition, creating a layered conversation between historical influence, modern interpretation, and the museum’s architectural framework.",
         media: [
+            "assets/mockups/gil-goren-screen.webp",
+            "assets/mockups/gil-goren-poster.webp",
+            "assets/mockups/gil-goren-logo-cards.webp",
             "assets/branding/“Can You See The Beauty” — Exhibition Design for Artist Gil Goren/rotator.webp",
             "assets/branding/“Can You See The Beauty” — Exhibition Design for Artist Gil Goren/Colbo and Yediot.jpg",
             "assets/branding/“Can You See The Beauty” — Exhibition Design for Artist Gil Goren/לוגו הראית איזה יופי.png",
@@ -95,6 +98,9 @@ window.SHYUZZ_PROJECTS = {
         title: "Haifa Museums Campaign Series",
         desc: "A series of high-energy exhibition promotional posters and outdoor mockups designed for Haifa Museums. This campaign uses bold, structured colorblocking and clean typography layouts to capture attention in metropolitan environments.",
         media: [
+            "assets/mockups/museums-screen.webp",
+            "assets/mockups/museums-posters.webp",
+            "assets/mockups/museums-japan-phones.webp",
             "assets/branding/Haifa Museums Promotional Poster Series/DL-57304 Passover HMS Banners פלזמה 1600x916.png",
             "assets/branding/Haifa Museums Promotional Poster Series/DL-00000 Africa Day Ad.jpg",
             "assets/branding/Haifa Museums Promotional Poster Series/DL-55961 Beit Hahm Rottetors.jpg",
@@ -122,6 +128,7 @@ window.SHYUZZ_PROJECTS = {
         title: "Haifa Tourism: Magical Summer",
         desc: "Visual language and marketing materials created for Haifa's Magical Summer campaign, inviting locals and tourists to experience the city's enchanting summer events. Developed as part of my work at “Dotan-Lidgi” Studio.",
         media: [
+            "assets/mockups/magical-summer-phones.webp",
             "assets/branding/Haifa Tourism magical summer/DL-57593 Summer 2026 - Facebook.jpg",
             "assets/branding/Haifa Tourism magical summer/DL-57593 Summer 2026 - Facebook3.webp",
             "assets/branding/Haifa Tourism magical summer/DL-57593 Summer 2026 - Facebook6.webp",
@@ -179,6 +186,7 @@ window.SHYUZZ_PROJECTS = {
         title: "Haifa Tourism: Summer Campaign",
         desc: "Creative direction, layout structures, and detailed marketing banner designs executed for the official Haifa Tourism Summer Campaign. Focuses on high-contrast neon tones and layered summer branding elements for outdoor posters and social media suites.",
         media: [
+            "assets/mockups/haifa-summer-phones.webp",
             "assets/branding/haifa-tourism-dreamy-summer/DL-57593 Summer_2026_ Social4.webp",
             "assets/branding/haifa-tourism-dreamy-summer/DL-57593 Summer_2026_ Social7.webp"
         ]
@@ -188,6 +196,9 @@ window.SHYUZZ_PROJECTS = {
         title: "“Motherland” Poster Series",
         desc: "A conceptual set of multilingual graphic posters exploring visual tension and identity. Integrates Hebrew and English typographic hierarchies with structured vector design blocks to represent historical dialogues.",
         media: [
+            "assets/mockups/motherland-hero.webp",
+            "assets/mockups/motherland-series-en.webp",
+            "assets/mockups/motherland-series-he.webp",
             "assets/posters/Motherland/ENGLISH POSTERS.webp",
             "assets/posters/Motherland/ENGLISH POSTERS2.webp",
             "assets/posters/Motherland/ENGLISH POSTERS3.webp",
@@ -214,6 +225,7 @@ window.SHYUZZ_PROJECTS = {
         title: "Gido Concert Branding",
         desc: "Bold, high-energy event marketing campaign posters created for the Gido concert. Features customized title typography, social media banners, and digital template graphics optimized for pop-culture promotions.",
         media: [
+            "assets/mockups/gido-poster-phone.webp",
             "assets/posters/gido concert/gido-and-ibish.webp",
             "assets/posters/gido concert/gido-insta.jpg",
             "assets/posters/gido concert/facebook-cover.jpg"
@@ -249,6 +261,7 @@ window.SHYUZZ_PROJECTS = {
         title: "The Mad Tea Feast",
         desc: "A wild depiction of my eccentric tea party with none other than myself, my feline muse & Andy Warhol. Providing artistic inspiration that even the teacups envy. Amidst the chaos, hidden details weave a tapestry of my life - a chaotic invention of whimsy, where my cat rules, inspiration flows, and my tea party guest list is exclusively me. It's a celebration of the absurd, the amusing, and the gloriously self-indulgent.",
         media: [
+            "assets/mockups/mad-tea-framed.webp",
             "assets/artistic/mad-tea/asset_1.webp"
         ]
     },
@@ -265,6 +278,7 @@ window.SHYUZZ_PROJECTS = {
         title: "Brenda — Fontimonim Talents Poster",
         desc: "Poster design created for the “Fontimonim” Talents platform, inspired by the font “Brenda”. The poster presents the characteristics of the font into a visual persona — bold, sharp, and self-assured. I approached Brenda as a strong female figure, confident in presence and unafraid to occupy the margins. composition, hierarchy, and tone, allowing the typography to lead the visual narrative to a result of a typographic poster that treats the font not just as a tool, but as a character in its own right.",
         media: [
+            "assets/mockups/brenda-framed.webp",
             "assets/artistic/brenda/asset_1.webp"
         ]
     },
