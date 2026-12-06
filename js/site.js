@@ -38,8 +38,10 @@
         // Event delegation: works for elements added later (modal, filters)
         document.addEventListener('pointerover', e => {
             const target = e.target.closest('[data-project-id], a, button, select');
-            cursor.classList.toggle('hovered', Boolean(target));
-            if (target) label.textContent = target.matches('[data-project-id]') ? 'VIEW' : 'GO';
+            const isProject = Boolean(target?.matches('[data-project-id]'));
+            cursor.classList.toggle('hovered', isProject);           // big "VIEW" bubble on projects
+            cursor.classList.toggle('on-link', Boolean(target) && !isProject); // thin ring on links/buttons
+            if (isProject) label.textContent = 'VIEW';
         });
     } else if (cursor) {
         cursor.remove();
