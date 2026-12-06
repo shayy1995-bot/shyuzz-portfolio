@@ -94,9 +94,9 @@ window.SHYUZZ_PROJECTS = {
         ]
     },
     "museums-campaign": {
-        tag: "Campaign • Editorial Poster",
+        tag: "Campaign • Print & Digital",
         title: "Haifa Museums Campaign Series",
-        desc: "A series of high-energy exhibition promotional posters and outdoor mockups designed for Haifa Museums. This campaign uses bold, structured colorblocking and clean typography layouts to capture attention in metropolitan environments.",
+        desc: "An ongoing stream of campaigns for Haifa Museums: Passover family activities (“Four sons, ten plagues and a thousand creations”), Africa Day, the new “Community House” exhibition at the Haifa City Museum, “Handmade Japan”, a 1+1 offer for guests of the 41st Haifa International Film Festival and the Tishrei holiday program. Each piece gets its own personality while keeping the museums’ identity clear across plasma screens, newspaper ads and social media. Created as part of my work at “Dotan-Lidgi” Studio.",
         media: [
             "assets/mockups/museums-screen.webp",
             "assets/mockups/museums-posters.webp",
@@ -124,11 +124,14 @@ window.SHYUZZ_PROJECTS = {
         ]
     },
     "haifa-magical-summer": {
-        tag: "Identity • Campaign Design",
-        title: "Haifa Tourism: Magical Summer",
-        desc: "Visual language and marketing materials created for Haifa's Magical Summer campaign, inviting locals and tourists to experience the city's enchanting summer events. Developed as part of my work at “Dotan-Lidgi” Studio.",
+        tag: "Campaign • Identity",
+        title: "Haifa Tourism: Dreamy Summer 2026",
+        desc: "“קיץ חלומי בחיפה” (Dreamy Summer in Haifa) — the 2026 summer campaign for Haifa Tourism, inviting locals and visitors to stay the night and explore the city on guided tours, flea markets and cable-car rides at holiday prices. A bright, layered visual language of sky blues, hot pinks and cut-out photography stretches across city buses, outdoor posters, Facebook covers, Instagram posts and stories. Created as part of my work at “Dotan-Lidgi” Studio.",
         media: [
             "assets/mockups/magical-summer-phones.webp",
+            "assets/mockups/haifa-summer-phones.webp",
+            "assets/branding/haifa-tourism-dreamy-summer/DL-57593 Summer_2026_ Social4.webp",
+            "assets/branding/haifa-tourism-dreamy-summer/DL-57593 Summer_2026_ Social7.webp",
             "assets/branding/Haifa Tourism magical summer/DL-57593 Summer 2026 - Facebook.jpg",
             "assets/branding/Haifa Tourism magical summer/DL-57593 Summer 2026 - Facebook3.webp",
             "assets/branding/Haifa Tourism magical summer/DL-57593 Summer 2026 - Facebook6.webp",
@@ -180,20 +183,10 @@ window.SHYUZZ_PROJECTS = {
             "assets/books/pilowcase/IMG_9725.webp"
         ]
     },
-    "haifa-summer": {
-        tag: "Branding • Summer Campaign",
-        title: "Haifa Tourism: Summer Campaign",
-        desc: "Creative direction, layout structures, and detailed marketing banner designs executed for the official Haifa Tourism Summer Campaign. Focuses on high-contrast neon tones and layered summer branding elements for outdoor posters and social media suites.",
-        media: [
-            "assets/mockups/haifa-summer-phones.webp",
-            "assets/branding/haifa-tourism-dreamy-summer/DL-57593 Summer_2026_ Social4.webp",
-            "assets/branding/haifa-tourism-dreamy-summer/DL-57593 Summer_2026_ Social7.webp"
-        ]
-    },
     "motherland": {
-        tag: "Poster Series",
-        title: "“Motherland” Poster Series",
-        desc: "A conceptual set of multilingual graphic posters exploring visual tension and identity. Integrates Hebrew and English typographic hierarchies with structured vector design blocks to represent historical dialogues.",
+        tag: "Film Poster • Typography",
+        title: "“Motherland” — Film Posters",
+        desc: "Poster series for “Motherland” (מולדת), the upcoming feature film by writer-director Reut Dagbar Agami. Four key visuals, each in English and Hebrew, built around stills from the film — from a quiet seaside moment to a burst of red smoke and celebration. A tall, elegant title typography runs through the whole series and was drawn to feel just as natural in Hebrew as in English, holding the set together as one family.",
         media: [
             "assets/mockups/motherland-hero.webp",
             "assets/mockups/motherland-series-en.webp",
@@ -209,9 +202,9 @@ window.SHYUZZ_PROJECTS = {
         ]
     },
     "cabin-exhibition": {
-        tag: "Poster & Editorial",
-        title: "“Cabin” Exhibition Poster",
-        desc: "Visual concept and poster layouts for the Cabin exhibition. Employs minimal graphic rules, textured papers, and a custom animated showcase GIF that highlights spatial design details.",
+        tag: "Curation • Exhibition Design",
+        title: "“Utopia” — Cabin Tiny Gallery",
+        desc: "“Utopia” is a group exhibition of the Cruise 2024 illustration ensemble, a mentoring program for women illustrators run with the Hagar Bareket Foundation. I curated the show and designed its full visual identity — poster, exhibition text and an animated invitation. In a time when utopia feels out of sight, each artist presents her own personal utopia, reminding us it is always the place we aim for. Shown at Cabin Tiny Gallery in Haifa, the exhibition also honors the memory of illustrator Danielle Golan Tobias.",
         media: [
             "assets/posters/cabin/MVX_POSTER_MOCKUP.webp",
             "assets/posters/cabin/exhibition-text_Page_1.webp",
@@ -220,9 +213,9 @@ window.SHYUZZ_PROJECTS = {
         ]
     },
     "gido-concert": {
-        tag: "Concert Poster & Identity",
-        title: "Gido Concert Branding",
-        desc: "Bold, high-energy event marketing campaign posters created for the Gido concert. Features customized title typography, social media banners, and digital template graphics optimized for pop-culture promotions.",
+        tag: "Concert Poster • Event Identity",
+        title: "Gido — Live at Goldmund Books",
+        desc: "Poster and social campaign for a live show by Gido with Johny Dinar Bizbiz, produced by Subcity at Goldmund Books in Haifa. The design is built around a sculpted clay portrait that looks back at you with a slightly unhinged grin, paired with loose hand-written type on a punchy turquoise. The same visual language was adapted for an Instagram post, a story and a Facebook cover.",
         media: [
             "assets/mockups/gido-poster-phone.webp",
             "assets/posters/gido concert/gido-and-ibish.webp",
@@ -231,9 +224,9 @@ window.SHYUZZ_PROJECTS = {
         ]
     },
     "sharks-association": {
-        tag: "Branding Posters",
+        tag: "Illustration • Educational Posters",
         title: "Israel Sharks Association Posters",
-        desc: "Environmental awareness poster campaign developed for the Israel Sharks Association. Uses structured typographic layouts and dramatic marine photography to engage public audiences in wildlife conservation.",
+        desc: "Illustrated identification posters for the Sharks Association of Israel, covering the sharks and rays of the Mediterranean and the Red Sea. Every species is drawn by hand and numbered with its Hebrew and Latin name, set inside an underwater scene with a curious diver. Designed to be hung at beaches and dive centers, with a QR code that invites the public to report sightings and join the effort to protect the sea.",
         media: [
             "assets/posters/sharks-association-israel/Artboard 1-100.jpg",
             "assets/posters/sharks-association-israel/Artboard 2-100.jpg",
