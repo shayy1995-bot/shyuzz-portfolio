@@ -78,6 +78,16 @@ window.SHYUZZ_PROJECTS = {
             "assets/projects/artillery/artillery-21.webp"
         ]
     },
+    "moshava-germanit": {
+        tag: "Brochure & Editorial Design",
+        title: "“The German Colony” — Haifa Tourism Guide",
+        desc: "“המושבה הגרמנית” — a culinary and heritage tourism guide to Haifa’s German Colony. I designed the A5 brochure from cover to back: an illustrated map of the neighbourhood, chapters on the Templers and the colony’s architecture, a walking tour, and colour-coded listings of restaurants, cafés, hotels and guest houses that turn a long directory into an easy, inviting read. Created as part of my work at “Dotan-Lidgi” Studio.",
+        book: { dir: "assets/books/moshava/", ratio: 0.7048, cover: "cover.webp", back: "back.webp", spreads: ["moshava-s01.webp", "moshava-s02.webp", "moshava-s03.webp", "moshava-s04.webp", "moshava-s05.webp", "moshava-s06.webp", "moshava-s07.webp", "moshava-s08.webp", "moshava-s09.webp", "moshava-s10.webp", "moshava-s11.webp", "moshava-s12.webp", "moshava-s13.webp", "moshava-s14.webp", "moshava-s15.webp", "moshava-s16.webp", "moshava-s17.webp", "moshava-s18.webp"] },
+        media: [
+            "assets/mockups/moshava-brochure.webp",
+            "assets/mockups/moshava-map.webp"
+        ]
+    },
     "dog-market": {
         tag: "Brand Identity • Brand Book",
         title: "Dog Market — Brand Identity",
@@ -389,7 +399,7 @@ window.SHYUZZ_PROJECTS = {
         tag: "Book & Editorial Design",
         title: "“Little Big” Book Project",
         desc: "This book is a personal creation—combining writing and illustration to bring to life stories born from childhood experiences, memories, and the moments that shaped me. Through words and drawings, it reflects my world in a unique way, filled with humor, emotion, and nostalgia. It is dedicated to my family, especially my older siblings, who filled my childhood with adventures, inspiration, and stories worth telling. This book is about the experiences that make us who we are—small, big, and everything in between.",
-        book: { dir: "assets/books/littlebig/", ratio: 1, cover: "cover.webp", spreads: ["littlebig-s01.webp", "littlebig-s02.webp", "littlebig-s03.webp", "littlebig-s04.webp", "littlebig-s05.webp", "littlebig-s06.webp", "littlebig-s07.webp", "littlebig-s08.webp"] },
+        book: { dir: "assets/books/littlebig/", ratio: 1, cover: "cover.webp", back: "back.webp", spreads: ["littlebig-s01.webp", "littlebig-s02.webp", "littlebig-s03.webp", "littlebig-s04.webp", "littlebig-s05.webp", "littlebig-s06.webp", "littlebig-s07.webp", "littlebig-s08.webp"] },
         media: [
             "assets/books/little big/05.webp",
             "assets/books/little big/06.webp",
