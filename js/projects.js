@@ -1,6 +1,222 @@
 /* Shyuzz Studio — single source of truth for every case study.
    Used by the home page and the /work page. Paths are relative to the site root. */
 window.SHYUZZ_PROJECTS = {
+    "purim-haifa-2026": {
+        tag: "Campaign • Event Branding",
+        title: "“Let’s Celebrate!” — Purim in Haifa 2026",
+        desc: "“הבה נחגוגה!” (Let’s celebrate!) — the Purim 2026 campaign for the city of Haifa: four days of street parties, family events and a “magical journey” on the Carmelit, headlined by some of Israel’s biggest pop stars. A loud, layered visual language of animal prints, collage and neon color, rolled out across social media, notice boards, street-pole banners, Carmelit station signs and an animated video for city screens. Created as part of my work at “Dotan-Lidgi” Studio.",
+        media: [
+            "assets/mockups/purim-phones.webp",
+            "assets/mockups/purim-street.webp",
+            "assets/projects/purim/purim-01.webp",
+            "assets/projects/purim/purim-02.webp",
+            "assets/projects/purim/purim-03.webp",
+            "assets/projects/purim/purim-04.webp",
+            "assets/projects/purim/purim-05.webp",
+            "assets/projects/purim/purim-06.webp",
+            "assets/projects/purim/purim-07.webp",
+            "assets/projects/purim/purim-08.webp",
+            { video: "assets/projects/purim/purim-09.mp4" }
+        ]
+    },
+    "olive-oil-trail": {
+        tag: "Festival Branding • Wayfinding",
+        title: "“The Trail of Gold” — Olive Oil & Tomato Festival",
+        desc: "“שביל הזהב” (The Trail of Gold) — branding for the olive oil and tomato festival at Haifa’s Talpiot Market. Gold typography on deep olive tones, an illustrated map of the trail with every participating stall, numbered stall signs, bus-station ads, street banners, notice boards and social posts that guided visitors through the market. Created as part of my work at “Dotan-Lidgi” Studio.",
+        media: [
+            "assets/mockups/olive-print.webp",
+            "assets/mockups/olive-map.webp",
+            "assets/projects/olive/olive-01.webp",
+            "assets/projects/olive/olive-02.webp",
+            "assets/projects/olive/olive-03.webp",
+            "assets/projects/olive/olive-04.webp",
+            "assets/projects/olive/olive-05.webp",
+            "assets/projects/olive/olive-06.webp",
+            "assets/projects/olive/olive-07.webp",
+            "assets/projects/olive/olive-08.webp",
+            "assets/projects/olive/olive-09.webp"
+        ]
+    },
+    "job-leap-2026": {
+        tag: "Identity • Event Branding",
+        title: "Job Leap 2.0 — Employment & Rights Fair 2026",
+        desc: "The second edition of the employment and rights fair for new immigrants, for the Ministry of Aliyah and Integration. The megaphone identity returns, now in five languages — Hebrew, English, French, Spanish and Russian — across social media, wayfinding and parking signage, name tags and animated screens throughout the venue. Created as part of my work at “Dotan-Lidgi” Studio.",
+        media: [
+            "assets/mockups/career-phones.webp",
+            "assets/mockups/career-signage.webp",
+            "assets/projects/career/career-01.webp",
+            "assets/projects/career/career-02.webp",
+            "assets/projects/career/career-03.webp",
+            "assets/projects/career/career-04.webp",
+            "assets/projects/career/career-05.webp",
+            "assets/projects/career/career-06.webp",
+            "assets/projects/career/career-07.webp",
+            { video: "assets/projects/career/career-08.mp4" },
+            { video: "assets/projects/career/career-09.mp4" }
+        ]
+    },
+    "artillery-brigade-215": {
+        tag: "Book & Editorial Design",
+        title: "“A Pillar of Fire Before the Camp” — Brigade 215",
+        desc: "“עמוד האש לפני המחנה” — a 111-page commemorative book telling the story of the IDF’s 215th Artillery Brigade, from Israel’s early wars to the battles of October 7. I designed the cover and the full layout: chapter openers, photo-led spreads and long-form text that bring together archival images and recent field photography, in a restrained black-and-red palette taken from the brigade’s emblem. Created as part of my work at “Dotan-Lidgi” Studio.",
+        media: [
+            "assets/mockups/artillery-book.webp",
+            "assets/mockups/artillery-spread-1.webp",
+            "assets/mockups/artillery-spread-2.webp",
+            "assets/projects/artillery/artillery-01.webp",
+            "assets/projects/artillery/artillery-03.webp",
+            "assets/projects/artillery/artillery-04.webp",
+            "assets/projects/artillery/artillery-07.webp",
+            "assets/projects/artillery/artillery-09.webp",
+            "assets/projects/artillery/artillery-10.webp",
+            "assets/projects/artillery/artillery-11.webp",
+            "assets/projects/artillery/artillery-13.webp",
+            "assets/projects/artillery/artillery-16.webp",
+            "assets/projects/artillery/artillery-17.webp",
+            "assets/projects/artillery/artillery-19.webp",
+            "assets/projects/artillery/artillery-21.webp"
+        ]
+    },
+    "dog-market": {
+        tag: "Brand Identity • Brand Book",
+        title: "Dog Market — Brand Identity",
+        desc: "Brand identity for Dog Market, a pet store — “אוהבים את כולם, מאף ועד זנב” (We love them all, from nose to tail). A bold, friendly wordmark in orange, pink and deep green, a photography style of pets against solid color, and a brand book that carries the system onto the storefront, billboards, tote bags and key tags. Created as part of my work at “Dotan-Lidgi” Studio.",
+        media: [
+            "assets/projects/dogmarket/dogmarket-01.webp",
+            "assets/projects/dogmarket/dogmarket-02.webp",
+            "assets/projects/dogmarket/dogmarket-03.webp",
+            "assets/projects/dogmarket/dogmarket-05.webp",
+            { video: "assets/projects/dogmarket/dogmarket-04.mp4" },
+            "assets/projects/dogmarket/dogmarket-06.webp",
+            "assets/projects/dogmarket/dogmarket-07.webp",
+            "assets/projects/dogmarket/dogmarket-08.webp",
+            "assets/projects/dogmarket/dogmarket-09.webp",
+            "assets/projects/dogmarket/dogmarket-10.webp",
+            "assets/projects/dogmarket/dogmarket-11.webp",
+            "assets/projects/dogmarket/dogmarket-12.webp",
+            "assets/projects/dogmarket/dogmarket-13.webp",
+            "assets/projects/dogmarket/dogmarket-14.webp",
+            "assets/projects/dogmarket/dogmarket-15.webp"
+        ]
+    },
+    "schnitt-brewing": {
+        tag: "Campaigns • Social Media",
+        title: "Schnitt Brewing Co. — Campaigns",
+        desc: "Ongoing campaigns for Schnitt Brewing Company: Black Friday, the Hattori Mango launch, new-drop announcements, a ShopIL × Google Shopping campaign and Schnitfest. Bold Hebrew headlines, cut-out product photography and a cheeky tone of voice, designed for social media, web and print. Created as part of my freelance work with Schnitt.",
+        media: [
+            "assets/mockups/schnitt-phones.webp",
+            "assets/mockups/schnitt-posters.webp",
+            "assets/projects/schnitt/schnitt-01.webp",
+            "assets/projects/schnitt/schnitt-02.webp",
+            "assets/projects/schnitt/schnitt-03.webp",
+            "assets/projects/schnitt/schnitt-04.webp",
+            "assets/projects/schnitt/schnitt-05.webp",
+            "assets/projects/schnitt/schnitt-06.webp",
+            "assets/projects/schnitt/schnitt-07.webp",
+            "assets/projects/schnitt/schnitt-08.webp",
+            "assets/projects/schnitt/schnitt-09.webp",
+            "assets/projects/schnitt/schnitt-10.webp",
+            "assets/projects/schnitt/schnitt-11.webp",
+            "assets/projects/schnitt/schnitt-12.webp",
+            "assets/projects/schnitt/schnitt-13.webp",
+            "assets/projects/schnitt/schnitt-14.webp",
+            "assets/projects/schnitt/schnitt-15.webp"
+        ]
+    },
+    "viere-schnitt-underdog": {
+        tag: "Event Poster • Illustration",
+        title: "Vière — Schnitt × Underdog",
+        desc: "“A brewery walks into a winery.” Vière — The Blend Project is a beer-meets-wine collaboration between Schnitt and the Underdog winery. I created the launch-evening poster in a hand-drawn cartoon style and printed it in three colorways, with matching social versions. Created as part of my freelance work with Schnitt.",
+        media: [
+            "assets/mockups/underdog-posters.webp",
+            "assets/projects/underdog/underdog-01.webp",
+            "assets/projects/underdog/underdog-02.webp",
+            "assets/projects/underdog/underdog-03.webp",
+            "assets/projects/underdog/underdog-04.webp"
+        ]
+    },
+    "northern-lights-cans": {
+        tag: "Packaging • Label Design",
+        title: "“Northern Lights” Winter Ale — Cans",
+        desc: "Label design for Schnitt’s “הזוהר הצפוני” (Northern Lights) Winter Ale. Three wraparound illustrations — a snowy forest under the aurora with the hand-lettered title, a Nordic knit pattern, and a cozy winter evening on the couch — that turn the cans into a small winter collection. Created as part of my freelance work with Schnitt.",
+        media: [
+            "assets/mockups/cans-northern-lights.webp",
+            "assets/projects/cans/cans-01.webp",
+            "assets/projects/cans/cans-02.webp",
+            "assets/projects/cans/cans-03.webp"
+        ]
+    },
+    "schnitt-pizza": {
+        tag: "Campaigns • Social Media",
+        title: "Schnitt Pizza — Jaffa",
+        desc: "Campaigns for Schnitt Pizza in Jaffa: an all-day happy hour, the restaurant’s third birthday, a birthday party for “Dana”, and a general campaign — “Jaffa, pizza and craft. What else do you need?” — plus a postcard tucked into every Wolt delivery. Created as part of my freelance work with Schnitt.",
+        media: [
+            "assets/mockups/pizza-brand.webp",
+            "assets/projects/pizza/pizza-04.webp",
+            "assets/projects/pizza/pizza-05.webp",
+            "assets/projects/pizza/pizza-06.webp",
+            "assets/projects/pizza/pizza-07.webp",
+            "assets/projects/pizza/pizza-08.webp",
+            "assets/projects/pizza/pizza-09.webp"
+        ]
+    },
+    "lauter": {
+        tag: "Event Posters • Illustration",
+        title: "Lauter by Schnitt — Events",
+        desc: "Event posters and in-bar screens for Lauter by Schnitt and its monthly program of workshops and tastings: cold brew, tequila and mezcal, cider and calvados, home brewing, a sausage workshop, rum and wine nights, a music pub quiz and Happy Saturday. Every event gets its own illustrated poster, while the series stays recognizably Lauter. Created as part of my freelance work with Schnitt.",
+        media: [
+            "assets/mockups/lauter-posters.webp",
+            "assets/mockups/lauter-screen.webp",
+            "assets/projects/lauter/lauter-02.webp",
+            "assets/projects/lauter/lauter-03.webp",
+            "assets/projects/lauter/lauter-04.webp",
+            "assets/projects/lauter/lauter-05.webp",
+            "assets/projects/lauter/lauter-06.webp",
+            "assets/projects/lauter/lauter-07.webp",
+            "assets/projects/lauter/lauter-08.webp",
+            "assets/projects/lauter/lauter-09.webp",
+            "assets/projects/lauter/lauter-10.webp",
+            "assets/projects/lauter/lauter-11.webp",
+            "assets/projects/lauter/lauter-12.webp",
+            "assets/projects/lauter/lauter-13.webp",
+            "assets/projects/lauter/lauter-14.webp"
+        ]
+    },
+    "schnitt-bazaar": {
+        tag: "Campaigns • Social Media",
+        title: "Schnitt Bazaar — Petah Tikva Market",
+        desc: "Ads and social posts for Schnitt Bazaar, the beer bar in the Petah Tikva market: Oktoberfest, “The market closes, the fun begins”, a 15% discount for reservists, and collaborations with Mania deli and Hamama. Warm night-market photography with big, confident Hebrew type. Created as part of my freelance work with Schnitt.",
+        media: [
+            "assets/mockups/bazaar-phones.webp",
+            "assets/mockups/bazaar-posters.webp",
+            "assets/projects/bazaar/bazaar-02.webp",
+            "assets/projects/bazaar/bazaar-03.webp",
+            "assets/projects/bazaar/bazaar-04.webp",
+            "assets/projects/bazaar/bazaar-05.webp",
+            "assets/projects/bazaar/bazaar-06.webp",
+            "assets/projects/bazaar/bazaar-07.webp",
+            "assets/projects/bazaar/bazaar-08.webp",
+            "assets/projects/bazaar/bazaar-09.webp",
+            "assets/projects/bazaar/bazaar-10.webp"
+        ]
+    },
+    "sarigim-brewery": {
+        tag: "Campaigns • Social Media",
+        title: "Sarigim Brewery — Campaigns",
+        desc: "Campaigns for Sarigim Brewery in the Elah Valley: Sukkot holiday events, company fun days at the brewery, an election-day beer garden, the brewery shop and “Shabbat in the valley”. Punchy Hebrew headlines over the brewery’s own photography of beer, food and people. Created as part of my freelance work with Schnitt.",
+        media: [
+            "assets/mockups/sarigim-posters.webp",
+            "assets/projects/sarigim/sarigim-12.webp",
+            "assets/projects/sarigim/sarigim-13.webp",
+            "assets/projects/sarigim/sarigim-14.webp",
+            "assets/projects/sarigim/sarigim-15.webp",
+            "assets/projects/sarigim/sarigim-16.webp",
+            "assets/projects/sarigim/sarigim-17.webp",
+            "assets/projects/sarigim/sarigim-18.webp",
+            "assets/projects/sarigim/sarigim-19.webp",
+            "assets/projects/sarigim/sarigim-20.webp"
+        ]
+    },
     "gil-goren": {
         tag: "Exhibition Design • Branding",
         title: "“Can You See The Beauty” — Gil Goren",
@@ -137,7 +353,13 @@ window.SHYUZZ_PROJECTS = {
             "assets/branding/Haifa Tourism magical summer/DL-57593 Summer 2026 - Facebook6.webp",
             "assets/branding/Haifa Tourism magical summer/ChatGPT Image Jun 30, 2026, 01_18_03 PM.webp",
             "assets/branding/Haifa Tourism magical summer/DL-00000 Summer 2026 - Posts & Stories July 13.jpg",
-            "assets/branding/Haifa Tourism magical summer/DL-00000 Summer 2026 - Posts & Stories July 15.webp"
+            "assets/branding/Haifa Tourism magical summer/DL-00000 Summer 2026 - Posts & Stories July 15.webp",
+            "assets/projects/summer/summer-01.webp",
+            "assets/projects/summer/summer-02.webp",
+            "assets/projects/summer/summer-03.webp",
+            "assets/projects/summer/summer-05.webp",
+            "assets/projects/summer/summer-07.webp",
+            { video: "assets/projects/summer/summer-06.mp4" }
         ]
     },
     "strange-addiction": {
