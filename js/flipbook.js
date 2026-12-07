@@ -84,10 +84,10 @@
                 <button class="fb-btn fb-btn--next" type="button" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
                 <span class="fb-count" aria-live="polite"></span>
                 <button class="fb-btn fb-btn--prev" type="button" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-                <span class="fb-bar"><i></i></span>`;
+                <input class="fb-range" type="range" min="${minView}" max="${maxView}" step="1" value="${minView}" aria-label="Jump to page">`;
             root.appendChild(ui);
             counter = ui.querySelector('.fb-count');
-            bar = ui.querySelector('.fb-bar i');
+            bar = ui.querySelector('.fb-range');
             prevBtn = ui.querySelector('.fb-btn--prev');
             nextBtn = ui.querySelector('.fb-btn--next');
         }
@@ -123,7 +123,8 @@
             root.classList.toggle('is-closed', (hasCover && p < 0.5) || (hasBack && p > n + 0.5));
             if (counter) {
                 counter.textContent = view === 0 ? 'Cover' : view > n ? 'Back' : `${pad(view)} / ${pad(n)}`;
-                bar.style.transform = `scaleX(${(p - minView) / (maxView - minView)})`;
+                if (document.activeElement !== bar) bar.value = view;
+                bar.style.setProperty('--fill', `${((p - minView) / (maxView - minView)) * 100}%`);
                 prevBtn.disabled = view <= minView;
                 nextBtn.disabled = view >= maxView;
             }
@@ -149,6 +150,8 @@
 
         if (mode === 'buttons') {
             on(nextBtn, 'click', () => go(target + 1));
+            // Scrub straight to any spread (long books have 100+ spreads)
+            on(bar, 'input', () => { tween?.kill(); target = +bar.value; state.p = target; render(); });
             on(prevBtn, 'click', () => go(target - 1));
             // Clicking the left page reads on, the right page goes back (RTL)
             on(bookEl, 'click', e => {
@@ -207,7 +210,13 @@
         fb?.destroy();
         const host = document.createElement('div');
         stage.replaceChildren(host);
-        fb = create(host, data.book, { mode: scrollDriven ? 'scroll' : 'buttons', label: data.title });
+        let book = data.book;
+        if (scrollDriven && book.spreads.length > 14) {
+            const n = book.spreads.length, picks = [];
+            for (let i = 0; i < 14; i++) picks.push(book.spreads[Math.round(i * (n - 1) / 13)]);
+            book = { ...book, spreads: picks };
+        }
+        fb = create(host, book, { mode: scrollDriven ? 'scroll' : 'buttons', label: data.title });
         if (scrollDriven) fb.setProgress(t);
         if (window.gsap && !reduced()) gsap.fromTo(host, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power3.out', clearProps: 'opacity,visibility,transform' });
     };

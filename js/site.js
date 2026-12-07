@@ -145,7 +145,10 @@
             hint.className = 'fb-hint';
             hint.textContent = 'Click, swipe or use the arrows to turn the pages';
             const host = document.createElement('div');
-            wrap.append(host, hint);
+            const head = document.createElement('h3');
+            head.className = 'books-title modal-flipbook__title';
+            head.innerHTML = 'Turn the <em>pages</em>';
+            wrap.append(head, host, hint);
             gallery.prepend(wrap);
             flipbook = window.Flipbook.create(host, data.book, { mode: 'buttons', label: data.title });
         }

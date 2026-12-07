@@ -583,8 +583,15 @@ figure { margin: 0; }
 .fb-btn:disabled { opacity: .25; cursor: default; }
 .fb-btn:focus-visible, .fb:focus-visible .fb-book { outline: 2px solid var(--color-green); outline-offset: 4px; }
 .fb-count { min-width: 6.5em; text-align: center; font-family: var(--font-display); font-size: 14px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-variant-numeric: tabular-nums; }
-.fb-bar { flex-basis: 100%; height: 2px; background: rgba(255,255,255,.1); border-radius: 2px; overflow: hidden; }
-.fb-bar i { display: block; height: 100%; background: var(--color-green); transform-origin: left; transform: scaleX(0); transition: transform .4s var(--ease-out); }
+.fb-range {
+    flex-basis: 100%; height: 18px; margin: 0; background: transparent; cursor: pointer;
+    -webkit-appearance: none; appearance: none; --fill: 0%;
+}
+.fb-range::-webkit-slider-runnable-track { height: 3px; border-radius: 3px; background: linear-gradient(to right, var(--color-green) var(--fill), rgba(255,255,255,.14) var(--fill)); }
+.fb-range::-moz-range-track { height: 3px; border-radius: 3px; background: linear-gradient(to right, var(--color-green) var(--fill), rgba(255,255,255,.14) var(--fill)); }
+.fb-range::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -6.5px; border-radius: 50%; background: var(--color-cream); border: 0; box-shadow: 0 0 0 4px rgba(0,229,109,.25); }
+.fb-range::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--color-cream); border: 0; }
+.fb-range:focus-visible { outline: 2px solid var(--color-green); outline-offset: 4px; }
 @media (hover: hover) {
     .fb-btn:not(:disabled):hover { background: var(--color-cream); color: var(--color-bg); transform: scale(1.06); }
 }
@@ -592,6 +599,7 @@ figure { margin: 0; }
 
 /* inside a case study */
 .modal-flipbook { padding: 1rem 0 2rem; }
+.modal-flipbook__title { text-align: center; margin-bottom: clamp(1.25rem, 3vw, 2.25rem); }
 .modal-flipbook .fb { --h: min(68vh, 640px); }
 
 /* home: pinned "Books" showcase */
