@@ -139,12 +139,20 @@
             const text = line.textContent;
             line.textContent = '';
             line.setAttribute('aria-hidden', 'true');
-            [...text].forEach(ch => {
-                const span = document.createElement('span');
-                span.className = 'dodge';
-                span.textContent = ch;
-                line.appendChild(span);
-                if (ch.trim()) letters.push({ el: span, x: gsap.quickTo(span, 'x', { duration: 0.5, ease: 'power3.out' }), y: gsap.quickTo(span, 'y', { duration: 0.5, ease: 'power3.out' }), r: gsap.quickTo(span, 'rotate', { duration: 0.5, ease: 'power3.out' }) });
+            // words stay whole (they only wrap between words); letters inside them can dodge
+            text.split(/(\s+)/).forEach(part => {
+                if (!part) return;
+                if (!part.trim()) { line.appendChild(document.createTextNode(' ')); return; }
+                const word = document.createElement('span');
+                word.className = 'dodge-word';
+                [...part].forEach(ch => {
+                    const span = document.createElement('span');
+                    span.className = 'dodge';
+                    span.textContent = ch;
+                    word.appendChild(span);
+                    letters.push({ el: span, x: gsap.quickTo(span, 'x', { duration: 0.5, ease: 'power3.out' }), y: gsap.quickTo(span, 'y', { duration: 0.5, ease: 'power3.out' }), r: gsap.quickTo(span, 'rotate', { duration: 0.5, ease: 'power3.out' }) });
+                });
+                line.appendChild(word);
             });
         });
         const zone = heading.closest('.contact-info-column') || heading;

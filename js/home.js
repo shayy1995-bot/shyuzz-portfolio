@@ -216,6 +216,43 @@
             scrollTrigger: { trigger: '.massive-banner-section', start: 'top bottom', end: 'center center', scrub: true }
         });
 
+        /* ---------- 7a. Selected work cards flip through their project's mockups ---------- */
+        {
+            const P = window.SHYUZZ_PROJECTS || {};
+            const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+            const timers = new Map();
+            const play = item => {
+                if (timers.has(item)) return;
+                const own = item.querySelector('img').getAttribute('src');
+                const srcs = [own, ...((P[item.dataset.projectId] || {}).media || []).filter(m => typeof m === 'string').map(m => encodeURI(m))].slice(0, 5);
+                if (srcs.length < 2) return;
+                const frame = item.querySelector('.work-media');
+                const layer = document.createElement('img');
+                layer.className = 'cycle-img'; layer.alt = '';
+                frame.appendChild(layer);
+                let i = 0;
+                const step = () => {
+                    i = (i + 1) % srcs.length;
+                    const pre = new Image();
+                    pre.onload = () => { layer.src = srcs[i]; gsap.fromTo(layer, { opacity: 0 }, { opacity: i === 0 ? 0 : 1, duration: 0.5 }); };
+                    pre.src = srcs[i];
+                };
+                step();
+                timers.set(item, { t: setInterval(step, 1100), layer });
+            };
+            const stop = item => {
+                const s = timers.get(item); if (!s) return;
+                clearInterval(s.t); gsap.to(s.layer, { opacity: 0, duration: 0.3, onComplete: () => s.layer.remove() }); timers.delete(item);
+            };
+            document.querySelectorAll('.work-item').forEach(item => {
+                if (fine) { item.addEventListener('pointerenter', () => play(item)); item.addEventListener('pointerleave', () => stop(item)); }
+            });
+            if (!fine) {
+                const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? play(e.target) : stop(e.target)), { rootMargin: '-40% 0px -40% 0px' });
+                document.querySelectorAll('.work-item').forEach(item => io.observe(item));
+            }
+        }
+
         /* ---------- 7. Selected work: curtain reveal + depth ---------- */
         gsap.utils.toArray('.work-item').forEach((item, i) => {
             const frame = item.querySelector('.work-media');
