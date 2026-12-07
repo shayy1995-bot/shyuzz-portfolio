@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#020203">
+    <title>Shyuzz Studio | שי יוז — מיתוג ועיצוב גרפי</title>
+    <meta name="description" content="תיק העבודות של שי יוז, מעצבת גרפית ומיתוג מחיפה: זהויות מותג נועזות, קמפיינים, ספרים, תערוכות וציורי קיר.">
+    <link rel="alternate" hreflang="en" href="https://shyuzzstudio.com/">
+    <link rel="alternate" hreflang="he" href="https://shyuzzstudio.com/he/">
+    <link rel="canonical" href="https://shyuzzstudio.com/he/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Shyuzz Studio">
+    <meta property="og:title" content="Shyuzz Studio — שי יוז, מעצבת גרפית ומיתוג">
+    <meta property="og:description" content="מיתוג נועז, קמפיינים, ספרים וציורי קיר — שי יוז, מעצבת גרפית ומיתוג מחיפה.">
+    <meta property="og:url" content="https://shyuzzstudio.com/he/">
+    <meta property="og:image" content="https://shyuzzstudio.com/assets/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Shyuzz Studio — brand &amp; graphic designer, Haifa">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Shyuzz Studio — שי יוז, מעצבת גרפית ומיתוג">
+    <meta name="twitter:description" content="מיתוג נועז, קמפיינים, ספרים וציורי קיר — שי יוז, מעצבת גרפית ומיתוג מחיפה.">
+    <meta name="twitter:image" content="https://shyuzzstudio.com/assets/og-image.jpg">
+
+    <!-- Hide the hero until the intro animation runs (skipped for reduced motion) -->
+    <script>
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+        setTimeout(() => { if (!window.gsap) document.documentElement.classList.remove('motion'); }, 3000);
+    </script>
+
+    <!-- Arriving through the page curtain: stay covered until js/site.js lifts it -->
+    <script>
+        try { if (sessionStorage.getItem('shyuzz-curtain') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('curtain-arrive'); } catch (e) {}
+        setTimeout(() => document.documentElement.classList.remove('curtain-arrive'), 4000);
+    </script>
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+    <link rel="apple-touch-icon" href="../assets/favicon-180.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;0,800;1,400;1,700&family=Syne:wght@700;800&family=Mr+Dafoe&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="../assets/hero_title.png">
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&family=Rubik:wght@300;400;500;700;800;900&family=Frank+Ruhl+Libre:wght@400;700&family=Playpen+Sans+Hebrew:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../main-theme.css?v=8.0">
+</head>
+<body data-base="../">
+    <a class="skip-link" href="#main">דילוג לתוכן</a>
+
+    <div class="custom-cursor" aria-hidden="true"><span class="cursor-shape"></span><span class="cursor-text">VIEW</span></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <a href="/he/" class="logo">shyuzz studio</a>
+
+            <nav class="main-nav" aria-label="ניווט ראשי">
+                <a href="#work" class="nav-link">עבודות</a>
+                <a href="#about" class="nav-link">עליי</a>
+                <a href="#contact" class="nav-link">צור קשר</a>
+            </nav>
+            <a class="lang-switch" href="/" hreflang="en" lang="en" aria-label="English version">EN</a>
+
+            <div class="social-links">
+                <span class="mini-gif-icon"><img src="../assets/motion/devil.webp" alt="" width="32" height="32"></span>
+                <a href="https://www.instagram.com/shyuzz.studio/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+                </a>
+                <a href="https://www.facebook.com/shay.yuz" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.75z"/></svg>
+                </a>
+            </div>
+
+            <button class="mobile-menu-btn" type="button" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="mobile-menu-overlay" id="mobile-menu" aria-hidden="true" inert>
+        <nav class="mobile-nav" aria-label="ניווט בנייד">
+            <span class="mobile-nav-mask"><a href="#work" class="mobile-nav-link">עבודות</a></span>
+            <span class="mobile-nav-mask"><a href="#about" class="mobile-nav-link">עליי</a></span>
+            <span class="mobile-nav-mask"><a href="#contact" class="mobile-nav-link">צור קשר</a></span>
+            <span class="mobile-nav-mask"><a href="/" class="mobile-nav-link mobile-lang" hreflang="en" lang="en">English</a></span>
+        </nav>
+    </div>
+
+    <main id="main" tabindex="-1">
+
+        <!-- Hero -->
+        <section class="hero-section">
+            <video class="hero-video-bg" src="../assets/header-loop-dark.mp4" poster="../assets/header-loop-poster.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+            <div class="hero-video-overlay"></div>
+
+            <h1 class="hero-title">
+                <span class="hero-line hero-line--top"><img src="../assets/hero_title.png" alt="shyuzz studio" width="1920" height="1080"></span>
+                <span class="hero-line hero-line--bottom" aria-hidden="true"><img src="../assets/hero_title.png" alt="" width="1920" height="1080"></span>
+            </h1>
+            <p class="hero-sub">מעצבת גרפית ומיתוג <span aria-hidden="true">✦</span> חיפה</p>
+            <a class="scroll-cue" href="#work" aria-label="גלילה לעבודות נבחרות"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 13l7 7 7-7"/></svg></a>
+        </section>
+
+        <div class="top-marquee-section" aria-hidden="true">
+            <div class="top-marquee-inner">
+                <span>מיתוג וזהות — עיצוב גרפי — ציורי קיר — איור — עיצוב ספרים — אסטרטגיה קריאייטיבית — טיפוגרפיה —</span>
+                <span>מיתוג וזהות — עיצוב גרפי — ציורי קיר — איור — עיצוב ספרים — אסטרטגיה קריאייטיבית — טיפוגרפיה —</span>
+            </div>
+        </div>
+
+        <!-- Statement -->
+        <section class="massive-banner-section">
+            <h2 class="massive-text">
+                אני בונה מותגים עם<br>
+                <em class="magnificent-text">אטיטיוד יפה</em> וראש<br>
+                <em class="magnificent-text">שובר שגרה</em>.
+            </h2>
+        </section>
+
+        <!-- Selected work -->
+        <section id="work" class="work-section" aria-label="עבודות נבחרות">
+            <div class="work-background-text" aria-hidden="true">עבודות</div>
+
+            <div class="portsection">
+                <a class="work-item" href="work/#purim-haifa-2026" data-project-id="purim-haifa-2026" style="--x: 0vw">
+                    <figure class="work-media"><img src="../assets/home/work-purim.webp" alt="קמפיין פורים בחיפה 2026" width="1600" height="967" loading="lazy" decoding="async"></figure>
+                    <span class="work-caption"><span class="work-title">פורים בחיפה</span><span class="work-tag">קמפיין ומיתוג אירוע</span></span>
+                </a>
+                <a class="work-item" href="work/#artillery-brigade-215" data-project-id="artillery-brigade-215" style="--x: 50vw">
+                    <figure class="work-media"><img src="../assets/home/work-artillery.webp" alt="ספר ההנצחה של חטיבה 215" width="1600" height="1067" loading="lazy" decoding="async"></figure>
+                    <span class="work-caption"><span class="work-title">חטיבה 215</span><span class="work-tag">עיצוב ספרים ועימוד</span></span>
+                </a>
+                <a class="work-item" href="work/#dog-market" data-project-id="dog-market" style="--x: 6vw">
+                    <figure class="work-media"><img src="../assets/home/work-dog-market.webp" alt="זהות המותג של Dog Market" width="1600" height="900" loading="lazy" decoding="async"></figure>
+                    <span class="work-caption"><span class="work-title">Dog Market</span><span class="work-tag">זהות מותג</span></span>
+                </a>
+                <a class="work-item" href="work/#schnitt-google" data-project-id="schnitt-google" style="--x: 46vw">
+                    <figure class="work-media"><img src="../assets/home/work-schnitt-google.webp" alt="קמפיין שניט × גוגל Shopping IL" width="1600" height="1067" loading="lazy" decoding="async"></figure>
+                    <span class="work-caption"><span class="work-title">שניט × גוגל</span><span class="work-tag">קמפיין דיגיטלי והדפסה</span></span>
+                </a>
+                <a class="work-item" href="work/#motherland" data-project-id="motherland" style="--x: 2vw">
+                    <figure class="work-media"><img src="../assets/home/work-motherland.webp" alt="סדרת הפוסטרים לסרט מולדת" width="1280" height="1600" loading="lazy" decoding="async"></figure>
+                    <span class="work-caption"><span class="work-title">מולדת</span><span class="work-tag">פוסטרים לסרט</span></span>
+                </a>
+                <a class="work-item" href="work/#haifa-magical-summer" data-project-id="haifa-magical-summer" style="--x: 50vw">
+                    <figure class="work-media"><img src="../assets/home/work-dreamy-summer.webp" alt="קמפיין קיץ חלומי בחיפה" width="1600" height="1067" loading="lazy" decoding="async"></figure>
+                    <span class="work-caption"><span class="work-title">קיץ חלומי</span><span class="work-tag">קמפיין תיירות</span></span>
+                </a>
+            </div>
+
+            <div class="view-more-btn-container">
+                <a href="work/" class="view-more-custom-btn" aria-label="לכל העבודות">
+                    <svg viewBox="0 0 420 100" class="ribbon-arrow-svg" aria-hidden="true">
+                        <path class="ribbon-path" d="M 35 20 L 270 20 C 282 20, 284 42, 288 45 C 282 42, 280 15, 295 15 C 315 15, 340 32, 390 50 L 340 68 C 315 85, 305 85, 295 85 C 280 85, 282 58, 288 55 C 284 58, 282 80, 270 80 L 35 80 L 53 50 Z" fill="var(--color-magenta)" stroke="var(--color-bg)" stroke-width="3.5" stroke-linejoin="round"/>
+                        <path d="M 43 25 L 267 25 C 275 25, 278 43, 281 46 C 276 43, 275 22, 292 22 C 308 22, 330 37, 375 50 L 330 63 C 308 78, 300 78, 292 78 C 275 78, 276 57, 281 54 C 278 57, 275 75, 267 75 L 43 75 L 59 50 Z" fill="none" stroke="var(--color-cream)" stroke-width="1.8" stroke-linejoin="round"/>
+                        <text x="155" y="58" font-family="'Rubik', sans-serif" font-size="23" font-weight="800" fill="#ffffff" text-anchor="middle">לכל העבודות</text>
+                    </svg>
+                </a>
+            </div>
+        </section>
+
+        <!-- Books: scroll to turn the pages (js/flipbook.js) -->
+        <section id="books" class="books-section" aria-labelledby="books-title">
+            <div class="books-sticky">
+                <div class="books-head">
+                    <h2 class="books-title" id="books-title">מדפדפים <em>בעמודים</em></h2>
+                    <div class="books-tabs" role="group" aria-label="בחירת ספר">
+                        <button class="books-tab" type="button" data-book="artillery-brigade-215" aria-pressed="true">חטיבה 215</button>
+                        <button class="books-tab" type="button" data-book="yiftach-unit" aria-pressed="false">יפתח</button>
+                        <button class="books-tab" type="button" data-book="moshava-germanit" aria-pressed="false">המושבה הגרמנית</button>
+                        <button class="books-tab" type="button" data-book="little-big" aria-pressed="false">קטנה גדולה</button>
+                        <button class="books-tab" type="button" data-book="pillowcase" aria-pressed="false">ציפית</button>
+                        <button class="books-tab" type="button" data-book="strange-addiction" aria-pressed="false">אנחנו המתמכרים</button>
+                    </div>
+                </div>
+                <div class="books-stage"></div>
+                <div class="books-foot">
+                    <span class="books-progress" aria-hidden="true"><i></i></span>
+                    <button class="books-open" type="button">לפרויקט המלא <span aria-hidden="true">←</span></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Brands & clients -->
+        <section class="clients-section" aria-labelledby="clients-title">
+            <h2 class="clients-title eyebrow" id="clients-title">מותגים ולקוחות שעיצבתי עבורם</h2>
+            <div class="clients-marquee">
+                <div class="clients-track">
+                    <div class="clients-row"><span class="client">עיריית חיפה</span><span class="client-star" aria-hidden="true">✦</span><span class="client">תיירות חיפה</span><span class="client-star" aria-hidden="true">✦</span><span class="client">מוזיאוני חיפה</span><span class="client-star" aria-hidden="true">✦</span><span class="client">משרד העלייה והקליטה</span><span class="client-star" aria-hidden="true">✦</span><span class="client">Bayer</span><span class="client-star" aria-hidden="true">✦</span><span class="client">Nexus Group</span><span class="client-star" aria-hidden="true">✦</span><span class="client">מבשלת שניט</span><span class="client-star" aria-hidden="true">✦</span><span class="client">מבשלת שריגים</span><span class="client-star" aria-hidden="true">✦</span><span class="client">Lauter</span><span class="client-star" aria-hidden="true">✦</span><span class="client">שניטבאזר</span><span class="client-star" aria-hidden="true">✦</span><span class="client">Dog Market</span><span class="client-star" aria-hidden="true">✦</span><span class="client">עמותת הכרישים בישראל</span><span class="client-star" aria-hidden="true">✦</span><span class="client">גרעין צבר</span><span class="client-star" aria-hidden="true">✦</span><span class="client">Subcity</span><span class="client-star" aria-hidden="true">✦</span></div>
+                    <div class="clients-row" aria-hidden="true"><span class="client">עיריית חיפה</span><span class="client-star" aria-hidden="true">✦</span><span class="client">תיירות חיפה</span><span class="client-star" aria-hidden="true">✦</span><span class="client">מוזיאוני חיפה</span><span class="client-star" aria-hidden="true">✦</span><span class="client">משרד העלייה והקליטה</span><span class="client-star" aria-hidden="true">✦</span><span class="client">Bayer</span><span class="client-star" aria-hidden="true">✦</span><span class="client">Nexus Group</span><span class="client-star" aria-hidden="true">✦</span><span class="client">מבשלת שניט</span><span class="client-star" aria-hidden="true">✦</span><span class="client">מבשלת שריגים</span><span class="client-star" aria-hidden="true">✦</span><span class="client">Lauter</span><span class="client-star" aria-hidden="true">✦</span><span class="client">שניטבאזר</span><span class="client-star" aria-hidden="true">✦</span><span class="client">Dog Market</span><span class="client-star" aria-hidden="true">✦</span><span class="client">עמותת הכרישים בישראל</span><span class="client-star" aria-hidden="true">✦</span><span class="client">גרעין צבר</span><span class="client-star" aria-hidden="true">✦</span><span class="client">Subcity</span><span class="client-star" aria-hidden="true">✦</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Manifesto -->
+        <section class="manifesto-section">
+            <div class="container">
+                <span class="eyebrow">המניפסט שלי</span>
+                <h2 class="manifesto-title">
+                    <span class="reveal-line"><span class="reveal-text">נועדתי ליותר</span></span>
+                    <span class="reveal-line"><span class="reveal-text">מסתם ממוצע.</span></span>
+                </h2>
+                <div class="manifesto-columns">
+                    <p class="reveal-paragraph">אתם בעולם מלא רעש. כולם צועקים בכל הכוח, אז האינסטינקט הראשון הוא לצעוק בחזרה, נכון? ובכן, חדשות רעות... אי אפשר לצעוק חזק יותר מכולם. ובכנות, אני לא חושבת שכדאי בכלל לנסות. האדם הכי רועש בחדר הוא לא הכי טוב; הוא פשוט... נו... רועש. אני מאמינה בדרך אחרת.</p>
+                    <p class="reveal-paragraph">Shyuzz Studio כאן כדי לעזור לכם לטלטל את השוק ולהשאיר את המתחרים בלי מילים. כי העולם לא צריך עוד הד — הוא צריך קול. אני מעצבת גרפיקה, קמפיינים של מיתוג וציורי קיר שתופסים את העין, בונים מתח חזותי עמוק ומחזיקים אותו. בלי תבניות, בלי עימודים ממוצעים. רק אסטרטגיה קריאייטיבית גולמית.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about" class="about-section">
+            <div class="container">
+                <div class="about-intro-wrap">
+                    <span class="about-badge">הצצה לתוך הראש שלי</span>
+                    <h2 class="about-intro-title">ברוכים הבאים לחלל היצירה הקצת כאוטי שלי.</h2>
+                    <p class="about-intro-text">
+                        כאן כללי העיצוב מתכופפים, הטיפוגרפיה מקבלת יחס של מלוכה ומינימליזם משעמם אסור בכניסה.
+                        אני שי, מעצבת גרפית ומיתוג שמתלהבת להפוך סיפורים לחוויות חזותיות שלא שוכחים.
+                        אני מאמינה שעיצוב טוב צריך לבלוט, להפתיע ולאזן בין חוקים אסתטיים ברורים למנה בריאה של חוצפה ויצירתיות.
+                    </p>
+                </div>
+
+                <div class="people__row">
+                    <div class="person">
+                        <div class="person__image"><img src="../assets/motion/about-director.webp" alt="איור מונפש: הבמאית" width="800" height="450" loading="lazy" decoding="async"></div>
+                        <h4 class="person__name">הבמאית</h4>
+                        <p class="person__position">חזון קריאייטיבי וכאוס</p>
+                        <p class="person__fact">מתרגמת רעיונות גדולים לעימודים נועזים</p>
+                    </div>
+                    <div class="person">
+                        <div class="person__image"><img src="../assets/motion/about-typographer.webp" alt="איור מונפש: הטיפוגרפית" width="450" height="800" loading="lazy" decoding="async"></div>
+                        <h4 class="person__name">הטיפוגרפית</h4>
+                        <p class="person__position">עימודים מדויקים עד הפיקסל</p>
+                        <p class="person__fact">כואב לה פיזית לראות קרנינג גרוע</p>
+                    </div>
+                    <div class="person">
+                        <div class="person__image"><img src="../assets/motion/about-sassy.webp" alt="איור מונפש: המוח החצוף" width="450" height="800" loading="lazy" decoding="async"></div>
+                        <h4 class="person__name">המוח החצוף</h4>
+                        <p class="person__position">מזרקת קפה וסרקזם</p>
+                        <p class="person__fact">רצה על אספרסו כפול ושבירת חוקים</p>
+                    </div>
+                </div>
+
+                <div class="skills-chips">
+                    <span class="skill-chip">מיתוג וזהות</span>
+                    <span class="skill-chip">עיצוב תערוכות וחללים</span>
+                    <span class="skill-chip">עיצוב ספרים ועימוד</span>
+                    <span class="skill-chip">טיפוגרפיה</span>
+                    <span class="skill-chip">איור דיגיטלי</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cut-out sticker marquee (second half duplicates the first for a seamless loop) -->
+        <section class="cutout-marquee-section" aria-label="אובייקטים נבחרים">
+            <div class="image-marquee">
+                <div class="image-marquee__track">
+                    <div class="image-marquee__item" data-project-id="red-bus">
+                        <img src="../assets/home/cutout-bus.webp?v=2" alt="אוטובוס הסיורים של חיפה" class="cutout-img" width="1085" height="419" style="--k:0.621">
+                        <div class="cutout-label">חיפה על גלגלים<span>עטפתי דאבל-דקר בכל העיר</span></div>
+                    </div>
+                    <div class="image-marquee__item" data-project-id="gil-goren">
+                        <img src="../assets/home/cutout-rug.webp?v=2" alt="שטיח הבננה בהשראת אנדי וורהול" class="cutout-img" width="651" height="734" style="--k:1.062">
+                        <div class="cutout-label">הכנתי את השטיח הזה<span>ואז קעקעתי אותו על הגוף. מחויבות.</span></div>
+                    </div>
+                    <div class="image-marquee__item" data-project-id="haifa-magical-summer">
+                        <img src="../assets/home/cutout-scuba.webp?v=2" alt="איור צלילה" class="cutout-img" width="332" height="195" style="--k:0.766">
+                        <div class="cutout-label">צלילה לעומק<span>מצויר ביד, מי מלח כלולים</span></div>
+                    </div>
+                    <div class="image-marquee__item">
+                        <img src="../assets/home/cutout-telma.webp?v=2" alt="קופסת עלמה וינטג׳" class="cutout-img" width="774" height="723" style="--k:0.966">
+                        <div class="cutout-label">מתוק של פעם<span>מכתב אהבה לאריזות ישראליות ישנות</span></div>
+                    </div>
+                    <div class="image-marquee__item" data-project-id="pop-art">
+                        <img src="../assets/home/cutout-gumball.webp?v=2" alt="מכונת מסטיקים" class="cutout-img" width="571" height="968" style="--k:1.12">
+                        <div class="cutout-label">פופ במכונה<span>פסטיבל פופ-ארט, חופן בכל פעם</span></div>
+                    </div>
+                    <div class="image-marquee__item" data-project-id="job-leap">
+                        <img src="../assets/home/cutout-duck.webp?v=2" alt="ברווז ורוד עם כתר זהב" class="cutout-img" width="588" height="787" style="--k:1.12">
+                        <div class="cutout-label">מלכת הבריכה<span>אטיטיוד של פופ-ארט, כולל כתר</span></div>
+                    </div>
+
+                    <div class="image-marquee__item" data-project-id="red-bus" aria-hidden="true">
+                        <img src="../assets/home/cutout-bus.webp?v=2" alt="" class="cutout-img" width="1085" height="419" style="--k:0.621">
+                        <div class="cutout-label">חיפה על גלגלים<span>עטפתי דאבל-דקר בכל העיר</span></div>
+                    </div>
+                    <div class="image-marquee__item" data-project-id="gil-goren" aria-hidden="true">
+                        <img src="../assets/home/cutout-rug.webp?v=2" alt="" class="cutout-img" width="651" height="734" style="--k:1.062">
+                        <div class="cutout-label">הכנתי את השטיח הזה<span>ואז קעקעתי אותו על הגוף. מחויבות.</span></div>
+                    </div>
+                    <div class="image-marquee__item" data-project-id="haifa-magical-summer" aria-hidden="true">
+                        <img src="../assets/home/cutout-scuba.webp?v=2" alt="" class="cutout-img" width="332" height="195" style="--k:0.766">
+                        <div class="cutout-label">צלילה לעומק<span>מצויר ביד, מי מלח כלולים</span></div>
+                    </div>
+                    <div class="image-marquee__item" aria-hidden="true">
+                        <img src="../assets/home/cutout-telma.webp?v=2" alt="" class="cutout-img" width="774" height="723" style="--k:0.966">
+                        <div class="cutout-label">מתוק של פעם<span>מכתב אהבה לאריזות ישראליות ישנות</span></div>
+                    </div>
+                    <div class="image-marquee__item" data-project-id="pop-art" aria-hidden="true">
+                        <img src="../assets/home/cutout-gumball.webp?v=2" alt="" class="cutout-img" width="571" height="968" style="--k:1.12">
+                        <div class="cutout-label">פופ במכונה<span>פסטיבל פופ-ארט, חופן בכל פעם</span></div>
+                    </div>
+                    <div class="image-marquee__item" data-project-id="job-leap" aria-hidden="true">
+                        <img src="../assets/home/cutout-duck.webp?v=2" alt="" class="cutout-img" width="588" height="787" style="--k:1.12">
+                        <div class="cutout-label">מלכת הבריכה<span>אטיטיוד של פופ-ארט, כולל כתר</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Things I'm not so great at -->
+        <section id="notgoodat" aria-labelledby="notgoodat-title">
+            <h3 class="notgoodat-title" id="notgoodat-title"><span class="reveal-line"><span class="reveal-text">דברים שקורות החיים שלי שכחו לציין...</span></span></h3>
+
+            <div class="marquee-lane">
+                <div class="marquee-lane__inner">
+                    <span class="red denton">כל סוג של ריקוד</span>
+                    <span class="blue-light kafka">להגביל זמן מסך</span>
+                    <span class="pink denton">לסרב לקפה</span>
+                    <span class="orange kafka">לסגור טאבים בדפדפן</span>
+                    <span class="purple denton">ללכת לישון לפני 2 בלילה</span>
+                    <span class="green-dark kafka">לשמור על סטודיו מסודר</span>
+                    <span class="red denton" aria-hidden="true">כל סוג של ריקוד</span>
+                    <span class="blue-light kafka" aria-hidden="true">להגביל זמן מסך</span>
+                    <span class="pink denton" aria-hidden="true">לסרב לקפה</span>
+                    <span class="orange kafka" aria-hidden="true">לסגור טאבים בדפדפן</span>
+                    <span class="purple denton" aria-hidden="true">ללכת לישון לפני 2 בלילה</span>
+                    <span class="green-dark kafka" aria-hidden="true">לשמור על סטודיו מסודר</span>
+                </div>
+            </div>
+
+            <div class="marquee-lane">
+                <div class="marquee-lane__inner">
+                    <span class="green-light denton">להקשיב למוזיקה אחרי שנות ה-2000</span>
+                    <span class="yellow kafka">לשמור על דסקטופ נקי</span>
+                    <span class="pink kafka">קואורדינציה על רולרבליידס</span>
+                    <span class="green-light denton">להיפטר מעציצים</span>
+                    <span class="yellow kafka">לשמור על ארון מסודר</span>
+                    <span class="red denton">להעמיד פנים שאני אוהבת מינימליזם משעמם</span>
+                    <span class="green-light denton" aria-hidden="true">להקשיב למוזיקה אחרי שנות ה-2000</span>
+                    <span class="yellow kafka" aria-hidden="true">לשמור על דסקטופ נקי</span>
+                    <span class="pink kafka" aria-hidden="true">קואורדינציה על רולרבליידס</span>
+                    <span class="green-light denton" aria-hidden="true">להיפטר מעציצים</span>
+                    <span class="yellow kafka" aria-hidden="true">לשמור על ארון מסודר</span>
+                    <span class="red denton" aria-hidden="true">להעמיד פנים שאני אוהבת מינימליזם משעמם</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="contact-section">
+            <div class="contact-grid-split">
+                <div class="contact-media-column">
+                    <video class="contact-media" src="../assets/motion/contact-loop.mp4" autoplay muted loop playsinline preload="none" aria-hidden="true"></video>
+                </div>
+
+                <div class="contact-info-column">
+                    <span class="availability"><i aria-hidden="true"></i>פנויה לפרילנס</span>
+                    <h2 class="contact-split-heading">
+                        <span class="reveal-line"><span class="reveal-text">וואם באם,</span></span>
+                        <span class="reveal-line"><span class="reveal-text">את כל המשעמם</span></span>
+                        <span class="reveal-line"><span class="reveal-text">מחביאים בתקרה!</span></span>
+                    </h2>
+
+                    <div class="contact-links-list">
+                        <div class="contact-link-row">
+                            <span class="contact-link-label">מייל</span>
+                            <a href="mailto:shayy1995@gmail.com" class="contact-link-value">shayy1995@gmail.com</a>
+                        </div>
+                        <div class="contact-link-row">
+                            <span class="contact-link-label">טלפון / וואטסאפ</span>
+                            <a href="tel:+972526502054" class="contact-link-value">+972-52-6502054</a>
+                        </div>
+                        <div class="contact-link-row">
+                            <span class="contact-link-label">אינסטגרם</span>
+                            <a href="https://www.instagram.com/shyuzz.studio/" target="_blank" rel="noopener noreferrer" class="contact-link-value">@shyuzz.studio</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="main-footer">
+                <p class="footer-copy">© כל הזכויות שמורות לשי יוז • Shyuzz Studio 2026</p>
+                <p class="footer-secret"><a href="/dont-click-this" data-cursor="DON’T">לא ללחוץ פה 🙈</a> <span aria-hidden="true">·</span> פססט… תקלידו “shay”</p>
+            </footer>
+        </section>
+    </main>
+
+    <!-- Case study modal (filled by js/site.js) -->
+    <div class="project-modal" id="project-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-title" hidden>
+        <button class="modal-close-btn" type="button" aria-label="סגירת הפרויקט">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+        <div class="modal-scroll-container">
+            <div class="modal-header">
+                <span class="modal-tag" id="modal-tag"></span>
+                <h2 class="modal-title" id="modal-title"></h2>
+                <p class="modal-desc" id="modal-desc"></p>
+            </div>
+            <div class="modal-gallery" id="modal-gallery"></div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="../js/projects.he.js?v=1"></script>
+    <script src="../js/projects.js?v=7.0"></script>
+    <script src="../js/small.js?v=1"></script>
+    <script src="../js/flipbook.js?v=6"></script>
+    <script src="../js/site.js?v=6.8"></script>
+    <script src="../js/micro.js?v=6.1"></script>
+    <script src="../js/delight.js?v=5"></script>
+    <script src="../js/home.js?v=6.6"></script>
+</body>
+</html>
