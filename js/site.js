@@ -196,7 +196,7 @@
             el.decoding = 'async';
         } else {
             el = document.createElement('video');
-            el.src = encodeURI(BASE + item.video);
+            el.src = encodeURI(BASE + item.video) + '#t=0.1';   // shows the first frame instead of a black box while it loads
             Object.assign(el, { controls: true, muted: true, loop: true, playsInline: true, preload: 'metadata' });
         }
         fig.appendChild(el);

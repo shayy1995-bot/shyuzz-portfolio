@@ -1175,3 +1175,13 @@ html[lang="he"] .work-background-text { font-family: 'Karantina', var(--font-dis
 /* RTL filters: the arrow sits on the left, text keeps clear of it */
 html[dir="rtl"] .filter-group::after { right: auto; left: 25px; }
 html[dir="rtl"] .filter-select { padding: 0 25px 0 52px; letter-spacing: 0; }
+
+/* QA fixes */
+.notgoodat-title { white-space: normal; text-wrap: balance; }
+/* phone, email and handle always read left-to-right (+972…, @handle), even on the Hebrew page */
+html[dir="rtl"] .contact-link-value { direction: ltr; unicode-bidi: isolate; text-align: right; }
+/* mobile: the secret link on one line, the hint on the next */
+@media (max-width: 768px) {
+    .footer-secret a { display: block; margin-bottom: .2rem; }
+    .footer-secret > span[aria-hidden] { display: none; }
+}
