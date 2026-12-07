@@ -44,7 +44,7 @@ window.SHYUZZ_PROJECTS = {
         tag: "Book & Editorial Design",
         title: "“A Pillar of Fire Before the Camp” — Brigade 215",
         desc: "“עמוד האש לפני המחנה” — a 111-page commemorative book telling the story of the IDF’s 215th Artillery Brigade, from Israel’s early wars to the battles of October 7. I designed the cover and the full layout: chapter openers, photo-led spreads and long-form text that bring together archival images and recent field photography, in a restrained black-and-red palette taken from the brigade’s emblem. Created as part of my work at “Dotan-Lidgi” Studio.",
-        book: { dir: "assets/books/b215/", ratio: 0.8214, cover: "cover.webp", back: "back.webp", spreads: ["b215-s01.webp", "b215-s02.webp", "b215-s03.webp", "b215-s04.webp", "b215-s05.webp", "b215-s06.webp", "b215-s07.webp", "b215-s08.webp", "b215-s09.webp", "b215-s10.webp", "b215-s11.webp", "b215-s12.webp", "b215-s13.webp"] },
+        book: { dir: "assets/books/b215/", ratio: 0.8214, cover: "cover.webp", back: "back.webp", spreads: ["b215-002.webp", "b215-003.webp", "b215-004.webp", "b215-005.webp", "b215-006.webp", "b215-007.webp", "b215-008.webp", "b215-009.webp", "b215-010.webp", "b215-011.webp", "b215-012.webp", "b215-013.webp", "b215-014.webp", "b215-015.webp", "b215-016.webp", "b215-017.webp", "b215-018.webp", "b215-019.webp", "b215-020.webp", "b215-021.webp", "b215-022.webp", "b215-023.webp", "b215-024.webp", "b215-025.webp", "b215-026.webp", "b215-027.webp", "b215-028.webp", "b215-029.webp", "b215-030.webp", "b215-031.webp", "b215-032.webp", "b215-033.webp", "b215-034.webp", "b215-035.webp", "b215-036.webp", "b215-037.webp", "b215-038.webp", "b215-039.webp", "b215-040.webp", "b215-041.webp", "b215-042.webp", "b215-043.webp", "b215-044.webp", "b215-045.webp", "b215-046.webp", "b215-047.webp", "b215-048.webp", "b215-049.webp", "b215-050.webp", "b215-051.webp", "b215-052.webp", "b215-053.webp", "b215-054.webp", "b215-055.webp", "b215-056.webp", "b215-057.webp", "b215-058.webp", "b215-059.webp", "b215-060.webp", "b215-061.webp", "b215-062.webp", "b215-063.webp", "b215-064.webp", "b215-065.webp", "b215-066.webp", "b215-067.webp", "b215-068.webp", "b215-069.webp", "b215-070.webp", "b215-071.webp", "b215-072.webp", "b215-073.webp", "b215-074.webp", "b215-075.webp", "b215-076.webp", "b215-077.webp", "b215-078.webp", "b215-079.webp", "b215-080.webp", "b215-081.webp", "b215-082.webp", "b215-083.webp", "b215-084.webp", "b215-085.webp", "b215-086.webp", "b215-087.webp", "b215-088.webp", "b215-089.webp", "b215-090.webp", "b215-091.webp", "b215-092.webp", "b215-093.webp", "b215-094.webp", "b215-095.webp", "b215-096.webp", "b215-097.webp", "b215-098.webp", "b215-099.webp", "b215-100.webp", "b215-101.webp", "b215-102.webp", "b215-103.webp", "b215-104.webp", "b215-105.webp", "b215-106.webp", "b215-107.webp", "b215-108.webp"] },
         media: [
             "assets/mockups/artillery-book.webp",
             "assets/mockups/artillery-spread-1.webp",
@@ -98,16 +98,6 @@ window.SHYUZZ_PROJECTS = {
         media: [
             "assets/mockups/underdog-posters.webp",
             "assets/projects/underdog/underdog-01.webp"
-        ]
-    },
-    "northern-lights-cans": {
-        tag: "Packaging • Label Design",
-        title: "“Northern Lights” Winter Ale — Cans",
-        desc: "Label design for Schnitt’s “הזוהר הצפוני” (Northern Lights) Winter Ale. Three wraparound illustrations — a snowy forest under the aurora with the hand-lettered title, a Nordic knit pattern, and a cozy winter evening on the couch — that turn the cans into a small winter collection. Created as part of my freelance work with Schnitt.",
-        media: [
-            "assets/mockups/cans-northern-lights.webp",
-            "assets/projects/cans/cans-01.webp",
-            "assets/projects/cans/cans-03.webp"
         ]
     },
     "schnitt-pizza": {
@@ -302,7 +292,7 @@ window.SHYUZZ_PROJECTS = {
         tag: "Book & Editorial Design",
         title: "“Yiftach Unit” — Micha Brickman",
         desc: "Book design for a documentary publication telling the story of the “Yiftach” IDF Unit, which took part in the fighting on October 7. Accompanied by photographer Micha Brickman, who documented the combat and its aftermath, the book combines powerful photography with restrained design to honor the reality and weight of the events. Created as part of my work at “Dotan-Lidgi” Studio.",
-        book: { dir: "assets/books/iftach/", ratio: 0.8214, cover: "cover.webp", back: "back.webp", spreads: ["iftach-s01.webp", "iftach-s02.webp", "iftach-s03.webp", "iftach-s04.webp", "iftach-s05.webp", "iftach-s06.webp", "iftach-s07.webp", "iftach-s08.webp", "iftach-s09.webp", "iftach-s10.webp", "iftach-s11.webp", "iftach-s12.webp", "iftach-s13.webp", "iftach-s14.webp"] },
+        book: { dir: "assets/books/iftach/", ratio: 0.8214, cover: "cover.webp", back: "back.webp", spreads: ["iftach-001.webp", "iftach-002.webp", "iftach-003.webp", "iftach-004.webp", "iftach-005.webp", "iftach-006.webp", "iftach-007.webp", "iftach-008.webp", "iftach-009.webp", "iftach-010.webp", "iftach-011.webp", "iftach-012.webp", "iftach-013.webp", "iftach-014.webp", "iftach-015.webp", "iftach-016.webp", "iftach-017.webp", "iftach-018.webp", "iftach-019.webp", "iftach-020.webp", "iftach-021.webp", "iftach-022.webp", "iftach-023.webp", "iftach-024.webp", "iftach-025.webp", "iftach-026.webp", "iftach-027.webp", "iftach-028.webp", "iftach-029.webp", "iftach-030.webp", "iftach-031.webp", "iftach-032.webp", "iftach-033.webp", "iftach-034.webp", "iftach-035.webp", "iftach-036.webp", "iftach-037.webp", "iftach-038.webp", "iftach-039.webp", "iftach-040.webp", "iftach-041.webp", "iftach-042.webp", "iftach-043.webp", "iftach-044.webp", "iftach-045.webp", "iftach-046.webp", "iftach-047.webp", "iftach-048.webp", "iftach-049.webp", "iftach-050.webp", "iftach-051.webp", "iftach-052.webp", "iftach-053.webp", "iftach-054.webp", "iftach-055.webp", "iftach-056.webp", "iftach-057.webp", "iftach-058.webp", "iftach-059.webp", "iftach-060.webp", "iftach-061.webp", "iftach-062.webp", "iftach-063.webp", "iftach-064.webp", "iftach-065.webp", "iftach-066.webp", "iftach-067.webp", "iftach-068.webp", "iftach-069.webp", "iftach-070.webp", "iftach-071.webp", "iftach-072.webp", "iftach-073.webp", "iftach-074.webp", "iftach-075.webp", "iftach-076.webp", "iftach-077.webp", "iftach-078.webp", "iftach-079.webp", "iftach-080.webp", "iftach-081.webp", "iftach-082.webp", "iftach-083.webp", "iftach-084.webp", "iftach-085.webp", "iftach-086.webp", "iftach-087.webp", "iftach-088.webp", "iftach-089.webp", "iftach-090.webp", "iftach-091.webp", "iftach-092.webp", "iftach-093.webp", "iftach-094.webp", "iftach-095.webp", "iftach-096.webp", "iftach-097.webp", "iftach-098.webp", "iftach-099.webp", "iftach-100.webp", "iftach-101.webp", "iftach-102.webp", "iftach-103.webp", "iftach-104.webp", "iftach-105.webp", "iftach-106.webp"] },
         media: [
             "assets/books/yiftach-unit/Hard Cover Open Book Mockup1.webp"
         ]
@@ -311,7 +301,7 @@ window.SHYUZZ_PROJECTS = {
         tag: "Book & Editorial Design",
         title: "“Little Big” Book Project",
         desc: "This book is a personal creation—combining writing and illustration to bring to life stories born from childhood experiences, memories, and the moments that shaped me. Through words and drawings, it reflects my world in a unique way, filled with humor, emotion, and nostalgia. It is dedicated to my family, especially my older siblings, who filled my childhood with adventures, inspiration, and stories worth telling. This book is about the experiences that make us who we are—small, big, and everything in between.",
-        book: { dir: "assets/books/littlebig/", ratio: 1, cover: "cover.webp", back: "back.webp", spreads: ["littlebig-s01.webp", "littlebig-s02.webp", "littlebig-s03.webp", "littlebig-s04.webp", "littlebig-s05.webp", "littlebig-s06.webp", "littlebig-s07.webp", "littlebig-s08.webp"] },
+        book: { dir: "assets/books/littlebig/", ratio: 1, cover: "cover.webp", back: "back.webp", spreads: ["littlebig-001.webp", "littlebig-002.webp", "littlebig-003.webp", "littlebig-004.webp", "littlebig-005.webp", "littlebig-006.webp", "littlebig-007.webp", "littlebig-008.webp", "littlebig-009.webp", "littlebig-010.webp", "littlebig-011.webp"] },
         media: [
             "assets/books/little big/05.webp",
             "assets/books/little big/06.webp"
@@ -321,7 +311,7 @@ window.SHYUZZ_PROJECTS = {
         tag: "Book & Editorial Design",
         title: "“Pillowcase” Book Design",
         desc: "I created a book that explores intimacy through the lens of the bedroom—a space of emotion, connection, and quiet moments. Through poems, stories, and reflections, it captures the essence of home, where love, dreams, and solitude intertwine. Every page dives into the familiar yet personal atmosphere of the bedroom, turning everyday experiences into something poetic and meaningful. It’s a book about the spaces we retreat to, the feelings that arise within them, and the unspoken stories that make a house a home.",
-        book: { dir: "assets/books/pillow/", ratio: 0.7266, spreads: ["pillow-s01.webp", "pillow-s02.webp", "pillow-s03.webp", "pillow-s04.webp", "pillow-s05.webp", "pillow-s06.webp", "pillow-s07.webp", "pillow-s08.webp", "pillow-s09.webp", "pillow-s10.webp", "pillow-s11.webp", "pillow-s12.webp", "pillow-s13.webp"] },
+        book: { dir: "assets/books/pillow/", ratio: 0.7266, spreads: ["pillow-002.webp", "pillow-003.webp", "pillow-004.webp", "pillow-005.webp", "pillow-006.webp", "pillow-007.webp", "pillow-008.webp", "pillow-009.webp", "pillow-010.webp", "pillow-011.webp", "pillow-012.webp", "pillow-013.webp", "pillow-014.webp", "pillow-015.webp", "pillow-016.webp", "pillow-017.webp", "pillow-018.webp", "pillow-019.webp", "pillow-020.webp", "pillow-021.webp", "pillow-022.webp", "pillow-023.webp", "pillow-024.webp", "pillow-025.webp", "pillow-026.webp", "pillow-027.webp", "pillow-028.webp", "pillow-029.webp", "pillow-030.webp", "pillow-031.webp", "pillow-032.webp", "pillow-033.webp", "pillow-034.webp", "pillow-035.webp", "pillow-036.webp", "pillow-037.webp", "pillow-038.webp", "pillow-039.webp"] },
         media: [
             "assets/books/pilowcase/IMG_9720.webp",
             "assets/books/pilowcase/IMG_9721.webp",
