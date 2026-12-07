@@ -11,7 +11,7 @@ import json, re, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-HE_FONTS = '<link href="https://fonts.googleapis.com/css2?family=Varela+Round&family=Rubik:wght@300;400;500;700;800;900&family=Frank+Ruhl+Libre:wght@400;700&family=Playpen+Sans+Hebrew:wght@400;700;800&display=swap" rel="stylesheet">'
+HE_FONTS = '<link href="https://fonts.googleapis.com/css2?family=Varela+Round&family=Rubik:wght@300;400;500;700;800;900&family=Frank+Ruhl+Libre:wght@400;700&family=Playpen+Sans+Hebrew:wght@400;700;800&family=Karantina:wght@700&display=swap" rel="stylesheet">'
 
 
 def projects_he():
@@ -59,13 +59,14 @@ HOME = [
     ('<a href="/he/" class="mobile-nav-link mobile-lang" hreflang="he" lang="he">עברית</a>', '<a href="/" class="mobile-nav-link mobile-lang" hreflang="en" lang="en">English</a>'),
     ('<p class="hero-sub">Brand &amp; graphic designer <span aria-hidden="true">✦</span> Haifa</p>', '<p class="hero-sub">מעצבת גרפית ומיתוג <span aria-hidden="true">✦</span> חיפה</p>'),
     ('aria-label="Scroll to selected work"', 'aria-label="גלילה לעבודות נבחרות"'),
+    # the Hebrew line is much shorter, so each half repeats it 3x to stay wider than any screen
     ('Branding & Identity — Graphic Design — Murals & Wall Art — Illustration — Book Design — Creative Strategy — Custom Typography —',
-     'מיתוג וזהות — עיצוב גרפי — ציורי קיר — איור — עיצוב ספרים — אסטרטגיה קריאייטיבית — טיפוגרפיה —'),
+     'מיתוג וזהות — עיצוב גרפי — ציורי קיר — איור — עיצוב ספרים — אסטרטגיה קריאייטיבית — טיפוגרפיה — מיתוג וזהות — עיצוב גרפי — ציורי קיר — איור — עיצוב ספרים — אסטרטגיה קריאייטיבית — טיפוגרפיה — מיתוג וזהות — עיצוב גרפי — ציורי קיר — איור — עיצוב ספרים — אסטרטגיה קריאייטיבית — טיפוגרפיה —'),
     ('''                I shape brands with a<br>
                 <em class="magnificent-text">pretty attitude</em> and a<br>
                 <em class="magnificent-text">Disruptive</em> mindset.''',
      '''                אני בונה מותגים עם<br>
-                <em class="magnificent-text">אטיטיוד יפה</em> וראש<br>
+                <em class="magnificent-text">אטיטיוד</em> וראש<br>
                 <em class="magnificent-text">שובר שגרה</em>.'''),
     ('aria-label="Selected work"', 'aria-label="עבודות נבחרות"'),
     ('<div class="work-background-text" aria-hidden="true">Work</div>', '<div class="work-background-text" aria-hidden="true">עבודות</div>'),
