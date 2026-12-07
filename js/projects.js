@@ -79,16 +79,38 @@ window.SHYUZZ_PROJECTS = {
         ]
     },
     "schnitt-brewing": {
-        tag: "Campaigns • Social Media",
-        title: "Schnitt Brewing Co. — Campaigns",
-        desc: "Ongoing campaigns for Schnitt Brewing Company: Black Friday, the Hattori Mango launch, new-drop announcements, a ShopIL × Google Shopping campaign and Schnitfest. Bold Hebrew headlines, cut-out product photography and a cheeky tone of voice, designed for social media, web and print. Created as part of my freelance work with Schnitt.",
+        tag: "Social Media • Product Launches",
+        title: "Schnitt Brewing Co. — New Drops & Schnitfest",
+        desc: "Social campaigns for Schnitt Brewing Company’s releases: the Hattori Mango launch, the September and November new drops, and Schnitfest — “behind the foam”. Feed posts and stories built on bold Hebrew headlines, cut-out product photography and a cheeky tone of voice. Created as part of my freelance work with Schnitt.",
         media: [
-            "assets/mockups/schnitt-phones.webp",
-            "assets/mockups/schnitt-posters.webp",
-            "assets/mockups/schnitt-posters-2.webp",
-            "assets/mockups/schnitt-posters-3.webp",
-            "assets/projects/schnitt/schnitt-04.webp",
-            "assets/projects/schnitt/schnitt-13.webp"
+            "assets/mockups/brew-phones-1.webp",
+            "assets/mockups/brew-phones-2.webp",
+            "assets/projects/schnitt-family/brew/mango-post2.webp",
+            "assets/projects/schnitt-family/brew/fest-post2.webp"
+        ]
+    },
+    "schnitt-black-friday": {
+        tag: "Campaign • Social & Print",
+        title: "Schnitt Brewing Co. — Black Friday",
+        desc: "Black Friday at Schnitt Brewing Company: a loud, balloon-lettered campaign for the brewery’s biggest sale of the year — bundles, boxes of new cans and “even the discount gets a discount”. Feed posts and stories for social, plus a die-cut Black Friday sticker for print. Created as part of my freelance work with Schnitt.",
+        media: [
+            "assets/mockups/bf-phones-1.webp",
+            "assets/mockups/bf-phones-2.webp",
+            "assets/mockups/bf-stickers.webp",
+            "assets/projects/schnitt-family/bf/post5.webp"
+        ]
+    },
+    "schnitt-google": {
+        tag: "Digital Campaign • Print",
+        title: "Schnitt × Google — Shopping IL",
+        desc: "Schnitt Brewing’s November campaign for Shopping IL by Google, with 15% off the whole online shop. One playful line — “Shopping IL. At Schnitt. It doesn’t happen often here” — carried across social posts and stories, Google display ads in every standard size, and printed posters. Created as part of my freelance work with Schnitt.",
+        media: [
+            "assets/mockups/google-posters.webp",
+            "assets/mockups/google-phones.webp",
+            "assets/mockups/google-display.webp",
+            "assets/mockups/google-phones-2.webp",
+            "assets/projects/schnitt-family/google/shop-post3.webp",
+            "assets/projects/schnitt-family/google/g-wide2.webp"
         ]
     },
     "viere-schnitt-underdog": {
@@ -101,50 +123,54 @@ window.SHYUZZ_PROJECTS = {
         ]
     },
     "schnitt-pizza": {
-        tag: "Campaigns • Social Media",
+        tag: "Campaigns • Print & Social",
         title: "Schnitt Pizza — Jaffa",
         desc: "Campaigns for Schnitt Pizza in Jaffa: an all-day happy hour, the restaurant’s third birthday, a birthday party for “Dana”, and a general campaign — “Jaffa, pizza and craft. What else do you need?” — plus a postcard tucked into every Wolt delivery. Created as part of my freelance work with Schnitt.",
         media: [
+            "assets/mockups/pizza-wall.webp",
+            "assets/mockups/pizza-postcard.webp",
             "assets/mockups/pizza-brand.webp",
-            "assets/mockups/pizza-posters.webp",
-            "assets/projects/pizza/pizza-08.webp",
-            "assets/projects/pizza/pizza-05.webp"
+            "assets/mockups/pizza-phones-2.webp",
+            "assets/projects/schnitt-family/pizza/camp1.webp"
         ]
     },
     "lauter": {
-        tag: "Event Posters • Illustration",
+        tag: "Events • Print, Screens & Social",
         title: "Lauter by Schnitt — Events",
-        desc: "Event posters and in-bar screens for Lauter by Schnitt and its monthly program of workshops and tastings: cold brew, tequila and mezcal, cider and calvados, home brewing, a sausage workshop, rum and wine nights, a music pub quiz and Happy Saturday. Every event gets its own illustrated poster, while the series stays recognizably Lauter. Created as part of my freelance work with Schnitt.",
+        desc: "Everything Lauter by Schnitt needs for its monthly program of workshops and tastings — cold brew, tequila and mezcal, cider and calvados, home brewing, a sausage workshop, rum and wine nights, a music pub quiz and Happy Saturday. Printed posters, tent cards and the bar menu, in-bar screens, and social posts and stories: every event gets its own illustration, while the series stays recognizably Lauter. Created as part of my freelance work with Schnitt.",
         media: [
-            "assets/mockups/lauter-posters.webp",
-            "assets/mockups/lauter-posters-2.webp",
+            "assets/mockups/lauter-wall.webp",
+            "assets/mockups/lauter-table.webp",
             "assets/mockups/lauter-screen.webp",
-            "assets/projects/lauter/lauter-06.webp",
-            "assets/projects/lauter/lauter-14.webp"
+            "assets/mockups/lauter-phones-1.webp",
+            "assets/mockups/lauter-phones-2.webp",
+            "assets/projects/schnitt-family/lauter/somek2.webp",
+            "assets/projects/schnitt-family/lauter/sausage1.webp"
         ]
     },
     "schnitt-bazaar": {
-        tag: "Campaigns • Social Media",
+        tag: "Campaigns • Print, Screens & Social",
         title: "Schnitt Bazaar — Petah Tikva Market",
         desc: "Ads and social posts for Schnitt Bazaar, the beer bar in the Petah Tikva market: Oktoberfest, “The market closes, the fun begins”, a 15% discount for reservists, and collaborations with Mania deli and Hamama. Warm night-market photography with big, confident Hebrew type. Created as part of my freelance work with Schnitt.",
         media: [
-            "assets/mockups/bazaar-phones.webp",
-            "assets/mockups/bazaar-posters.webp",
-            "assets/mockups/bazaar-posters-2.webp",
+            "assets/mockups/bazaar-wall.webp",
             "assets/mockups/bazaar-screen.webp",
-            "assets/projects/bazaar/bazaar-04.webp",
-            "assets/projects/bazaar/bazaar-06.webp"
+            "assets/mockups/bazaar-phones.webp",
+            "assets/mockups/bazaar-phones-2.webp",
+            "assets/projects/schnitt-family/bazaar/okt1.webp",
+            "assets/projects/schnitt-family/bazaar/nov5.webp"
         ]
     },
     "sarigim-brewery": {
-        tag: "Campaigns • Social Media",
+        tag: "Campaigns • Social & Display Ads",
         title: "Sarigim Brewery — Campaigns",
         desc: "Campaigns for Sarigim Brewery in the Elah Valley: Sukkot holiday events, company fun days at the brewery, an election-day beer garden, the brewery shop and “Shabbat in the valley”. Punchy Hebrew headlines over the brewery’s own photography of beer, food and people. Created as part of my freelance work with Schnitt.",
         media: [
-            "assets/mockups/sarigim-posters.webp",
-            "assets/mockups/sarigim-posters-2.webp",
-            "assets/projects/sarigim/sarigim-18.webp",
-            "assets/projects/sarigim/sarigim-20.webp"
+            "assets/mockups/sarigim-phones-1.webp",
+            "assets/mockups/sarigim-phones-2.webp",
+            "assets/mockups/sarigim-display.webp",
+            "assets/projects/schnitt-family/sarigim/elect1.webp",
+            "assets/projects/schnitt-family/sarigim/hr1.webp"
         ]
     },
     "gil-goren": {
