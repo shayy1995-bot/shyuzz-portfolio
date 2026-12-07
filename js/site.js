@@ -20,31 +20,96 @@
 
     if (window.gsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
 
-    /* ---------- Custom cursor (desktop mouse only) ---------- */
+    /* ---------- Custom cursor (desktop mouse only) ----------
+       A dot that inverts against whatever is under it, a ring on links, and a
+       labelled bubble that says what a click will do (VIEW, FLIP, SCROLL, COPY).
+       The shape stretches and leans with the speed of the mouse. */
     const cursor = document.querySelector('.custom-cursor');
     if (cursor && media.finePointer.matches && !reduced() && window.gsap) {
         const label = cursor.querySelector('.cursor-text');
+        const shape = cursor.querySelector('.cursor-shape');
         const moveX = gsap.quickTo(cursor, 'x', { duration: 0.35, ease: 'power3.out' });
         const moveY = gsap.quickTo(cursor, 'y', { duration: 0.35, ease: 'power3.out' });
+        let shown = false, lastX = 0, lastY = 0, lastT = 0, stretch = 0, angle = 0;
 
-        let shown = false;
         window.addEventListener('pointermove', e => {
             if (!shown) { gsap.set(cursor, { x: e.clientX, y: e.clientY }); gsap.to(cursor, { opacity: 1, duration: 0.3 }); shown = true; }
             moveX(e.clientX); moveY(e.clientY);
+            const now = performance.now(), dt = Math.max(now - lastT, 8);
+            const dx = e.clientX - lastX, dy = e.clientY - lastY;
+            const speed = Math.min(Math.hypot(dx, dy) / dt, 3);
+            stretch = Math.min(speed * 0.18, 0.45);
+            if (speed > 0.05) angle = Math.atan2(dy, dx) * 180 / Math.PI;
+            lastX = e.clientX; lastY = e.clientY; lastT = now;
         }, { passive: true });
+        // ease the stretch back to a circle every frame
+        gsap.ticker.add(() => {
+            stretch *= 0.86;
+            shape.style.transform = `rotate(${angle}deg) scale(${1 + stretch}, ${1 - stretch * 0.5})`;
+        });
         document.addEventListener('pointerleave', () => gsap.to(cursor, { opacity: 0, duration: 0.3 }));
         document.addEventListener('pointerenter', () => gsap.to(cursor, { opacity: 1, duration: 0.3 }));
+        window.addEventListener('pointerdown', () => gsap.fromTo(shape, { scale: 0.8 }, { scale: 1, duration: 0.4, ease: 'back.out(3)', clearProps: 'scale' }));
 
-        // Event delegation: works for elements added later (modal, filters)
+        // What a click will do here — event delegation covers the modal and filters too
+        const labelFor = el => {
+            if (!el) return null;
+            const tagged = el.closest('[data-cursor]');
+            if (tagged) return tagged.dataset.cursor;
+            if (el.closest('.copy-chip')) return 'COPY';
+            if (el.closest('.fb--buttons .fb-book')) return 'FLIP';
+            if (el.closest('.fb--scroll .fb-book')) return 'SCROLL';
+            if (el.closest('[data-project-id]')) return 'VIEW';
+            return null;
+        };
         document.addEventListener('pointerover', e => {
-            const target = e.target.closest('[data-project-id], a, button, select');
-            const isProject = Boolean(target?.matches('[data-project-id]'));
-            cursor.classList.toggle('hovered', isProject);           // big "VIEW" bubble on projects
-            cursor.classList.toggle('on-link', Boolean(target) && !isProject); // thin ring on links/buttons
-            if (isProject) label.textContent = 'VIEW';
+            const text = labelFor(e.target);
+            const link = !text && e.target.closest('a, button, select, input[type="range"]');
+            cursor.classList.toggle('hovered', Boolean(text));
+            cursor.classList.toggle('on-link', Boolean(link));
+            if (text) label.textContent = text;
         });
     } else if (cursor) {
         cursor.remove();
+    }
+
+    /* ---------- Page transition: a pink curtain between the home page and /work ---------- */
+    if (window.gsap && !reduced()) {
+        const curtain = document.createElement('div');
+        curtain.className = 'page-curtain';
+        curtain.setAttribute('aria-hidden', 'true');
+        curtain.innerHTML = '<span class="page-curtain__logo">shyuzz studio</span>';
+        document.body.appendChild(curtain);
+        const logo = curtain.firstElementChild;
+        gsap.set(curtain, { y: 0, yPercent: 100, visibility: 'visible' });
+
+        // Arriving from the other page: start covered, then lift away
+        if (sessionStorage.getItem('shyuzz-curtain')) {
+            sessionStorage.removeItem('shyuzz-curtain');
+            gsap.set(curtain, { yPercent: 0 }); gsap.set(logo, { opacity: 1 });
+            document.documentElement.classList.remove('curtain-arrive');
+            gsap.timeline({ delay: 0.15 })
+                .to(logo, { yPercent: -120, opacity: 0, duration: 0.45, ease: 'power3.in' })
+                .to(curtain, { yPercent: -100, duration: 0.8, ease: 'expo.inOut' }, '-=0.15')
+                .set(curtain, { yPercent: 100 });
+        } else {
+            gsap.set(curtain, { yPercent: 100 });
+        }
+        window.addEventListener('pageshow', e => { if (e.persisted) gsap.set(curtain, { yPercent: 100 }); });
+
+        document.addEventListener('click', e => {
+            const a = e.target.closest('a[href]');
+            if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            if (a.target && a.target !== '_self') return;
+            const url = new URL(a.href, location.href);
+            if (url.origin !== location.origin || a.hasAttribute('download')) return;
+            if (url.pathname === location.pathname) return; // same page (hash links scroll as usual)
+            e.preventDefault();
+            sessionStorage.setItem('shyuzz-curtain', '1');
+            gsap.timeline({ onComplete: () => { location.href = url.href; } })
+                .fromTo(curtain, { yPercent: 100 }, { yPercent: 0, duration: 0.7, ease: 'expo.inOut' })
+                .fromTo(logo, { yPercent: 120, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.45, ease: 'power3.out' }, '-=0.25');
+        });
     }
 
     /* ---------- Mobile menu ---------- */

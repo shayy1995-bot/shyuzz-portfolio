@@ -132,7 +132,9 @@
 
         let tween = null;
         let target = minView;
+        let touched = false; // stops the "peel" hint once the visitor turns a page
         const go = view => {
+            touched = true;
             target = Math.min(Math.max(view, minView), maxView);
             tween?.kill();
             if (window.gsap && !reduced()) {
@@ -151,7 +153,7 @@
         if (mode === 'buttons') {
             on(nextBtn, 'click', () => go(target + 1));
             // Scrub straight to any spread (long books have 100+ spreads)
-            on(bar, 'input', () => { tween?.kill(); target = +bar.value; state.p = target; render(); });
+            on(bar, 'input', () => { touched = true; tween?.kill(); target = +bar.value; state.p = target; render(); });
             on(prevBtn, 'click', () => go(target - 1));
             // Clicking the left page reads on, the right page goes back (RTL)
             on(bookEl, 'click', e => {
@@ -180,10 +182,31 @@
         }
 
         render();
+
+        /* ---------- Hint: the next page lifts at the corner while the book waits ---------- */
+        let peelTimer = null, peelIO = null;
+        if (mode === 'buttons' && window.gsap && !reduced()) {
+            let visible = false;
+            const schedule = () => { clearTimeout(peelTimer); if (!touched) peelTimer = setTimeout(peel, 3200); };
+            const peel = () => {
+                if (touched) return;
+                if (visible && !tween?.isActive() && target < maxView) {
+                    const base = target;
+                    tween = gsap.timeline({ onUpdate: render })
+                        .to(state, { p: base + 0.12, duration: 0.55, ease: 'power2.out' })
+                        .to(state, { p: base, duration: 0.8, ease: 'power3.inOut' });
+                }
+                schedule();
+            };
+            peelIO = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }, { threshold: 0.6 });
+            peelIO.observe(bookEl);
+            on(bookEl, 'pointerdown', () => { touched = true; });
+        }
+
         return {
             go, setProgress,
             get view() { return target; },
-            destroy() { tween?.kill(); cleanups.forEach(fn => fn()); root.innerHTML = ''; }
+            destroy() { tween?.kill(); clearTimeout(peelTimer); peelIO?.disconnect(); cleanups.forEach(fn => fn()); root.innerHTML = ''; }
         };
     }
 

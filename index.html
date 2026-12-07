@@ -13,18 +13,23 @@
         setTimeout(() => { if (!window.gsap) document.documentElement.classList.remove('motion'); }, 3000);
     </script>
 
+    <!-- Arriving through the page curtain: stay covered until js/site.js lifts it -->
+    <script>
+        try { if (sessionStorage.getItem('shyuzz-curtain') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('curtain-arrive'); } catch (e) {}
+        setTimeout(() => document.documentElement.classList.remove('curtain-arrive'), 4000);
+    </script>
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
     <link rel="apple-touch-icon" href="assets/favicon-180.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;0,800;1,400;1,700&family=Syne:wght@700;800&family=Mr+Dafoe&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="assets/hero_title.png">
-    <link rel="stylesheet" href="main-theme.css?v=6.5">
+    <link rel="stylesheet" href="main-theme.css?v=6.6">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <div class="custom-cursor" aria-hidden="true"><span class="cursor-text">VIEW</span></div>
+    <div class="custom-cursor" aria-hidden="true"><span class="cursor-shape"></span><span class="cursor-text">VIEW</span></div>
 
     <header class="main-header">
         <div class="header-container">
@@ -367,8 +372,8 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script src="js/projects.js?v=7.0"></script>
-    <script src="js/flipbook.js?v=3"></script>
-    <script src="js/site.js?v=6.3"></script>
+    <script src="js/flipbook.js?v=4"></script>
+    <script src="js/site.js?v=6.4"></script>
     <script src="js/micro.js?v=6.1"></script>
     <script src="js/home.js?v=6.1"></script>
 </body>
