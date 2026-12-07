@@ -40,13 +40,15 @@
     onScroll();
 
     /* ---------- Copy email (keeps the mailto link, adds a copy chip) ---------- */
+    const HEB = document.documentElement.lang === 'he';
+    const COPY = HEB ? 'העתקה' : 'Copy', COPIED = HEB ? 'הועתק!' : 'Copied!';
     document.querySelectorAll('a[href^="mailto:"].contact-link-value').forEach(link => {
         const email = link.getAttribute('href').replace('mailto:', '');
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'copy-chip';
-        btn.innerHTML = '<span class="copy-chip__label">Copy</span>';
-        btn.setAttribute('aria-label', `Copy ${email}`);
+        btn.innerHTML = `<span class="copy-chip__label">${COPY}</span>`;
+        btn.setAttribute('aria-label', `${COPY} ${email}`);
         link.parentElement.append(btn);
 
         btn.addEventListener('click', async () => {
@@ -57,11 +59,11 @@
                 document.body.append(tmp); tmp.select(); document.execCommand('copy'); tmp.remove();
             }
             btn.classList.add('is-done');
-            btn.querySelector('.copy-chip__label').textContent = 'Copied!';
+            btn.querySelector('.copy-chip__label').textContent = COPIED;
             if (hasGsap && !reduced()) burst(btn);
             setTimeout(() => {
                 btn.classList.remove('is-done');
-                btn.querySelector('.copy-chip__label').textContent = 'Copy';
+                btn.querySelector('.copy-chip__label').textContent = COPY;
             }, 1800);
         });
     });

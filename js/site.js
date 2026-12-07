@@ -64,10 +64,10 @@
             if (!el) return null;
             const tagged = el.closest('[data-cursor]');
             if (tagged) return tagged.dataset.cursor;
-            if (el.closest('.copy-chip')) return 'COPY';
-            if (el.closest('.fb--buttons .fb-book')) return 'FLIP';
-            if (el.closest('.fb--scroll .fb-book')) return 'SCROLL';
-            if (el.closest('[data-project-id]')) return 'VIEW';
+            if (el.closest('.copy-chip')) return T('COPY', 'העתקה');
+            if (el.closest('.fb--buttons .fb-book')) return T('FLIP', 'דפדוף');
+            if (el.closest('.fb--scroll .fb-book')) return T('SCROLL', 'גלילה');
+            if (el.closest('[data-project-id]')) return T('VIEW', 'צפייה');
             return null;
         };
         document.addEventListener('pointerover', e => {
@@ -237,9 +237,12 @@
         return btn;
     };
 
+    let closing = null;
     const openProject = id => {
         const data = PROJECTS[id];
         if (!data || !modal) return;
+        // opening again while the previous one is still closing: cancel that close
+        if (closing) { closing.kill(); closing = null; }
         if (modal.hidden) modalReturnFocus = document.activeElement;
 
         document.getElementById('modal-tag').textContent = data.tag;
@@ -292,8 +295,9 @@
     };
 
     const closeProject = () => {
-        if (!modal || modal.hidden) return;
+        if (!modal || modal.hidden || closing) return;
         const finish = () => {
+            closing = null;
             modal.hidden = true;
             modal.setAttribute('aria-hidden', 'true');
             document.body.classList.remove('modal-open');
@@ -305,7 +309,7 @@
             modalReturnFocus?.focus?.({ preventScroll: true });
         };
         if (window.gsap && !reduced()) {
-            gsap.to(modal, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.6, ease: 'expo.inOut', onComplete: finish });
+            closing = gsap.to(modal, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.6, ease: 'expo.inOut', onComplete: finish });
         } else {
             finish();
         }
