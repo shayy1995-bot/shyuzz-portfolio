@@ -194,15 +194,22 @@
             loops.forEach(loop => gsap.to(loop, { timeScale: 1, duration: 0.8, overwrite: true }));
         });
 
-        /* ---------- 6. Script words are "written" left to right ---------- */
-        gsap.utils.toArray('.magnificent-text').forEach((word, i) => {
-            gsap.fromTo(word,
-                { clipPath: 'inset(-30% 100% -30% -10%)', rotate: -6, y: 10 },
-                {
-                    clipPath: 'inset(-30% -10% -30% -10%)', rotate: 0, y: 0, duration: 1.2, ease: 'power2.inOut',
-                    delay: i * 0.25,
-                    scrollTrigger: { trigger: '.massive-text', start: 'top 75%' }
-                });
+        /* ---------- 6. Script words keep writing themselves: write → hold → wipe → again ---------- */
+        const scriptWords = gsap.utils.toArray('.magnificent-text');
+        const writing = gsap.timeline({ repeat: -1, repeatDelay: 0.4, paused: true });
+        scriptWords.forEach((word, i) => {
+            const at = i * 0.35;
+            writing
+                .fromTo(word,
+                    { clipPath: 'inset(-30% 100% -30% -10%)', rotate: -6, y: 10 },
+                    { clipPath: 'inset(-30% -10% -30% -10%)', rotate: 0, y: 0, duration: 1.2, ease: 'power2.inOut' }, at)
+                // a little bounce while it sits there, like fresh ink
+                .to(word, { rotate: i % 2 ? 2.5 : -2.5, scale: 1.04, duration: 0.6, ease: 'sine.inOut', yoyo: true, repeat: 3 }, at + 1.3)
+                .to(word, { clipPath: 'inset(-30% -10% -30% 100%)', rotate: 4, y: -6, duration: 0.8, ease: 'power2.in' }, at + 4);
+        });
+        ScrollTrigger.create({
+            trigger: '.massive-text', start: 'top 85%', end: 'bottom 10%',
+            onToggle: self => self.isActive ? writing.play() : writing.pause()
         });
         gsap.from('.massive-text', {
             scale: 0.92, ease: 'none',
