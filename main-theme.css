@@ -1172,3 +1172,6 @@ html[lang="he"] .logo, html[lang="he"] .page-curtain__logo { font-family: 'Syne'
 html[lang="he"] .logo { letter-spacing: -0.5px; }
 html[lang="he"] .page-curtain__logo { letter-spacing: -1px; }
 html[lang="he"] .work-background-text { font-family: 'Karantina', var(--font-display); font-weight: 700; }
+/* RTL filters: the arrow sits on the left, text keeps clear of it */
+html[dir="rtl"] .filter-group::after { right: auto; left: 25px; }
+html[dir="rtl"] .filter-select { padding: 0 25px 0 52px; letter-spacing: 0; }
