@@ -281,9 +281,9 @@ html.curtain-arrive::after { content: ""; position: fixed; inset: 0; z-index: 89
 
 /* 5. Cut-out marquee ====================================================== */
 .cutout-marquee-section { position: relative; overflow: hidden; padding: 5% 0 10%; }
-.image-marquee { overflow: hidden; padding: 4.5rem 1.5rem; }
+.image-marquee { overflow: hidden; padding: 6rem 1.5rem; }
 .image-marquee__track {
-    display: flex; align-items: center; gap: 7rem; width: max-content; padding: 0 3.5rem;
+    display: flex; align-items: center; gap: 11rem; width: max-content; padding: 0 5.5rem;
     animation: marquee-half 120s linear infinite;
 }
 .image-marquee__item { position: relative; flex: 0 0 auto; z-index: 1; }
@@ -297,6 +297,20 @@ html.curtain-arrive::after { content: ""; position: fixed; inset: 0; z-index: 89
 .cutout-ring {
     position: absolute; left: 50%; top: 50%; z-index: 0;
     transform: translate(-50%, -50%); overflow: visible; pointer-events: none;
+    animation: ring-sway 7s ease-in-out infinite alternate;
+}
+.image-marquee__item:nth-child(even) .cutout-ring { animation-delay: -3.5s; animation-duration: 8s; }
+.image-marquee__item:nth-child(3n) .cutout-ring { animation-direction: alternate-reverse; }
+@keyframes ring-sway {
+    from { transform: translate(-50%, -50%) rotate(-5deg); }
+    to   { transform: translate(-50%, -50%) rotate(5deg); }
+}
+/* the objects bob gently in place */
+.cutout-img { animation: cutout-float 4.5s ease-in-out infinite alternate; }
+.image-marquee__item:nth-child(even) .cutout-img { animation-delay: -2.2s; animation-duration: 5.2s; }
+@keyframes cutout-float {
+    from { transform: translateY(-7px) rotate(-1.2deg); }
+    to   { transform: translateY(7px) rotate(1.2deg); }
 }
 .cutout-ring text {
     font-family: var(--font-display); font-weight: 700; letter-spacing: 0.5px;
@@ -848,8 +862,8 @@ body.modal-open .to-top, body.menu-open .to-top { opacity: 0; pointer-events: no
 
     .cutout-marquee-section { padding: 1rem 0 3rem; }
     .cutout-img { height: calc(150px * var(--k, 1)); }
-    .image-marquee { padding: 3rem 1rem; }
-    .image-marquee__track { gap: 4rem; padding: 0 2rem; }
+    .image-marquee { padding: 4rem 1rem; }
+    .image-marquee__track { gap: 6rem; padding: 0 3rem; }
 
     #notgoodat { padding: 60px 0; }
     .notgoodat-title {
@@ -952,6 +966,7 @@ body.modal-open .to-top, body.menu-open .to-top { opacity: 0; pointer-events: no
 
 /* 13. Reduced motion ====================================================== */
 @media (prefers-reduced-motion: reduce) {
+    .cutout-ring, .cutout-img { animation: none !important; }
     html { scroll-behavior: auto; }
     *, *::before, *::after {
         animation-duration: 0.01ms !important;

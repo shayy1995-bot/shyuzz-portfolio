@@ -22,7 +22,7 @@
         const w = img.offsetWidth, h = img.offsetHeight;
         if (!w || !h) return;
         const small = innerWidth < 769;
-        const pad = small ? 16 : 26, fs = small ? 10 : 12.5;
+        const pad = small ? 30 : 52, fs = small ? 10.5 : 13;
         const rx = w / 2 + pad, ry = h / 2 + pad, W = 2 * rx + 2 * fs + 8, H = 2 * ry + 2 * fs + 8;
         const cx = W / 2, cy = H / 2;
         const P = Math.PI * (3 * (rx + ry) - Math.sqrt((3 * rx + ry) * (rx + 3 * ry)));
@@ -76,12 +76,18 @@
         it.addEventListener('pointerleave', () => { const r = rings.find(x => x.item === it); if (r) r.fast = false; });
     });
     if (still) return;
+    // scrolling speeds the strip and its text up for a moment
+    let boost = 1, lastY = scrollY;
+    const track = document.querySelector('.image-marquee__track');
+    addEventListener('scroll', () => { boost = Math.min(5, boost + Math.abs(scrollY - lastY) / 60); lastY = scrollY; }, { passive: true });
     let last = performance.now();
     const tick = now => {
         const dt = Math.min(now - last, 50) / 1000; last = now;
+        boost += (1 - boost) * Math.min(1, dt * 2.5);
+        const anim = track?.getAnimations?.()[0]; if (anim) anim.playbackRate = boost;
         for (const r of rings) {
             if (!r.visible) continue;
-            r.offset = (r.offset + dt * (r.fast ? 120 : 38)) % r.P;
+            r.offset = (r.offset + dt * (r.fast ? 170 : 70) * boost) % r.P;
             place(r);
         }
         requestAnimationFrame(tick);
