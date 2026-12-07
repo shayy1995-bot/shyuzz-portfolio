@@ -136,6 +136,14 @@ html.curtain-arrive::after { content: ""; position: fixed; inset: 0; z-index: 89
     opacity: 0;
 }
 
+/* Little delights (js/delight.js) */
+.stamp { position: fixed; z-index: 9500; width: 54px; height: 54px; margin: -27px 0 0 -27px; pointer-events: none; }
+.stamp svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(3px 3px 0 rgba(0,0,0,.35)); }
+.object-rain { position: fixed; inset: 0; z-index: 9400; pointer-events: none; overflow: hidden; transition: opacity .7s ease; }
+.object-rain.is-leaving { opacity: 0; }
+.object-rain img { position: absolute; top: 0; left: 0; height: auto; will-change: transform; }
+.dodge { display: inline-block; white-space: pre; will-change: transform; }
+
 /* 2. Header & menu ======================================================== */
 .main-header {
     position: fixed; top: 1.5rem; left: 5%; width: 90%; z-index: 1000;
@@ -280,17 +288,17 @@ html.curtain-arrive::after { content: ""; position: fixed; inset: 0; z-index: 89
 }
 
 /* 5. Cut-out marquee ====================================================== */
-.cutout-marquee-section { position: relative; overflow: hidden; padding: 5% 0 10%; }
-.image-marquee { overflow: hidden; padding: 6rem 1.5rem; }
+.cutout-marquee-section { position: relative; overflow: hidden; padding: 3% 0 6%; }
+.image-marquee { overflow: hidden; padding: 5rem 1.5rem; }
 .image-marquee__track {
-    display: flex; align-items: center; gap: 11rem; width: max-content; padding: 0 5.5rem;
+    display: flex; align-items: center; gap: 9rem; width: max-content; padding: 0 4.5rem;
     animation: marquee-half 120s linear infinite;
 }
 .image-marquee__item { position: relative; flex: 0 0 auto; z-index: 1; }
 .image-marquee__item[data-project-id] { cursor: pointer; }
 .cutout-img {
     position: relative; z-index: 1;
-    width: auto; height: calc(clamp(180px, 22vw, 330px) * var(--k, 1)); object-fit: contain;
+    width: auto; height: calc(clamp(120px, 15vw, 225px) * var(--k, 1)); object-fit: contain;
     pointer-events: none; user-select: none;
 }
 /* the travelling line of text around each object (js/home.js) */
@@ -764,6 +772,16 @@ html.curtain-arrive::after { content: ""; position: fixed; inset: 0; z-index: 89
 
     .modal-close-btn:hover { color: var(--color-magenta); transform: rotate(90deg); }
 
+    .grid-item a::after, .work-media::after {
+        content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+        background-image: radial-gradient(circle, var(--color-magenta) 0 1.4px, transparent 1.9px);
+        background-size: 9px 9px; mix-blend-mode: multiply;
+        opacity: 0; transition: opacity 0.45s ease, background-size 0.6s var(--ease-out);
+    }
+    .work-media { position: relative; }
+    .grid-item:hover a::after, .work-item:hover .work-media::after { opacity: 0.85; background-size: 6px 6px; }
+    .grid-item:hover img, .work-item:hover .work-media img { filter: saturate(1.35) contrast(1.08); }
+    .grid-item img, .work-media img { transition: transform 0.6s var(--ease-out), filter 0.45s ease; }
     .grid-item:hover { border-color: var(--color-magenta); }
     .grid-item:hover img, .grid-item:hover video { transform: scale(1.08); }
     .grid-item:hover .name { opacity: 1; transform: none; }
@@ -861,9 +879,9 @@ body.modal-open .to-top, body.menu-open .to-top { opacity: 0; pointer-events: no
     .reveal-paragraph { font-size: 1.05rem; line-height: 1.7; }
 
     .cutout-marquee-section { padding: 1rem 0 3rem; }
-    .cutout-img { height: calc(150px * var(--k, 1)); }
-    .image-marquee { padding: 4rem 1rem; }
-    .image-marquee__track { gap: 6rem; padding: 0 3rem; }
+    .cutout-img { height: calc(110px * var(--k, 1)); }
+    .image-marquee { padding: 3.5rem 1rem; }
+    .image-marquee__track { gap: 5rem; padding: 0 2.5rem; }
 
     #notgoodat { padding: 60px 0; }
     .notgoodat-title {
