@@ -11,7 +11,7 @@ import json, re, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-HE_FONTS = '<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&family=Rubik:wght@300;400;500;700;800;900&family=Frank+Ruhl+Libre:wght@400;700&family=Playpen+Sans+Hebrew:wght@400;700;800&display=swap" rel="stylesheet">'
+HE_FONTS = '<link href="https://fonts.googleapis.com/css2?family=Varela+Round&family=Rubik:wght@300;400;500;700;800;900&family=Frank+Ruhl+Libre:wght@400;700&family=Playpen+Sans+Hebrew:wght@400;700;800&display=swap" rel="stylesheet">'
 
 
 def projects_he():
@@ -30,6 +30,7 @@ def swap(html, pairs, page):
 
 
 COMMON = [
+    ('<span class="cursor-text">VIEW</span>', '<span class="cursor-text">צפייה</span>'),
     ('<html lang="en" dir="ltr">', '<html lang="he" dir="rtl">'),
     ('<a class="skip-link" href="#main">Skip to content</a>', '<a class="skip-link" href="#main">דילוג לתוכן</a>'),
     ('aria-label="Main navigation"', 'aria-label="ניווט ראשי"'),
@@ -168,7 +169,7 @@ HOME = [
     ('<span class="contact-link-label">Phone / WhatsApp</span>', '<span class="contact-link-label">טלפון / וואטסאפ</span>'),
     ('<span class="contact-link-label">Instagram</span>', '<span class="contact-link-label">אינסטגרם</span>'),
     ('<p class="footer-copy">© All rights reserved to Shay Yuz • Shyuzz Studio 2026</p>', '<p class="footer-copy">© כל הזכויות שמורות לשי יוז • Shyuzz Studio 2026</p>'),
-    ('data-cursor="DON’T">Don’t click this 🙈</a> <span aria-hidden="true">·</span> psst… type “shay”</p>', 'data-cursor="DON’T">לא ללחוץ פה 🙈</a> <span aria-hidden="true">·</span> פססט… תקלידו “shay”</p>'),
+    ('data-cursor="DON’T">Don’t click this 🙈</a> <span aria-hidden="true">·</span> psst… type <kbd>shay</kbd> anywhere on the site</p>', 'data-cursor="לא!">לא ללחוץ פה 🙈</a> <span aria-hidden="true">·</span> פססט… תקלידו <kbd>shay</kbd> בכל מקום באתר</p>'),
 ]
 
 WORK = [
