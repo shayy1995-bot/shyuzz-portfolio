@@ -26,12 +26,10 @@
         const rx = w / 2 + pad, ry = h / 2 + pad, W = 2 * rx + 2 * fs + 8, H = 2 * ry + 2 * fs + 8;
         const cx = W / 2, cy = H / 2;
         const P = Math.PI * (3 * (rx + ry) - Math.sqrt((3 * rx + ry) * (rx + 3 * ry)));
-        const title = label.childNodes[0].textContent.trim().toUpperCase();
-        const sub = (label.querySelector('span')?.textContent || '').trim().toUpperCase();
-        const charW = fs * 0.72;
-        let phrase = `${title}  ✦  ${sub}  ✦  `;
-        if (phrase.length * charW > P) phrase = `${title}  ✦  `;
-        const reps = Math.max(1, Math.round(P / (phrase.length * charW)));
+        // ring copy: no trailing full stops (in Hebrew they jump to the wrong end of the line)
+        const clean = s => s.trim().replace(/[.。]+$/, '').toUpperCase();
+        const title = clean(label.childNodes[0].textContent);
+        const sub = clean(label.querySelector('span')?.textContent || '');
         const id = `ring-${uid++}`;
 
         const svg = document.createElementNS(NS, 'svg');
@@ -40,6 +38,14 @@
         svg.innerHTML = `<defs><path id="${id}" d="M ${cx - rx},${cy} a ${rx},${ry} 0 1,1 ${2 * rx},0 a ${rx},${ry} 0 1,1 ${-2 * rx},0"/></defs>`;
         const text = document.createElementNS(NS, 'text');
         text.setAttribute('font-size', fs);
+        svg.appendChild(text);
+        item.prepend(svg);
+        // measure the real phrase width (fonts differ a lot between languages), then repeat it to fill the ring
+        const measure = s => { text.textContent = s; const l = text.getComputedTextLength(); text.textContent = ''; return l || s.length * fs * 0.72; };
+        let phrase = `${title}  ✦  ${sub}  ✦  `;
+        let len = measure(phrase);
+        if (len > P * 1.05) { phrase = `${title}  ✦  `; len = measure(phrase); }
+        const reps = Math.max(1, Math.round(P / len));
         const paths = [0, 1].map(() => {
             const tp = document.createElementNS(NS, 'textPath');
             tp.setAttribute('href', `#${id}`);
@@ -48,8 +54,6 @@
             text.appendChild(tp);
             return tp;
         });
-        svg.appendChild(text);
-        item.prepend(svg);
         rings.push({ item, paths, P, offset: Math.random() * P, visible: true, fast: false });
     };
 
@@ -67,7 +71,7 @@
         r.paths[1].setAttribute('startOffset', (r.offset - r.P).toFixed(1));
     };
 
-    Promise.all(items.map(it => { const im = it.querySelector('img'); return im.complete ? 0 : new Promise(res => { im.onload = im.onerror = res; }); }))
+    Promise.all([document.fonts?.ready, ...items.map(it => { const im = it.querySelector('img'); return im.complete ? 0 : new Promise(res => { im.onload = im.onerror = res; }); })])
         .then(() => { buildAll(); rings.forEach(place); });
     let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { buildAll(); rings.forEach(place); }, 200); });
 
