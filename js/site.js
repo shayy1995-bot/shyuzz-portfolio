@@ -179,6 +179,10 @@
         if (typeof item === 'string') {
             el = document.createElement('img');
             el.src = encodeURI(BASE + item);
+            if (window.SHYUZZ_SMALL?.has(item)) {
+                el.srcset = `${encodeURI(BASE + item.replace(/\.(webp|jpe?g|png)$/i, '-1200.webp'))} 1200w, ${encodeURI(BASE + item)} 2400w`;
+                el.sizes = '(max-width: 1100px) 100vw, 1000px';
+            }
             el.alt = title;
             el.loading = 'lazy';
             el.decoding = 'async';

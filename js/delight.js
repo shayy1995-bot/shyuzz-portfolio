@@ -116,6 +116,7 @@
         };
         requestAnimationFrame(step);
     };
+    window.ShyuzzRain = rain;
     let typed = '';
     document.addEventListener('keydown', e => {
         if (e.target.closest('input, textarea, select') || e.key.length !== 1) return;
