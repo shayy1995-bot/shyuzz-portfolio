@@ -1,21 +1,38 @@
 /* ==========================================================================
-   Shyuzz Studio — /work page: filters + grid motion
+   Shyuzz Studio — /work page
+   Filters (cards reshuffle with GSAP Flip) · grid / list view · hover preview
+   that flips through each project's mockups · "Surprise me" · deep links
    ========================================================================== */
 
 (() => {
-    const { reduced, openProject, PROJECTS } = window.Shyuzz;
+    const { reduced, openProject, PROJECTS, BASE } = window.Shyuzz;
     const grid = document.getElementById('portfolio-grid');
     const items = [...grid.querySelectorAll('.grid-item')];
     const category = document.getElementById('filter-category');
     const context = document.getElementById('filter-context');
     const status = document.getElementById('filter-status');
     const animate = Boolean(window.gsap) && !reduced();
+    const canFlip = animate && Boolean(window.Flip);
+    const fine = matchMedia('(hover: hover) and (pointer: fine)');
+    if (canFlip) gsap.registerPlugin(Flip);
 
-    // A project can sit in several categories (data-category="posters illustration")
+    const idOf = item => item.querySelector('[data-project-id]')?.dataset.projectId;
+    const imagesOf = item => {
+        const d = PROJECTS[idOf(item)];
+        if (!d) return [];
+        const list = d.media.filter(m => typeof m === 'string').map(m => encodeURI(BASE + m));
+        const own = item.querySelector('img')?.getAttribute('src');
+        return [...new Set([own, ...list].filter(Boolean))].slice(0, 5);
+    };
+
+    /* ---------- Filters: a project can sit in several categories ---------- */
     const matches = (item, select, key) =>
         select.value === 'all' || (item.dataset[key] || '').split(' ').includes(select.value);
-
+    let revealed = false;
     const applyFilter = () => {
+        // once the visitor filters, every card counts as revealed
+        if (animate && !revealed) { gsap.set(items, { clipPath: 'none' }); revealed = true; }
+        const state = canFlip ? Flip.getState(items) : null;
         const visible = items.filter(item => {
             const show = matches(item, category, 'category') && matches(item, context, 'context');
             item.hidden = !show;
@@ -25,17 +42,126 @@
         status.textContent = !filtered ? '' : visible.length
             ? `${visible.length} project${visible.length === 1 ? '' : 's'}`
             : 'No projects match these filters yet — try another combination.';
-        if (animate) {
-            gsap.fromTo(visible, { y: 40, opacity: 0 }, { y: 0, opacity: 1, clipPath: 'inset(0% 0% 0% 0%)', stagger: 0.04, duration: 0.6, ease: 'power3.out', overwrite: true });
-            ScrollTrigger.refresh();
+        if (canFlip) {
+            Flip.from(state, {
+                duration: 0.7, ease: 'power3.inOut', absolute: true, scale: true, nested: true,
+                onEnter: els => gsap.fromTo(els, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'back.out(1.4)' }),
+                onLeave: els => gsap.to(els, { opacity: 0, scale: 0.6, duration: 0.45, ease: 'power2.in' }),
+                onComplete: () => ScrollTrigger.refresh()
+            });
         }
     };
     category.addEventListener('change', applyFilter);
     context.addEventListener('change', applyFilter);
 
+    /* ---------- Grid / list view ---------- */
+    const viewBtns = [...document.querySelectorAll('.view-btn')];
+    const preview = document.createElement('div');
+    preview.className = 'list-preview';
+    preview.setAttribute('aria-hidden', 'true');
+    preview.innerHTML = '<img alt=""><video muted loop playsinline></video>';
+    document.body.appendChild(preview);
+    const previewImg = preview.querySelector('img');
+    const previewVid = preview.querySelector('video');
+    const setView = (view, save = true) => {
+        const list = view === 'list';
+        viewBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
+        const swap = () => {
+            grid.classList.toggle('is-list', list);
+            if (animate && !revealed) { gsap.set(items, { clipPath: 'none' }); revealed = true; }
+            ScrollTrigger?.refresh?.();
+        };
+        if (animate) gsap.timeline().to(grid, { opacity: 0, y: 20, duration: 0.25, ease: 'power2.in', onComplete: swap }).to(grid, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' });
+        else swap();
+        if (save) try { localStorage.setItem('shyuzz-view', view); } catch (e) {}
+    };
+    viewBtns.forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+    try { if (localStorage.getItem('shyuzz-view') === 'list') setView('list', false); } catch (e) {}
+
+    // list view: the hovered row's project floats next to the cursor
+    if (fine.matches && window.gsap) {
+        const px = gsap.quickTo(preview, 'x', { duration: 0.5, ease: 'power3.out' });
+        const py = gsap.quickTo(preview, 'y', { duration: 0.5, ease: 'power3.out' });
+        const rot = gsap.quickTo(preview, 'rotate', { duration: 0.6, ease: 'power3.out' });
+        let lastX = 0;
+        grid.addEventListener('pointermove', e => {
+            if (!grid.classList.contains('is-list')) return;
+            px(e.clientX + 60); py(e.clientY - 250); rot(Math.max(-12, Math.min(12, (e.clientX - lastX) * 0.6))); lastX = e.clientX;
+        });
+        items.forEach(item => {
+            item.addEventListener('pointerenter', () => {
+                if (!grid.classList.contains('is-list')) return;
+                const media = item.querySelector('img, video');
+                if (!media) return;
+                const isVid = media.tagName === 'VIDEO';
+                preview.classList.toggle('is-video', isVid);
+                if (isVid) { previewVid.src = media.getAttribute('src'); previewVid.play().catch(() => {}); }
+                else previewImg.src = media.getAttribute('src');
+                gsap.to(preview, { autoAlpha: 1, scale: 1, duration: 0.35, ease: 'power3.out' });
+            });
+            item.addEventListener('pointerleave', () => gsap.to(preview, { autoAlpha: 0, scale: 0.85, duration: 0.3 }));
+        });
+        gsap.set(preview, { autoAlpha: 0, scale: 0.85 });
+    }
+
+    /* ---------- Grid view: hovering a card flips through its mockups ---------- */
+    const cycles = new Map();
+    const startCycle = item => {
+        if (cycles.has(item) || grid.classList.contains('is-list') || !animate) return;
+        const srcs = imagesOf(item);
+        if (srcs.length < 2) return;
+        const link = item.querySelector('a');
+        const layer = document.createElement('img');
+        layer.className = 'cycle-img'; layer.alt = '';
+        link.insertBefore(layer, link.querySelector('.name'));
+        let i = 0;
+        const step = () => {
+            i = (i + 1) % srcs.length;
+            const pre = new Image();
+            pre.onload = () => {
+                layer.src = srcs[i];
+                gsap.fromTo(layer, { opacity: 0, scale: 1.06 }, { opacity: i === 0 ? 0 : 1, scale: 1.02, duration: 0.5, ease: 'power2.out' });
+            };
+            pre.src = srcs[i];
+        };
+        const timer = setInterval(step, 1100);
+        step();
+        cycles.set(item, { timer, layer });
+    };
+    const stopCycle = item => {
+        const c = cycles.get(item);
+        if (!c) return;
+        clearInterval(c.timer);
+        gsap.to(c.layer, { opacity: 0, duration: 0.35, onComplete: () => c.layer.remove() });
+        cycles.delete(item);
+    };
+    if (fine.matches) {
+        items.forEach(item => {
+            item.addEventListener('pointerenter', () => startCycle(item));
+            item.addEventListener('pointerleave', () => stopCycle(item));
+        });
+    } else if (animate) {
+        // phones: the card in the middle of the screen plays its mockups
+        const io = new IntersectionObserver(entries => entries.forEach(e => e.isIntersecting ? startCycle(e.target) : stopCycle(e.target)),
+            { rootMargin: '-42% 0px -42% 0px' });
+        items.forEach(item => io.observe(item));
+    }
+
+    /* ---------- Surprise me ---------- */
+    const surprise = document.querySelector('.surprise-btn');
+    surprise?.addEventListener('click', () => {
+        const pool = items.filter(i => !i.hidden).map(idOf).filter(Boolean);
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        if (!pick) return;
+        const go = () => { openProject(pick); history.replaceState(null, '', `#${pick}`); };
+        if (animate) gsap.fromTo(surprise.querySelector('.dice'), { rotate: 0, scale: 1 }, { rotate: 720, scale: 1.3, duration: 0.6, ease: 'power3.out', yoyo: false, onComplete: () => { gsap.to(surprise.querySelector('.dice'), { scale: 1, duration: 0.2 }); go(); } });
+        else go();
+    });
+
+    /* ---------- Entrance ---------- */
     if (animate) {
         gsap.from('.portfolio-heading', { yPercent: 60, opacity: 0, duration: 1.1, ease: 'expo.out' });
-        gsap.from('.filter-group', { y: 20, opacity: 0, stagger: 0.1, duration: 0.8, ease: 'power3.out', delay: 0.3 });
+        gsap.from('.filter-group, .work-tools', { y: 20, opacity: 0, stagger: 0.1, duration: 0.8, ease: 'power3.out', delay: 0.3, clearProps: 'all' });
 
         // Each card wipes in as it enters the viewport
         gsap.set(items, { clipPath: 'inset(100% 0% 0% 0%)' });

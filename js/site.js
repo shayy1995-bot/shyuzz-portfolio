@@ -191,10 +191,44 @@
         return fig;
     };
 
+    // Order for "next project": the visible cards on /work (respects filters), otherwise the data order
+    const projectOrder = () => {
+        const cards = [...document.querySelectorAll('.grid-item:not([hidden]) [data-project-id]')].map(a => a.dataset.projectId);
+        return cards.length ? cards : Object.keys(PROJECTS);
+    };
+    const thumbFor = id => {
+        const card = document.querySelector(`.grid-item [data-project-id="${id}"] img, .grid-item [data-project-id="${id}"] video`);
+        if (card) return `<${card.tagName === 'VIDEO' ? 'video muted autoplay loop playsinline' : 'img alt=""'} src="${card.getAttribute('src')}"${card.tagName === 'VIDEO' ? '></video>' : '>'}`;
+        const d = PROJECTS[id];
+        const img = d.media.find(m => typeof m === 'string');
+        const vid = d.media.find(m => typeof m !== 'string');
+        if (img) return `<img alt="" src="${encodeURI(BASE + img)}">`;
+        if (d.book) return `<img alt="" src="${encodeURI(BASE + d.book.dir + (d.book.cover || d.book.spreads[0]))}">`;
+        return vid ? `<video muted autoplay loop playsinline src="${encodeURI(BASE + vid.video)}"></video>` : '';
+    };
+    const nextCard = id => {
+        const order = projectOrder();
+        const next = order[(order.indexOf(id) + 1) % order.length];
+        if (!next || next === id) return null;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'next-project';
+        btn.innerHTML = `<span class="next-project__media">${thumbFor(next)}</span>
+            <span class="next-project__text"><span class="next-project__eyebrow">Next project →</span>
+            <span class="next-project__title"></span><span class="next-project__tag"></span></span>`;
+        btn.querySelector('.next-project__title').textContent = PROJECTS[next].title;
+        btn.querySelector('.next-project__tag').textContent = PROJECTS[next].tag;
+        btn.addEventListener('click', () => {
+            openProject(next);
+            if (document.body.dataset.base) history.replaceState(null, '', `#${next}`);
+        });
+        return btn;
+    };
+
     const openProject = id => {
         const data = PROJECTS[id];
         if (!data || !modal) return;
-        modalReturnFocus = document.activeElement;
+        if (modal.hidden) modalReturnFocus = document.activeElement;
 
         document.getElementById('modal-tag').textContent = data.tag;
         document.getElementById('modal-title').textContent = data.title;
@@ -230,6 +264,8 @@
             });
         }, { root: scroller, rootMargin: '0px 0px -10% 0px' });
         gallery.querySelectorAll('.modal-media').forEach(fig => galleryObserver.observe(fig));
+        const nxt = nextCard(id);
+        if (nxt) gallery.appendChild(nxt);
 
         document.body.classList.add('modal-open');
         modal.hidden = false;
