@@ -20,29 +20,63 @@
 
     if (reduced()) return;
 
-    /* ---------- 2. Click stamps on empty space ---------- */
-    const SHAPES = [
-        { fill: '#feff00', d: 'M50 4l12 31 33 2-26 21 9 32-28-18-28 18 9-32L5 37l33-2z' },                                           // star
-        { fill: '#ff66d9', d: 'M50 88S8 62 8 34C8 18 20 8 33 8c8 0 14 4 17 10 3-6 9-10 17-10 13 0 25 10 25 26 0 28-42 54-42 54z' },   // heart
-        { fill: '#00e56d', d: 'M58 4L18 56h26l-8 40 46-58H54z' },                                                                     // bolt
-        { fill: '#73e6f1', d: 'M50 6l9 27h29L64 50l9 28-23-17-23 17 9-28L12 33h29z' }                                                // sparkle
+    /* ---------- 2. Rubber stamps: click empty space and the studio stamps it ----------
+       A real ink impression — rough edges, speckled ink, slight rotation — that slams
+       down, sits for a beat and fades like drying ink. */
+    const INK = ['#ff66d9', '#00e56d', '#feff00', '#73e6f1'];
+    const ring = (id, text) => `<defs><path id="${id}" d="M70,70 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs>
+        <circle cx="70" cy="70" r="64" fill="none" stroke="currentColor" stroke-width="4"/>
+        <circle cx="70" cy="70" r="37" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <text font-size="11.5" font-weight="800" letter-spacing="2.2" fill="currentColor"><textPath href="#${id}" textLength="312" lengthAdjust="spacing">${text}</textPath></text>`;
+    const STAMPS = [
+        id => `<svg viewBox="0 0 140 140">${ring(id, 'SHYUZZ STUDIO ✦ CERTIFIED SASSY ✦ ')}
+            <text x="70" y="81" text-anchor="middle" font-size="30" font-weight="800" textLength="44" lengthAdjust="spacingAndGlyphs" fill="currentColor">SY</text></svg>`,
+        id => `<svg viewBox="0 0 140 140">${ring(id, 'HANDMADE IN HAIFA ✦ WITH LOVE ✦ ')}
+            <path d="M70 92S48 78 48 63c0-8 6-13 12-13 5 0 8 3 10 6 2-3 5-6 10-6 6 0 12 5 12 13 0 15-22 29-22 29z" fill="currentColor"/></svg>`,
+        () => `<svg viewBox="0 0 200 92">
+            <rect x="4" y="4" width="192" height="84" rx="6" fill="none" stroke="currentColor" stroke-width="5"/>
+            <rect x="12" y="12" width="176" height="68" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
+            <text x="100" y="53" text-anchor="middle" font-size="30" font-weight="800" textLength="150" lengthAdjust="spacingAndGlyphs" fill="currentColor">APPROVED</text>
+            <text x="100" y="71" text-anchor="middle" font-size="9.5" font-weight="700" textLength="96" lengthAdjust="spacingAndGlyphs" fill="currentColor">BY SHAY YUZ</text></svg>`,
+        () => `<svg viewBox="0 0 200 92">
+            <rect x="4" y="4" width="192" height="84" rx="44" fill="none" stroke="currentColor" stroke-width="5"/>
+            <text x="100" y="51" text-anchor="middle" font-size="28" font-weight="800" textLength="140" lengthAdjust="spacingAndGlyphs" fill="currentColor">NO FILLER</text>
+            <text x="100" y="69" text-anchor="middle" font-size="9.5" font-weight="700" textLength="120" lengthAdjust="spacingAndGlyphs" fill="currentColor">✦ 100% ORIGINAL ✦</text></svg>`
     ];
+    // one shared ink filter: wobbly edges + speckled coverage
+    const defs = document.createElement('div');
+    defs.setAttribute('aria-hidden', 'true');
+    defs.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+    defs.innerHTML = `<svg><filter id="stamp-ink" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="warp"/>
+        <feDisplacementMap in="SourceGraphic" in2="warp" scale="3.5" result="edge"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="9" result="grain"/>
+        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.55" result="speck"/>
+        <feComposite in="edge" in2="speck" operator="in"/></filter></svg>`;
+    document.body.appendChild(defs);
+
+    let stampN = 0;
     const interactive = 'a, button, input, select, textarea, label, video, [data-project-id], [role="button"], .fb-book, .fb-ui, .project-modal, .mobile-menu-overlay, .copy-chip';
     document.addEventListener('click', e => {
         if (e.target.closest(interactive) || window.getSelection()?.toString()) return;
-        const s = SHAPES[Math.floor(Math.random() * SHAPES.length)];
         const el = document.createElement('div');
         el.className = 'stamp';
-        el.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${s.d}" fill="${s.fill}" stroke="#020203" stroke-width="5" stroke-linejoin="round"/></svg>`;
+        el.setAttribute('aria-hidden', 'true');
+        el.style.color = INK[stampN % INK.length];
+        el.innerHTML = STAMPS[stampN % STAMPS.length](`stamp-path-${stampN}`);
+        el.firstElementChild.setAttribute('filter', 'url(#stamp-ink)');
+        el.classList.toggle('stamp--wide', stampN % STAMPS.length >= 2);
+        stampN++;
         el.style.left = `${e.clientX}px`; el.style.top = `${e.clientY}px`;
         document.body.appendChild(el);
-        const rot = rand(-30, 30);
+        const rot = rand(-18, 18);
         if (window.gsap) {
             gsap.timeline({ onComplete: () => el.remove() })
-                .fromTo(el, { scale: 0, rotate: rot - 40 }, { scale: 1, rotate: rot, duration: 0.45, ease: 'back.out(3)' })
-                .to(el, { y: -40, opacity: 0, scale: 0.7, duration: 0.6, ease: 'power2.in' }, '+=0.35');
+                .fromTo(el, { scale: 1.9, rotate: rot - 6, opacity: 0 }, { scale: 1, rotate: rot, opacity: 0.95, duration: 0.14, ease: 'power4.in' })
+                .to(el, { scale: 1.04, duration: 0.06, yoyo: true, repeat: 1, ease: 'power1.out' })
+                .to(el, { opacity: 0, duration: 0.9, ease: 'power2.in' }, '+=0.9');
         } else {
-            setTimeout(() => el.remove(), 900);
+            setTimeout(() => el.remove(), 1500);
         }
     });
 
