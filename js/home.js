@@ -3,6 +3,92 @@
    Everything here only runs when the visitor allows motion.
    ========================================================================== */
 
+/* ---------- Cut-out objects: a line of text that travels around each one ----------
+   Always visible (desktop and mobile). The ellipse hugs the object; the text slides
+   along it, faster on hover. Runs without GSAP; static for reduced motion. */
+(() => {
+    const items = [...document.querySelectorAll('.image-marquee__item')];
+    if (!items.length) return;
+    const NS = 'http://www.w3.org/2000/svg';
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const rings = [];
+    let uid = 0;
+
+    const build = item => {
+        const img = item.querySelector('.cutout-img');
+        const label = item.querySelector('.cutout-label');
+        if (!img || !label) return;
+        item.querySelector('.cutout-ring')?.remove();
+        const w = img.offsetWidth, h = img.offsetHeight;
+        if (!w || !h) return;
+        const small = innerWidth < 769;
+        const pad = small ? 16 : 26, fs = small ? 10 : 12.5;
+        const rx = w / 2 + pad, ry = h / 2 + pad, W = 2 * rx + 2 * fs + 8, H = 2 * ry + 2 * fs + 8;
+        const cx = W / 2, cy = H / 2;
+        const P = Math.PI * (3 * (rx + ry) - Math.sqrt((3 * rx + ry) * (rx + 3 * ry)));
+        const title = label.childNodes[0].textContent.trim().toUpperCase();
+        const sub = (label.querySelector('span')?.textContent || '').trim().toUpperCase();
+        const charW = fs * 0.72;
+        let phrase = `${title}  ✦  ${sub}  ✦  `;
+        if (phrase.length * charW > P) phrase = `${title}  ✦  `;
+        const reps = Math.max(1, Math.round(P / (phrase.length * charW)));
+        const id = `ring-${uid++}`;
+
+        const svg = document.createElementNS(NS, 'svg');
+        svg.setAttribute('class', 'cutout-ring'); svg.setAttribute('aria-hidden', 'true');
+        svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', W); svg.setAttribute('height', H);
+        svg.innerHTML = `<defs><path id="${id}" d="M ${cx - rx},${cy} a ${rx},${ry} 0 1,1 ${2 * rx},0 a ${rx},${ry} 0 1,1 ${-2 * rx},0"/></defs>`;
+        const text = document.createElementNS(NS, 'text');
+        text.setAttribute('font-size', fs);
+        const paths = [0, 1].map(() => {
+            const tp = document.createElementNS(NS, 'textPath');
+            tp.setAttribute('href', `#${id}`);
+            tp.setAttribute('textLength', P.toFixed(1)); tp.setAttribute('lengthAdjust', 'spacing');
+            tp.innerHTML = phrase.repeat(reps).replace(/✦/g, '<tspan class="cutout-ring__star">✦</tspan>');
+            text.appendChild(tp);
+            return tp;
+        });
+        svg.appendChild(text);
+        item.prepend(svg);
+        rings.push({ item, paths, P, offset: Math.random() * P, visible: true, fast: false });
+    };
+
+    const buildAll = () => { rings.length = 0; items.forEach(build); observe(); };
+    let io;
+    const observe = () => {
+        io?.disconnect();
+        io = new IntersectionObserver(entries => entries.forEach(e => {
+            const r = rings.find(x => x.item === e.target); if (r) r.visible = e.isIntersecting;
+        }), { rootMargin: '100px' });
+        rings.forEach(r => io.observe(r.item));
+    };
+    const place = r => {
+        r.paths[0].setAttribute('startOffset', r.offset.toFixed(1));
+        r.paths[1].setAttribute('startOffset', (r.offset - r.P).toFixed(1));
+    };
+
+    Promise.all(items.map(it => { const im = it.querySelector('img'); return im.complete ? 0 : new Promise(res => { im.onload = im.onerror = res; }); }))
+        .then(() => { buildAll(); rings.forEach(place); });
+    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { buildAll(); rings.forEach(place); }, 200); });
+
+    items.forEach(it => {
+        it.addEventListener('pointerenter', () => { const r = rings.find(x => x.item === it); if (r) r.fast = true; });
+        it.addEventListener('pointerleave', () => { const r = rings.find(x => x.item === it); if (r) r.fast = false; });
+    });
+    if (still) return;
+    let last = performance.now();
+    const tick = now => {
+        const dt = Math.min(now - last, 50) / 1000; last = now;
+        for (const r of rings) {
+            if (!r.visible) continue;
+            r.offset = (r.offset + dt * (r.fast ? 120 : 38)) % r.P;
+            place(r);
+        }
+        requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+})();
+
 (() => {
     if (!window.gsap || !window.ScrollTrigger) {
         document.documentElement.classList.remove('motion');

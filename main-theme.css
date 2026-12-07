@@ -281,29 +281,32 @@ html.curtain-arrive::after { content: ""; position: fixed; inset: 0; z-index: 89
 
 /* 5. Cut-out marquee ====================================================== */
 .cutout-marquee-section { position: relative; overflow: hidden; padding: 5% 0 10%; }
-.image-marquee { overflow: hidden; padding: 2rem 1.5rem; }
+.image-marquee { overflow: hidden; padding: 4.5rem 1.5rem; }
 .image-marquee__track {
-    display: flex; gap: 1.5rem; width: max-content; padding: 0 1.5rem;
+    display: flex; align-items: center; gap: 7rem; width: max-content; padding: 0 3.5rem;
     animation: marquee-half 120s linear infinite;
 }
 .image-marquee__item { position: relative; flex: 0 0 auto; z-index: 1; }
 .image-marquee__item[data-project-id] { cursor: pointer; }
 .cutout-img {
-    width: auto; height: clamp(200px, 26vw, 380px); object-fit: contain;
+    position: relative; z-index: 1;
+    width: auto; height: calc(clamp(180px, 22vw, 330px) * var(--k, 1)); object-fit: contain;
     pointer-events: none; user-select: none;
 }
-.cutout-label {
-    position: absolute; left: 50%; bottom: -10px;
-    padding: 8px 16px; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 100px;
-    background: var(--color-bg);
-    font-family: var(--font-display); font-size: 13px; font-weight: 700; line-height: 1.4;
-    letter-spacing: 1.5px; text-transform: uppercase; text-align: center; white-space: nowrap;
-    opacity: 0; transform: translate(-50%, 8px); pointer-events: none;
-    transition: opacity 0.3s ease, transform 0.3s ease;
+/* the travelling line of text around each object (js/home.js) */
+.cutout-ring {
+    position: absolute; left: 50%; top: 50%; z-index: 0;
+    transform: translate(-50%, -50%); overflow: visible; pointer-events: none;
 }
-.cutout-label span {
-    display: block; font-size: 11px; font-weight: 400; letter-spacing: 0.5px;
-    text-transform: none; opacity: 0.6;
+.cutout-ring text {
+    font-family: var(--font-display); font-weight: 700; letter-spacing: 0.5px;
+    fill: var(--color-cream); opacity: 0.75; transition: opacity 0.3s ease, fill 0.3s ease;
+}
+.cutout-ring__star { fill: var(--color-magenta); }
+.image-marquee__item:hover .cutout-ring text { opacity: 1; fill: var(--color-magenta); }
+.image-marquee__item:hover .cutout-ring__star { fill: var(--color-cream); }
+.cutout-label {  /* read by screen readers; shown visually by the ring */
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
 
 /* 6. Statement & "not good at" ============================================ */
@@ -728,7 +731,6 @@ html.curtain-arrive::after { content: ""; position: fixed; inset: 0; z-index: 89
 
     .image-marquee:hover .image-marquee__track { animation-play-state: paused; }
     .image-marquee__item:hover { z-index: 3; }
-    .image-marquee__item:hover .cutout-label { opacity: 1; transform: translate(-50%, 0); }
 
     .work-item:hover .work-media img { transform: scale(1.06); }
     .work-item:hover .work-title::after { transform: scaleX(1); transform-origin: left; }
@@ -845,7 +847,9 @@ body.modal-open .to-top, body.menu-open .to-top { opacity: 0; pointer-events: no
     .reveal-paragraph { font-size: 1.05rem; line-height: 1.7; }
 
     .cutout-marquee-section { padding: 1rem 0 3rem; }
-    .cutout-img { height: 170px; }
+    .cutout-img { height: calc(150px * var(--k, 1)); }
+    .image-marquee { padding: 3rem 1rem; }
+    .image-marquee__track { gap: 4rem; padding: 0 2rem; }
 
     #notgoodat { padding: 60px 0; }
     .notgoodat-title {
