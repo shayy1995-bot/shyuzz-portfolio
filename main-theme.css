@@ -144,7 +144,8 @@ html.curtain-arrive::after { content: ""; position: fixed; inset: 0; z-index: 89
 .object-rain { position: fixed; inset: 0; z-index: 9400; pointer-events: none; overflow: hidden; transition: opacity .7s ease; }
 .object-rain.is-leaving { opacity: 0; }
 .object-rain img { position: absolute; top: 0; left: 0; height: auto; will-change: transform; }
-.dodge { display: inline-block; white-space: pre; will-change: transform; }
+.dodge-word { display: inline-block; white-space: nowrap; }
+.dodge { display: inline-block; will-change: transform; }
 
 /* 2. Header & menu ======================================================== */
 .main-header {
@@ -235,7 +236,7 @@ html.curtain-arrive::after { content: ""; position: fixed; inset: 0; z-index: 89
 .hero-section {
     position: relative;
     height: 100vh; height: 100svh;
-    display: flex; align-items: center; justify-content: center;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
     padding: 80px 0 50px;
     overflow: hidden;
     background: #0b0b0d;
@@ -391,7 +392,7 @@ html.curtain-arrive::after { content: ""; position: fixed; inset: 0; z-index: 89
     position: relative; display: block;
     width: 35vw; margin-left: var(--x, 0); margin-top: -5vw;
 }
-.work-media { overflow: hidden; background: var(--color-card); border: 1px solid rgba(255, 102, 217, 0.1); }
+.work-media { position: relative; overflow: hidden; background: var(--color-card); border: 1px solid rgba(255, 102, 217, 0.1); }
 .work-media img { width: 100%; height: auto; transition: transform 0.9s var(--ease-out); }
 .work-caption {
     display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
@@ -913,6 +914,54 @@ body.modal-open .to-top, body.menu-open .to-top { opacity: 0; pointer-events: no
     .next-project:hover .next-project__media img, .next-project:hover .next-project__media video { transform: scale(1.06); }
 }
 
+
+/* Hero subtitle + scroll cue */
+.hero-sub {
+    position: relative; z-index: 3; margin-top: clamp(0.5rem, 2vw, 1.5rem); padding: 0 20px; text-align: center;
+    font-family: var(--font-display); font-weight: 700; font-size: clamp(0.85rem, 1.6vw, 1.3rem);
+    letter-spacing: 3px; text-transform: uppercase; color: var(--color-cream);
+    opacity: 0; animation: hero-sub-in 0.9s var(--ease-out) 1.4s forwards;
+}
+.hero-sub span { color: var(--color-magenta); margin: 0 0.4em; }
+@keyframes hero-sub-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.scroll-cue {
+    position: absolute; z-index: 3; left: 50%; bottom: clamp(18px, 4vh, 40px);
+    display: grid; place-items: center; width: 46px; height: 46px; margin-left: -23px;
+    border: 1px solid rgba(255,255,255,.25); border-radius: 50%; color: var(--color-cream);
+    opacity: 0; animation: hero-sub-in 0.9s var(--ease-out) 1.8s forwards;
+}
+.scroll-cue svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; animation: cue-bob 1.6s ease-in-out infinite; }
+@keyframes cue-bob { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(4px); } }
+@media (hover: hover) { .scroll-cue:hover { border-color: var(--color-magenta); color: var(--color-magenta); } }
+
+/* Brands & clients strip */
+.clients-section { padding: 90px 0 80px; border-top: var(--line); text-align: center; overflow: hidden; }
+.clients-title { margin-bottom: 2rem; }
+.clients-marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.clients-track { display: flex; width: max-content; animation: marquee-half 60s linear infinite; }
+.clients-row { display: flex; align-items: center; flex-shrink: 0; }
+.client {
+    padding: 0 0.6em; white-space: nowrap;
+    font-family: var(--font-display); font-weight: 800; font-size: clamp(1.6rem, 4vw, 3.4rem); text-transform: uppercase; letter-spacing: -0.5px;
+    color: transparent; -webkit-text-stroke: 1.2px rgba(255,251,240,.55);
+    transition: color .3s ease, -webkit-text-stroke-color .3s ease;
+}
+.client-star { color: var(--color-magenta); font-size: clamp(1rem, 2vw, 1.6rem); }
+@media (hover: hover) {
+    .clients-marquee:hover .clients-track { animation-play-state: paused; }
+    .client:hover { color: var(--color-magenta); -webkit-text-stroke-color: var(--color-magenta); }
+}
+
+/* Availability badge */
+.availability {
+    display: inline-flex; align-items: center; gap: 10px; margin-bottom: 1.5rem; padding: 8px 16px 8px 12px; align-self: flex-start; width: fit-content;
+    border-radius: 999px; background: var(--color-bg);
+    font-size: 14px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--color-green);
+}
+.availability i { position: relative; width: 9px; height: 9px; border-radius: 50%; background: var(--color-green); }
+.availability i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--color-green); animation: avail-pulse 1.8s ease-out infinite; }
+@keyframes avail-pulse { from { transform: scale(1); opacity: .7; } to { transform: scale(3); opacity: 0; } }
+
 /* 12. Responsive ========================================================== */
 @media (max-width: 1024px) {
     .portsection { margin-top: 6vw; }
@@ -1061,6 +1110,8 @@ body.modal-open .to-top, body.menu-open .to-top { opacity: 0; pointer-events: no
 
 /* 13. Reduced motion ====================================================== */
 @media (prefers-reduced-motion: reduce) {
+    .hero-sub, .scroll-cue { opacity: 1; animation: none; }
+    .scroll-cue svg, .availability i::after, .clients-track { animation: none; }
     .cutout-ring, .cutout-img { animation: none !important; }
     html { scroll-behavior: auto; }
     *, *::before, *::after {
