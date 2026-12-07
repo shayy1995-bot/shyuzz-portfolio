@@ -16,7 +16,15 @@
     const reduced = () => media.reduce.matches;
 
     // Exposed for the page scripts (home.js / work.js)
-    window.Shyuzz = { media, reduced, PROJECTS, BASE };
+    // Hebrew pages (/he/) read their texts from js/projects.he.js
+    const HE = document.documentElement.lang === 'he';
+    if (HE && window.SHYUZZ_PROJECTS_HE) {
+        Object.entries(window.SHYUZZ_PROJECTS_HE).forEach(([id, t]) => {
+            if (PROJECTS[id]) Object.assign(PROJECTS[id], { tag: t.tag, title: t.title, desc: t.desc });
+        });
+    }
+    const T = (en, he) => (HE ? he : en);
+    window.Shyuzz = { media, reduced, PROJECTS, BASE, HE, T };
 
     if (window.gsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
 
@@ -218,7 +226,7 @@
         btn.type = 'button';
         btn.className = 'next-project';
         btn.innerHTML = `<span class="next-project__media">${thumbFor(next)}</span>
-            <span class="next-project__text"><span class="next-project__eyebrow">Next project →</span>
+            <span class="next-project__text"><span class="next-project__eyebrow">${T('Next project →', 'לפרויקט הבא ←')}</span>
             <span class="next-project__title"></span><span class="next-project__tag"></span></span>`;
         btn.querySelector('.next-project__title').textContent = PROJECTS[next].title;
         btn.querySelector('.next-project__tag').textContent = PROJECTS[next].tag;
@@ -246,11 +254,11 @@
             wrap.className = 'modal-flipbook';
             const hint = document.createElement('figcaption');
             hint.className = 'fb-hint';
-            hint.textContent = 'Click, swipe or use the arrows to turn the pages';
+            hint.textContent = T('Click, swipe or use the arrows to turn the pages', 'לחצו, החליקו או השתמשו בחיצים כדי לדפדף');
             const host = document.createElement('div');
             const head = document.createElement('h3');
             head.className = 'books-title modal-flipbook__title';
-            head.innerHTML = 'Turn the <em>pages</em>';
+            head.innerHTML = T('Turn the <em>pages</em>', 'מדפדפים <em>בעמודים</em>');
             wrap.append(head, host, hint);
             gallery.prepend(wrap);
             flipbook = window.Flipbook.create(host, data.book, { mode: 'buttons', label: data.title });

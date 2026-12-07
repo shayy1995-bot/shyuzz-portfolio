@@ -13,7 +13,9 @@
 
     /* ---------- 1. Tab title misses you ---------- */
     const title = document.title;
-    const lines = ['Come back, I have snacks 🍬', 'Psst… the good stuff is here 👀', 'Don’t leave me on read 💌'];
+    const lines = document.documentElement.lang === 'he'
+        ? ['חזרו, יש לי חטיפים 🍬', 'פסססט… הדברים הטובים כאן 👀', 'אל תשאירו אותי על וי כחול 💌']
+        : ['Come back, I have snacks 🍬', 'Psst… the good stuff is here 👀', 'Don’t leave me on read 💌'];
     document.addEventListener('visibilitychange', () => {
         document.title = document.hidden ? lines[Math.floor(Math.random() * lines.length)] : title;
     });

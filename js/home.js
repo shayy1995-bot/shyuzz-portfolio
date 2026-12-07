@@ -197,15 +197,18 @@
         /* ---------- 6. Script words keep writing themselves: write → hold → wipe → again ---------- */
         const scriptWords = gsap.utils.toArray('.magnificent-text');
         const writing = gsap.timeline({ repeat: -1, repeatDelay: 0.4, paused: true });
+        const rtl = document.documentElement.dir === 'rtl';
+        const hidden = rtl ? 'inset(-30% -10% -30% 100%)' : 'inset(-30% 100% -30% -10%)';   // ink starts on the reading side
+        const wiped = rtl ? 'inset(-30% 100% -30% -10%)' : 'inset(-30% -10% -30% 100%)';
         scriptWords.forEach((word, i) => {
             const at = i * 0.35;
             writing
                 .fromTo(word,
-                    { clipPath: 'inset(-30% 100% -30% -10%)', rotate: -6, y: 10 },
+                    { clipPath: hidden, rotate: -6, y: 10 },
                     { clipPath: 'inset(-30% -10% -30% -10%)', rotate: 0, y: 0, duration: 1.2, ease: 'power2.inOut' }, at)
                 // a little bounce while it sits there, like fresh ink
                 .to(word, { rotate: i % 2 ? 2.5 : -2.5, scale: 1.04, duration: 0.6, ease: 'sine.inOut', yoyo: true, repeat: 3 }, at + 1.3)
-                .to(word, { clipPath: 'inset(-30% -10% -30% 100%)', rotate: 4, y: -6, duration: 0.8, ease: 'power2.in' }, at + 4);
+                .to(word, { clipPath: wiped, rotate: 4, y: -6, duration: 0.8, ease: 'power2.in' }, at + 4);
         });
         ScrollTrigger.create({
             trigger: '.massive-text', start: 'top 85%', end: 'bottom 10%',
@@ -224,7 +227,7 @@
             const play = item => {
                 if (timers.has(item)) return;
                 const own = item.querySelector('img').getAttribute('src');
-                const srcs = [own, ...((P[item.dataset.projectId] || {}).media || []).filter(m => typeof m === 'string').map(m => encodeURI(m))].slice(0, 5);
+                const srcs = [own, ...((P[item.dataset.projectId] || {}).media || []).filter(m => typeof m === 'string').map(m => encodeURI((document.body.dataset.base || '') + m))].slice(0, 5);
                 if (srcs.length < 2) return;
                 const frame = item.querySelector('.work-media');
                 const layer = document.createElement('img');

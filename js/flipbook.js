@@ -13,6 +13,7 @@
 (() => {
     const BASE = document.body.dataset.base || '';
     const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const HE = document.documentElement.lang === 'he';
     const url = (dir, file) => `url("${encodeURI(BASE + dir + file)}")`;
 
     function create(root, book, { mode = 'buttons', label = 'Book' } = {}) {
@@ -81,10 +82,10 @@
             const ui = document.createElement('div');
             ui.className = 'fb-ui';
             ui.innerHTML = `
-                <button class="fb-btn fb-btn--next" type="button" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+                <button class="fb-btn fb-btn--next" type="button" aria-label="${HE ? 'העמוד הבא' : 'Next page'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
                 <span class="fb-count" aria-live="polite"></span>
-                <button class="fb-btn fb-btn--prev" type="button" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-                <input class="fb-range" type="range" min="${minView}" max="${maxView}" step="1" value="${minView}" aria-label="Jump to page">`;
+                <button class="fb-btn fb-btn--prev" type="button" aria-label="${HE ? 'העמוד הקודם' : 'Previous page'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+                <input class="fb-range" type="range" min="${minView}" max="${maxView}" step="1" value="${minView}" aria-label="${HE ? 'מעבר לעמוד' : 'Jump to page'}">`;
             root.appendChild(ui);
             counter = ui.querySelector('.fb-count');
             bar = ui.querySelector('.fb-range');
@@ -122,7 +123,7 @@
             loadAround(view);
             root.classList.toggle('is-closed', (hasCover && p < 0.5) || (hasBack && p > n + 0.5));
             if (counter) {
-                counter.textContent = view === 0 ? 'Cover' : view > n ? 'Back' : `${pad(view)} / ${pad(n)}`;
+                counter.textContent = view === 0 ? (HE ? 'כריכה' : 'Cover') : view > n ? (HE ? 'גב' : 'Back') : `${pad(view)} / ${pad(n)}`;
                 if (document.activeElement !== bar) bar.value = view;
                 bar.style.setProperty('--fill', `${((p - minView) / (maxView - minView)) * 100}%`);
                 prevBtn.disabled = view <= minView;

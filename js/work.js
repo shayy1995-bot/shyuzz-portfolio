@@ -39,9 +39,10 @@
             return show;
         });
         const filtered = category.value !== 'all' || context.value !== 'all';
+        const HE = document.documentElement.lang === 'he';
         status.textContent = !filtered ? '' : visible.length
-            ? `${visible.length} project${visible.length === 1 ? '' : 's'}`
-            : 'No projects match these filters yet — try another combination.';
+            ? (HE ? `${visible.length} פרויקטים` : `${visible.length} project${visible.length === 1 ? '' : 's'}`)
+            : (HE ? 'עוד אין פרויקטים שמתאימים לסינון הזה — נסו שילוב אחר.' : 'No projects match these filters yet — try another combination.');
         if (canFlip) {
             Flip.from(state, {
                 duration: 0.7, ease: 'power3.inOut', absolute: true, scale: true, nested: true,
