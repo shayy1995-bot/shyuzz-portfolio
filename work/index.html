@@ -16,7 +16,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;0,800;1,400;1,700&family=Syne:wght@700;800&family=Mr+Dafoe&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../main-theme.css?v=7.0">
+    <link rel="stylesheet" href="../main-theme.css?v=7.2">
 </head>
 <body data-base="../">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -90,12 +90,19 @@
                     </select>
                 </div>
             </div>
+            <div class="work-tools">
+                <div class="view-toggle" role="group" aria-label="Layout">
+                    <button type="button" class="view-btn" data-view="grid" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="1.5"/><rect x="11" y="2" width="7" height="7" rx="1.5"/><rect x="2" y="11" width="7" height="7" rx="1.5"/><rect x="11" y="11" width="7" height="7" rx="1.5"/></svg>Grid</button>
+                    <button type="button" class="view-btn" data-view="list" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="2.4" rx="1.2"/><rect x="2" y="8.8" width="16" height="2.4" rx="1.2"/><rect x="2" y="14.6" width="16" height="2.4" rx="1.2"/></svg>List</button>
+                </div>
+                <button type="button" class="surprise-btn" data-cursor="ROLL"><svg class="dice" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="8.5" cy="8.5" r="1.6"/><circle cx="15.5" cy="15.5" r="1.6"/><circle cx="15.5" cy="8.5" r="1.6"/><circle cx="8.5" cy="15.5" r="1.6"/><circle cx="12" cy="12" r="1.6"/></svg>Surprise me</button>
+            </div>
             <p class="filter-status" id="filter-status" aria-live="polite"></p>
 
             <!-- 3-Column Portfolio Grid -->
             <div class="portfolio-grid" id="portfolio-grid">
 
-                <div class="grid-item" data-category="campaigns branding" data-context="studio">
+                <div class="grid-item is-featured" data-category="campaigns branding" data-context="studio">
                     <a href="#" data-project-id="purim-haifa-2026">
                         <img src="../assets/mockups/purim-phones.webp" loading="lazy" decoding="async" alt="“Let’s Celebrate!” — Purim in Haifa 2026">
                         <span class="name">
@@ -125,7 +132,7 @@
                     </a>
                 </div>
 
-                <div class="grid-item" data-category="books" data-context="studio">
+                <div class="grid-item is-featured" data-category="books" data-context="studio">
                     <a href="#" data-project-id="artillery-brigade-215">
                         <img src="../assets/mockups/artillery-book.webp" loading="lazy" decoding="async" alt="“A Pillar of Fire Before the Camp” — Brigade 215">
                         <span class="name">
@@ -145,7 +152,7 @@
                     </a>
                 </div>
 
-                <div class="grid-item" data-category="branding" data-context="studio">
+                <div class="grid-item is-featured" data-category="branding" data-context="studio">
                     <a href="#" data-project-id="dog-market">
                         <img src="../assets/projects/dogmarket/dogmarket-02.webp" loading="lazy" decoding="async" alt="Dog Market — Brand Identity">
                         <span class="name">
@@ -357,7 +364,7 @@
                 </div>
 
                 <!-- Motherland Posters -->
-                <div class="grid-item" data-category="posters" data-context="client">
+                <div class="grid-item is-featured" data-category="posters" data-context="client">
                     <a href="#" data-project-id="motherland">
                         <img src="../assets/mockups/motherland-hero.webp" loading="lazy" decoding="async" alt="Motherland Posters">
                         <span class="name">
@@ -500,7 +507,7 @@
                 </div>
 
                 <!-- Haifa Tourism: Magical Summer -->
-                <div class="grid-item" data-category="campaigns branding" data-context="studio">
+                <div class="grid-item is-featured" data-category="campaigns branding" data-context="studio">
                     <a href="#" data-project-id="haifa-magical-summer">
                         <img src="../assets/mockups/magical-summer-phones.webp" loading="lazy" decoding="async" alt="Haifa Tourism: Magical Summer">
                         <span class="name">
@@ -531,11 +538,12 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js"></script>
     <script src="../js/projects.js?v=7.0"></script>
     <script src="../js/flipbook.js?v=5"></script>
-    <script src="../js/site.js?v=6.4"></script>
+    <script src="../js/site.js?v=6.6"></script>
     <script src="../js/micro.js?v=6.1"></script>
     <script src="../js/delight.js?v=2"></script>
-    <script src="../js/work.js?v=6.2"></script>
+    <script src="../js/work.js?v=7.1"></script>
 </body>
 </html>
