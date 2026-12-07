@@ -224,7 +224,7 @@
     const scrollDriven = !!(window.gsap && window.ScrollTrigger) && !reduced();
     if (!scrollDriven) section.classList.add('is-static');
 
-    let current = null, fb = null, t = 0;
+    let current = null, fb = null, t = 0, st = null, proxy = null;
     const show = id => {
         const data = PROJECTS[id];
         if (!data?.book) return;
@@ -244,18 +244,28 @@
         if (window.gsap && !reduced()) gsap.fromTo(host, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power3.out', clearProps: 'opacity,visibility,transform' });
     };
 
-    tabs.forEach(b => b.addEventListener('click', () => b.dataset.book !== current && show(b.dataset.book)));
+    // Picking a book always opens it from the cover, not where the previous book was left
+    const restart = id => {
+        if (scrollDriven && st) {
+            gsap.killTweensOf(proxy);
+            proxy.t = 0; t = 0;
+            // jump to the start of the pinned section; the pinned view looks the same, only the book resets
+            if (st.progress > 0) window.scrollTo({ top: st.start, behavior: 'instant' });
+        }
+        show(id);
+    };
+    tabs.forEach(b => b.addEventListener('click', () => b.dataset.book !== current && restart(b.dataset.book)));
     openBtn.addEventListener('click', () => window.Shyuzz?.openProject?.(current));
     show(tabs[0].dataset.book);
 
     if (scrollDriven) {
         gsap.registerPlugin(ScrollTrigger);
-        const proxy = { t: 0 };
+        proxy = { t: 0 };
         const smooth = gsap.quickTo(proxy, 't', {
             duration: 0.6, ease: 'power2.out',
             onUpdate: () => { t = proxy.t; fb?.setProgress(t); }
         });
-        ScrollTrigger.create({
+        st = ScrollTrigger.create({
             trigger: section, start: 'top top', end: 'bottom bottom',
             pin: section.querySelector('.books-sticky'), pinSpacing: false,
             onUpdate: self => {
