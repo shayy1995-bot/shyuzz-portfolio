@@ -842,11 +842,41 @@ body.modal-open .to-top, body.menu-open .to-top { opacity: 0; pointer-events: no
 }
 .view-btn svg { width: 15px; height: 15px; fill: currentColor; }
 .view-btn[aria-pressed="true"] { background: var(--color-cream); color: var(--color-bg); }
-.surprise-btn { border: 1px solid rgba(255,255,255,.14); }
-.surprise-btn .dice { width: 18px; height: 18px; }
-.surprise-btn .dice rect { fill: var(--color-yellow); }
-.surprise-btn .dice circle { fill: var(--color-bg); }
-@media (hover: hover) { .surprise-btn:hover { background: var(--color-yellow); color: var(--color-bg); } .surprise-btn:hover .dice rect { fill: var(--color-bg); } .surprise-btn:hover .dice circle { fill: var(--color-yellow); } }
+/* Surprise me: a floating 3D dice, no button chrome */
+.surprise-btn { gap: 24px; padding: 6px 10px; background: none; }
+.dice3d { --s: 38px; position: relative; display: block; perspective: 360px; width: var(--s); height: var(--s); animation: dice-float 3.2s ease-in-out infinite; }
+.dice-tumble { position: absolute; inset: 0; transform-style: preserve-3d; animation: dice-sway 6s ease-in-out infinite; }
+.cube { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(-22deg) rotateY(32deg); }
+.face { position: absolute; inset: 0; border-radius: 22%; --p: var(--color-bg); --r: calc(var(--s) * .095);
+    background-color: var(--color-yellow); box-shadow: inset 0 0 0 1.5px rgba(0,0,0,.18), inset -4px -5px 10px rgba(0,0,0,.12); backface-visibility: hidden; }
+.f1 { transform: translateZ(calc(var(--s) / 2)); background-image: radial-gradient(circle at 50% 50%, var(--p) 0 var(--r), transparent calc(var(--r) + .6px)); }
+.f6 { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); background-image:
+    radial-gradient(circle at 28% 24%, var(--p) 0 var(--r), transparent calc(var(--r) + .6px)), radial-gradient(circle at 72% 24%, var(--p) 0 var(--r), transparent calc(var(--r) + .6px)),
+    radial-gradient(circle at 28% 50%, var(--p) 0 var(--r), transparent calc(var(--r) + .6px)), radial-gradient(circle at 72% 50%, var(--p) 0 var(--r), transparent calc(var(--r) + .6px)),
+    radial-gradient(circle at 28% 76%, var(--p) 0 var(--r), transparent calc(var(--r) + .6px)), radial-gradient(circle at 72% 76%, var(--p) 0 var(--r), transparent calc(var(--r) + .6px)); }
+.f2 { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); background-image:
+    radial-gradient(circle at 28% 28%, var(--p) 0 var(--r), transparent calc(var(--r) + .6px)), radial-gradient(circle at 72% 72%, var(--p) 0 var(--r), transparent calc(var(--r) + .6px)); }
+.f5 { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); background-image:
+    radial-gradient(circle at 26% 26%, var(--p) 0 var(--r), transparent calc(var(--r) + .6px)), radial-gradient(circle at 74% 26%, var(--p) 0 var(--r), transparent calc(var(--r) + .6px)),
+    radial-gradient(circle at 50% 50%, var(--p) 0 var(--r), transparent calc(var(--r) + .6px)),
+    radial-gradient(circle at 26% 74%, var(--p) 0 var(--r), transparent calc(var(--r) + .6px)), radial-gradient(circle at 74% 74%, var(--p) 0 var(--r), transparent calc(var(--r) + .6px)); }
+.f3 { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); background-image:
+    radial-gradient(circle at 26% 26%, var(--p) 0 var(--r), transparent calc(var(--r) + .6px)), radial-gradient(circle at 50% 50%, var(--p) 0 var(--r), transparent calc(var(--r) + .6px)), radial-gradient(circle at 74% 74%, var(--p) 0 var(--r), transparent calc(var(--r) + .6px)); }
+.f4 { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); background-image:
+    radial-gradient(circle at 28% 28%, var(--p) 0 var(--r), transparent calc(var(--r) + .6px)), radial-gradient(circle at 72% 28%, var(--p) 0 var(--r), transparent calc(var(--r) + .6px)),
+    radial-gradient(circle at 28% 72%, var(--p) 0 var(--r), transparent calc(var(--r) + .6px)), radial-gradient(circle at 72% 72%, var(--p) 0 var(--r), transparent calc(var(--r) + .6px)); }
+.dice-shadow { position: absolute; left: 8%; right: 8%; bottom: -16px; height: 7px; border-radius: 50%; background: rgba(255, 220, 0, .28); filter: blur(4px); animation: dice-shadow 3.2s ease-in-out infinite; }
+.surprise-label { font-family: var(--font-script); font-size: 30px; font-weight: 400; letter-spacing: 0; color: var(--color-yellow); line-height: 1; transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
+html[lang="he"] .surprise-label { font-size: 20px; font-weight: 700; }
+@keyframes dice-float { 0%, 100% { transform: translateY(-5px); } 50% { transform: translateY(5px); } }
+@keyframes dice-shadow { 0%, 100% { transform: scaleX(.7); opacity: .55; } 50% { transform: scaleX(1); opacity: 1; } }
+@keyframes dice-sway { 0%, 100% { transform: rotateX(0) rotateY(0) rotateZ(0); } 25% { transform: rotateX(14deg) rotateY(-24deg) rotateZ(4deg); } 50% { transform: rotateX(-8deg) rotateY(18deg) rotateZ(-3deg); } 75% { transform: rotateX(10deg) rotateY(36deg) rotateZ(2deg); } }
+@media (hover: hover) {
+    .surprise-btn:hover .dice-tumble { animation-duration: 1.4s; }
+    .surprise-btn:hover .surprise-label { transform: rotate(-6deg) scale(1.08); }
+}
+.surprise-btn:focus-visible { outline: 2px dashed var(--color-yellow); outline-offset: 6px; border-radius: 12px; }
+@media (prefers-reduced-motion: reduce) { .dice3d, .dice-tumble, .dice-shadow { animation: none; } }
 
 /* featured tiles: a magazine rhythm in the grid */
 .portfolio-grid { grid-auto-flow: dense; }
