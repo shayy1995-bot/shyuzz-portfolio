@@ -1,5 +1,12 @@
 /* Images that also come in a 1200px-wide version (name-1200.webp) — used for srcset on phones and grid cards */
 window.SHYUZZ_SMALL = new Set([
+"assets/mockups/rona-vinyl.webp",
+"assets/mockups/rona-player.webp",
+"assets/mockups/rona-poster.webp",
+"assets/mockups/tourism-profile.webp",
+"assets/mockups/tourism-highlights.webp",
+"assets/projects/rona-gold/album-cover.webp",
+"assets/projects/rona-gold/concert-poster.webp",
 "assets/artistic/brenda/asset_1.webp",
 "assets/artistic/mad-tea/asset_1.webp",
 "assets/books/little big/05.webp",

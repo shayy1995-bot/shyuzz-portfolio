@@ -98,6 +98,11 @@ HOME = [
     ('<span class="client">Haifa Municipality</span>', '<span class="client">עיריית חיפה</span>'),
     ('<span class="client">Haifa Tourism</span>', '<span class="client">תיירות חיפה</span>'),
     ('<span class="client">Haifa Museums</span>', '<span class="client">מוזיאוני חיפה</span>'),
+    ('<span class="client">Metayelim Hotels</span>', '<span class="client">מלונות מטיילים</span>'),
+    ('<span class="client">Bar-Ilan University</span>', '<span class="client">אוניברסיטת בר-אילן</span>'),
+    ('<span class="client">Ministry of Tourism</span>', '<span class="client">משרד התיירות</span>'),
+    ('<span class="client">Agma</span>', '<span class="client">אגמא</span>'),
+    ('<span class="client">Rona Gold</span>', '<span class="client">רונה גולד</span>'),
     ('<span class="client">Ministry of Aliyah &amp; Integration</span>', '<span class="client">משרד העלייה והקליטה</span>'),
     ('<span class="client">Schnitt Brewing Co.</span>', '<span class="client">מבשלת שניט</span>'),
     ('<span class="client">Sarigim Brewery</span>', '<span class="client">מבשלת שריגים</span>'),
@@ -222,7 +227,7 @@ def build_home():
     html = html.replace('<body>', '<body data-base="../">', 1)
     html = html.replace('href="../work/', 'href="work/')  # keep links inside /he/
     html = re.sub(r'(\n\s*<link rel="stylesheet" href="\.\./main-theme\.css)', '\n    ' + HE_FONTS + r'\1', html, count=1)
-    html = html.replace('<script src="../js/projects.js', '<script src="../js/projects.he.js?v=1"></script>\n    <script src="../js/projects.js', 1)
+    html = html.replace('<script src="../js/projects.js', '<script src="../js/projects.he.js?v=2"></script>\n    <script src="../js/projects.js', 1)
     out = ROOT / 'he/index.html'; out.parent.mkdir(exist_ok=True); out.write_text(html, encoding='utf8')
 
 
@@ -241,7 +246,7 @@ def build_work():
     html = html.replace('<body data-base="../"', '<body data-base="../../"', 1)
     html = html.replace('href="/" class="logo"', 'href="/he/" class="logo"')
     html = re.sub(r'(\n\s*<link rel="stylesheet" href="\.\./\.\./main-theme\.css)', '\n    ' + HE_FONTS + r'\1', html, count=1)
-    html = html.replace('<script src="../../js/projects.js', '<script src="../../js/projects.he.js?v=1"></script>\n    <script src="../../js/projects.js', 1)
+    html = html.replace('<script src="../../js/projects.js', '<script src="../../js/projects.he.js?v=2"></script>\n    <script src="../../js/projects.js', 1)
     out = ROOT / 'he/work/index.html'; out.parent.mkdir(parents=True, exist_ok=True); out.write_text(html, encoding='utf8')
 
 

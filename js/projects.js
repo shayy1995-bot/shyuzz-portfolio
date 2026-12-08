@@ -14,6 +14,28 @@ window.SHYUZZ_PROJECTS = {
             "assets/projects/purim/purim-04.webp"
         ]
     },
+    "rona-gold": {
+        tag: "Music Branding • Album Art • Social",
+        title: "Rona Gold — “Flowers for Myself”",
+        desc: "Visual language for singer Rona Gold’s album “Flowers for Myself”: the album cover, the poster for the album-launch show, and title typography for the clips of three singles — “Rokedet”, “Kama Levad” and “LeTova” — released as short vertical videos for social. Created as part of my freelance work with Rona Gold.",
+        media: [
+            "assets/mockups/rona-vinyl.webp",
+            "assets/mockups/rona-player.webp",
+            { video: "assets/projects/rona-gold/rona-reels.mp4" },
+            "assets/mockups/rona-poster.webp",
+            "assets/projects/rona-gold/album-cover.webp",
+            "assets/projects/rona-gold/concert-poster.webp"
+        ]
+    },
+    "tourism-highlights": {
+        tag: "Icon Design • Social Media",
+        title: "Ministry of Tourism — Instagram Highlights",
+        desc: "A set of eleven illustrated icons for the Ministry of Tourism’s Instagram story highlights: Jerusalem, the North, the Center and the South, city tours, food, trails, nature, history, culture and partnerships. One warm, flat language — figures in motion, a sunny palette and simple landscapes that still read clearly at highlight size. Created as part of my freelance work with the Ministry of Tourism.",
+        media: [
+            "assets/mockups/tourism-profile.webp",
+            "assets/mockups/tourism-highlights.webp"
+        ]
+    },
     "olive-oil-trail": {
         tag: "Festival Branding • Wayfinding",
         title: "“The Trail of Gold” — Olive Oil & Tomato Festival",
