@@ -30,6 +30,7 @@ def swap(html, pairs, page):
 
 
 COMMON = [
+    ('https://wa.me/972526502054?text=Hi%20Shay%21%20I%20saw%20your%20portfolio%20and%20I%27d%20love%20to%20talk%20about%20a%20project.', 'https://wa.me/972526502054?text=%D7%94%D7%99%D7%99%20%D7%A9%D7%99%21%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8%20%D7%A2%D7%9C%20%D7%A4%D7%A8%D7%95%D7%99%D7%A7%D7%98.'),
     ('<span class="cursor-text">VIEW</span>', '<span class="cursor-text">צפייה</span>'),
     ('<html lang="en" dir="ltr">', '<html lang="he" dir="rtl">'),
     ('<a class="skip-link" href="#main">Skip to content</a>', '<a class="skip-link" href="#main">דילוג לתוכן</a>'),
@@ -43,8 +44,8 @@ COMMON = [
 ]
 
 HOME = [
-    ('<title>Shyuzz Studio | Branding & Graphic Design</title>', '<title>Shyuzz Studio | שי יוז — מיתוג ועיצוב גרפי</title>'),
-    ('content="Portfolio of Shay Yuz, brand & graphic designer. Bold identity design, exhibition graphics, murals, and visual storytelling."',
+    ('<title>Shay Yuz — Brand & Graphic Designer in Haifa | Shyuzz Studio</title>', '<title>שי יוז — מעצבת גרפית ומיתוג בחיפה | Shyuzz Studio</title>'),
+    ('content="Shay Yuz (Shyuzz Studio) — brand &amp; graphic designer in Haifa, Israel. Bold brand identities, campaigns, book design, posters and murals."',
      'content="תיק העבודות של שי יוז, מעצבת גרפית ומיתוג מחיפה: זהויות מותג נועזות, קמפיינים, ספרים, תערוכות וציורי קיר."'),
     ('<meta property="og:title" content="Shyuzz Studio — Shay Yuz, brand &amp; graphic designer">', '<meta property="og:title" content="Shyuzz Studio — שי יוז, מעצבת גרפית ומיתוג">'),
     ('<meta name="twitter:title" content="Shyuzz Studio — Shay Yuz, brand &amp; graphic designer">', '<meta name="twitter:title" content="Shyuzz Studio — שי יוז, מעצבת גרפית ומיתוג">'),
@@ -72,6 +73,8 @@ HOME = [
     ('<div class="work-background-text" aria-hidden="true">Work</div>', '<div class="work-background-text" aria-hidden="true">עבודות</div>'),
     ('alt="“Purim in Haifa 2026” campaign"', 'alt="קמפיין פורים בחיפה 2026"'),
     ('<span class="work-title">Purim in Haifa</span><span class="work-tag">Campaign & Event Branding</span>', '<span class="work-title">פורים בחיפה</span><span class="work-tag">קמפיין ומיתוג אירוע</span>'),
+    ('alt="Rona Gold — “Flowers for Myself” album art"', 'alt="רונה גולד — עטיפת האלבום פרחים לעצמי"'),
+    ('<span class="work-title">Rona Gold</span><span class="work-tag">Album Art & Music Branding</span>', '<span class="work-title">רונה גולד</span><span class="work-tag">עטיפת אלבום ומיתוג מוזיקה</span>'),
     ('alt="Brigade 215 commemorative book"', 'alt="ספר ההנצחה של חטיבה 215"'),
     ('<span class="work-title">Brigade 215</span><span class="work-tag">Book & Editorial Design</span>', '<span class="work-title">חטיבה 215</span><span class="work-tag">עיצוב ספרים ועימוד</span>'),
     ('alt="Dog Market brand identity"', 'alt="זהות המותג של Dog Market"'),
@@ -172,14 +175,16 @@ HOME = [
     ('<span class="reveal-line"><span class="reveal-text">hide the boring</span></span>', '<span class="reveal-line"><span class="reveal-text">את כל המשעמם</span></span>'),
     ('<span class="reveal-line"><span class="reveal-text">stuff in the ceiling!</span></span>', '<span class="reveal-line"><span class="reveal-text">מחביאים בתקרה!</span></span>'),
     ('<span class="contact-link-label">Email</span>', '<span class="contact-link-label">מייל</span>'),
-    ('<span class="contact-link-label">Phone / WhatsApp</span>', '<span class="contact-link-label">טלפון / וואטסאפ</span>'),
+    ('<span class="contact-link-label">WhatsApp</span>', '<span class="contact-link-label">וואטסאפ</span>'),
+    ('data-cursor="CHAT"', 'data-cursor="צ׳אט"'),
     ('<span class="contact-link-label">Instagram</span>', '<span class="contact-link-label">אינסטגרם</span>'),
     ('<p class="footer-copy">© All rights reserved to Shay Yuz • Shyuzz Studio 2026</p>', '<p class="footer-copy">© כל הזכויות שמורות לשי יוז • Shyuzz Studio 2026</p>'),
     ('data-cursor="DON’T">Don’t click this 🙈</a> <span aria-hidden="true">·</span> psst… type <kbd>shay</kbd> anywhere on the site</p>', 'data-cursor="לא!">לא ללחוץ פה 🙈</a> <span aria-hidden="true">·</span> פססט… תקלידו <kbd>shay</kbd> בכל מקום באתר</p>'),
 ]
 
 WORK = [
-    ('<title>Shyuzz Studio | All Works</title>', '<title>Shyuzz Studio | כל העבודות</title>'),
+    ('<title>All Work — Shay Yuz, Brand & Graphic Designer | Shyuzz Studio</title>', '<title>כל העבודות — שי יוז, מעצבת גרפית ומיתוג | Shyuzz Studio</title>'),
+    ('content="All projects by Shay Yuz, brand &amp; graphic designer in Haifa — branding, campaigns, book design, posters, murals and motion."', 'content="כל הפרויקטים של שי יוז, מעצבת גרפית ומיתוג מחיפה — מיתוג, קמפיינים, עיצוב ספרים, פוסטרים, ציורי קיר ומושן."'),
     ('<meta property="og:title" content="All the work — Shyuzz Studio">', '<meta property="og:title" content="כל העבודות — Shyuzz Studio">'),
     ('<meta name="twitter:title" content="All the work — Shyuzz Studio">', '<meta name="twitter:title" content="כל העבודות — Shyuzz Studio">'),
     ('content="Branding, campaigns, books, posters, murals and motion by Shay Yuz — filter by category or roll the dice."', 'content="מיתוג, קמפיינים, ספרים, פוסטרים, ציורי קיר ומושן של שי יוז — סננו לפי קטגוריה או גלגלו קובייה."'),
