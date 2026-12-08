@@ -919,7 +919,15 @@ body.modal-open .to-top, body.menu-open .to-top { opacity: 0; pointer-events: no
 
 /* Brands & clients strip */
 .clients-section { padding: 70px 0 60px; border-top: var(--line); text-align: center; overflow: hidden; }
-.clients-title { margin-bottom: 2rem; }
+.clients-title { margin-bottom: 2.2rem; font-family: var(--font-display); font-size: clamp(1.7rem, 3.6vw, 3rem); font-weight: 800; line-height: 1; letter-spacing: -.5px; }
+.clients-title .circled { position: relative; display: inline-block; padding: 0 .12em; margin-inline-start: .3em; font-family: var(--font-script); font-weight: 400; font-size: 1.3em; color: var(--color-magenta); letter-spacing: normal; }
+/* hand-drawn loop that draws itself around the word when the section comes into view */
+.clients-title .scribble { position: absolute; left: -14%; top: -22%; width: 128%; height: 150%; overflow: visible; pointer-events: none; }
+.clients-title .scribble path { fill: none; stroke: var(--color-magenta); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke;
+    stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1s cubic-bezier(.65, 0, .35, 1) .15s; }
+.clients-title.is-drawn .scribble path { stroke-dashoffset: 0; }
+html[lang="he"] .clients-title .circled { font-weight: 700; font-size: 1.05em; }
+@media (prefers-reduced-motion: reduce) { .clients-title .scribble path { transition: none; stroke-dashoffset: 0; } }
 .clients-marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
 .clients-track { display: flex; width: max-content; animation: marquee-half 60s linear infinite; }
 .clients-row { display: flex; align-items: center; flex-shrink: 0; }

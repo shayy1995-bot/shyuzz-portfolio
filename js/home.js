@@ -332,4 +332,14 @@
             return span;
         });
     }
+
+    // "Partners in crime": the pink loop draws itself each time the clients section comes into view
+    const partners = document.querySelector('.clients-title');
+    if (partners) {
+        if (!('IntersectionObserver' in window)) partners.classList.add('is-drawn');
+        else new IntersectionObserver(es => es.forEach(e => {
+            if (e.isIntersecting && e.intersectionRatio > 0.6) partners.classList.add('is-drawn');
+            else if (!e.isIntersecting) partners.classList.remove('is-drawn');
+        }), { threshold: [0, 0.6] }).observe(partners);
+    }
 })();

@@ -94,7 +94,7 @@ HOME = [
     ('aria-pressed="false">Pillowcase</button>', 'aria-pressed="false">ציפית</button>'),
     ('aria-pressed="false">Strange Addiction</button>', 'aria-pressed="false">אנחנו המתמכרים</button>'),
     ('<button class="books-open" type="button">Open the case study <span aria-hidden="true">→</span></button>', '<button class="books-open" type="button">לפרויקט המלא <span aria-hidden="true">←</span></button>'),
-    ('<h2 class="clients-title eyebrow" id="clients-title">Brands &amp; clients I’ve designed for</h2>', '<h2 class="clients-title eyebrow" id="clients-title">מותגים ולקוחות שעיצבתי עבורם</h2>'),
+    ('<h2 class="clients-title" id="clients-title">Partners in <span class="circled">crime', '<h2 class="clients-title" id="clients-title">שותפים <span class="circled">לפשע'),
     ('<span class="client">Haifa Municipality</span>', '<span class="client">עיריית חיפה</span>'),
     ('<span class="client">Haifa Tourism</span>', '<span class="client">תיירות חיפה</span>'),
     ('<span class="client">Haifa Museums</span>', '<span class="client">מוזיאוני חיפה</span>'),
