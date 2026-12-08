@@ -156,6 +156,7 @@
         const pool = items.filter(i => !i.hidden).map(idOf).filter(Boolean);
         const pick = pool[Math.floor(Math.random() * pool.length)];
         if (!pick) return;
+        window.ShyuzzStats?.event('dice', pick);
         const go = () => { openProject(pick); history.replaceState(null, '', `#${pick}`); };
         if (animate) {
             // roll: two-plus full turns, landing square on a random face, with a little hop

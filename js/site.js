@@ -241,6 +241,7 @@
     const openProject = id => {
         const data = PROJECTS[id];
         if (!data || !modal) return;
+        window.ShyuzzStats?.event('project', id, data.title);
         // opening again while the previous one is still closing: cancel that close
         if (closing) { closing.kill(); closing = null; }
         if (modal.hidden) modalReturnFocus = document.activeElement;
