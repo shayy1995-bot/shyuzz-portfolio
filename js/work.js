@@ -150,12 +150,21 @@
 
     /* ---------- Surprise me ---------- */
     const surprise = document.querySelector('.surprise-btn');
+    const cube = surprise?.querySelector('.cube');
+    if (cube && animate) gsap.set(cube, { rotationX: -22, rotationY: 32 });
     surprise?.addEventListener('click', () => {
         const pool = items.filter(i => !i.hidden).map(idOf).filter(Boolean);
         const pick = pool[Math.floor(Math.random() * pool.length)];
         if (!pick) return;
         const go = () => { openProject(pick); history.replaceState(null, '', `#${pick}`); };
-        if (animate) gsap.fromTo(surprise.querySelector('.dice'), { rotate: 0, scale: 1 }, { rotate: 720, scale: 1.3, duration: 0.6, ease: 'power3.out', yoyo: false, onComplete: () => { gsap.to(surprise.querySelector('.dice'), { scale: 1, duration: 0.2 }); go(); } });
+        if (animate) {
+            // roll: two-plus full turns, landing square on a random face, with a little hop
+            const turn = () => 720 + 90 * Math.floor(Math.random() * 4);
+            gsap.timeline({ onComplete: go })
+                .to(cube, { y: -26, duration: 0.3, ease: 'power2.out' })
+                .to(cube, { rotationX: `+=${turn()}`, rotationY: `+=${turn()}`, duration: 0.75, ease: 'power3.out' }, 0)
+                .to(cube, { y: 0, duration: 0.45, ease: 'bounce.out' }, 0.3);
+        }
         else go();
     });
 

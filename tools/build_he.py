@@ -209,7 +209,8 @@ WORK = [
     ('aria-label="Layout"', 'aria-label="תצוגה"'),
     ('</svg>Grid</button>', '</svg>גריד</button>'),
     ('</svg>List</button>', '</svg>רשימה</button>'),
-    ('</svg>Surprise me</button>', '</svg>תפתיעו אותי</button>'),
+    ('aria-label="Surprise me: open a random project"', 'aria-label="תפתיעו אותי: פתיחת פרויקט אקראי"'),
+    ('<span class="surprise-label">Surprise me</span>', '<span class="surprise-label">תפתיעו אותי</span>'),
 ]
 
 
