@@ -123,14 +123,14 @@
     document.addEventListener('keydown', e => {
         if (e.target.closest('input, textarea, select') || e.key.length !== 1) return;
         typed = (typed + e.key.toLowerCase()).slice(-4);
-        if (typed === 'shay') rain();
+        if (typed === 'shay') { rain(); window.ShyuzzStats?.event('easter-egg', 'typed'); }
     });
     // phones: triple-tap the big page title
     let taps = [];
     document.querySelector('.hero-title, .portfolio-heading')?.addEventListener('click', () => {
         const now = Date.now();
         taps = taps.filter(t => now - t < 900).concat(now);
-        if (taps.length >= 3) { taps = []; rain(); }
+        if (taps.length >= 3) { taps = []; rain(); window.ShyuzzStats?.event('easter-egg', 'tapped'); }
     });
 
     /* ---------- 4. Contact heading: letters dodge the cursor ---------- */
