@@ -3,7 +3,7 @@
    No cookies, no IP addresses, no third parties. A per-tab session id lives in sessionStorage only.
    To stop counting your own visits on a device, open the site once with ?notrack (?track turns it back on). */
 (() => {
-    const ENDPOINT = '';   // the Apps Script web-app URL (…/exec)
+    const ENDPOINT = 'https://script.google.com/macros/s/AKfycbyULmyA6TWp0mr9ZCOvtlHJI4I-CO3jGYSpsjWWM-eU6kA9SqsxkUDO2Q5jsJtBWuCN/exec';
     const noop = { event() {} };
     window.ShyuzzStats = noop;
     try {
