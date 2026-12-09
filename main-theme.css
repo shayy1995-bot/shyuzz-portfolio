@@ -149,8 +149,8 @@ html.curtain-arrive::after { content: ""; position: fixed; inset: 0; z-index: 89
 
 /* 2. Header & menu ======================================================== */
 .main-header {
-    position: fixed; top: 1.5rem; left: 5%; width: 90%; z-index: 1000;
-    padding: 0.8rem 2.5rem;
+    position: fixed; top: 1rem; left: 5%; width: 90%; z-index: 1000;
+    padding: 0.45rem 2rem;
     background: rgba(2, 2, 3, 0.75);
     border: 1px solid rgba(255, 102, 217, 0.25);
     border-radius: 50px;
@@ -237,7 +237,7 @@ html.curtain-arrive::after { content: ""; position: fixed; inset: 0; z-index: 89
     position: relative;
     height: 100vh; height: 100svh;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 80px 0 50px;
+    padding: 84px 0 104px;
     overflow: hidden;
     background: #0b0b0d;
 }
@@ -252,7 +252,7 @@ html.curtain-arrive::after { content: ""; position: fixed; inset: 0; z-index: 89
 
 /* The title PNG is shown twice, each copy masked to one line, so the two
    lines can animate independently (see js/home.js) */
-.hero-title { position: relative; z-index: 3; display: grid; width: 95vw; }
+.hero-title { position: relative; z-index: 3; display: grid; width: min(95vw, calc((100vh - 250px) * 2.17)); width: min(95vw, calc((100svh - 250px) * 2.17)); }
 .motion .hero-title { visibility: hidden; }
 .hero-line { grid-area: 1 / 1; display: block; }
 .hero-line--top { clip-path: inset(0 0 50% 0); }
