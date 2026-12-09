@@ -116,7 +116,8 @@
             if (hasCover && p < 1) shift = 25 * (1 - p);
             if (hasBack && p > n) shift = -25 * (p - n);
             bookEl.style.setProperty('--shift', `${shift}%`);
-            bookEl.style.setProperty('--left', Math.max(0, n - p + (hasCover ? 1 : 0)) / leafCount);
+            // pages still waiting on the left (none once the back cover starts to close)
+            bookEl.style.setProperty('--left', Math.max(0, n - p + (hasBack ? 0 : 1)) / leafCount);
             bookEl.style.setProperty('--right', Math.max(0, p - (hasCover ? 1 : 0)) / leafCount);
 
             const view = Math.round(p);
