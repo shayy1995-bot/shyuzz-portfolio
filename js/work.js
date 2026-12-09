@@ -121,11 +121,11 @@
             const pre = new Image();
             pre.onload = () => {
                 layer.src = srcs[i];
-                gsap.fromTo(layer, { opacity: 0, scale: 1.06 }, { opacity: i === 0 ? 0 : 1, scale: 1.02, duration: 0.5, ease: 'power2.out' });
+                gsap.fromTo(layer, { opacity: 0, scale: 1.04 }, { opacity: i === 0 ? 0 : 1, scale: 1.01, duration: 0.9, ease: 'power2.out' });
             };
             pre.src = srcs[i];
         };
-        const timer = setInterval(step, 1100);
+        const timer = setInterval(step, 2600);   // slow enough to actually look at each mockup
         step();
         cycles.set(item, { timer, layer });
     };
