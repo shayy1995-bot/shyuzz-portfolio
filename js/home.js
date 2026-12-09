@@ -241,11 +241,11 @@
                 const step = () => {
                     i = (i + 1) % srcs.length;
                     const pre = new Image();
-                    pre.onload = () => { layer.src = srcs[i]; gsap.fromTo(layer, { opacity: 0 }, { opacity: i === 0 ? 0 : 1, duration: 0.5 }); };
+                    pre.onload = () => { layer.src = srcs[i]; gsap.fromTo(layer, { opacity: 0 }, { opacity: i === 0 ? 0 : 1, duration: 0.9 }); };
                     pre.src = srcs[i];
                 };
                 step();
-                timers.set(item, { t: setInterval(step, 1100), layer });
+                timers.set(item, { t: setInterval(step, 2600), layer });
             };
             const stop = item => {
                 const s = timers.get(item); if (!s) return;
